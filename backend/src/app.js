@@ -20,6 +20,20 @@ app.use(morgan(config.nodeEnv === 'production' ? 'combined' : 'dev'));
 app.use(cookieParser());
 app.use('/uploads', express.static(config.uploadDir));
 
+if (config.nodeEnv !== 'production') {
+  const swaggerUi = require('swagger-ui-express');
+  const openapi = require('./openapi');
+  app.get('/api-docs.json', (_req, res) => res.json(openapi));
+  app.use(
+    '/api-docs',
+    swaggerUi.serve,
+    swaggerUi.setup(openapi, {
+      customSiteTitle: 'Student Management API',
+      swaggerOptions: { persistAuthorization: false, displayRequestDuration: true },
+    }),
+  );
+}
+
 app.get('/api/health', (_req, res) => res.json({ success: true }));
 
 async function initializeApp() {

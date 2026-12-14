@@ -41,6 +41,32 @@ body {
   padding: 24px;
 }
 
+.route-loading,
+.login-page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+}
+
+.login-page {
+  padding: 24px;
+  background: #f5f7fa;
+}
+
+.login-card {
+  width: min(100%, 420px);
+}
+
+.login-error {
+  margin-bottom: 16px;
+}
+
+.profile-page {
+  display: grid;
+  gap: 20px;
+  max-width: 760px;
+}
+
 @media (max-width: 576px) {
   .app-content {
     padding: 12px;

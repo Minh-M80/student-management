@@ -51,9 +51,13 @@ function MainLayout({ menuItems = [], widgets = [] }) {
           <Typography.Text strong>{userName}</Typography.Text>
           <Button
             icon={<LogoutOutlined />}
-            onClick={() => {
-              auth.logout?.();
-              navigate('/', { replace: true });
+            onClick={async () => {
+              try {
+                await auth.logout?.();
+              } catch (_error) {
+                // The local session is cleared in AuthContext even if the server is unavailable.
+              }
+              navigate('/login', { replace: true });
             }}
           >
             Đăng xuất

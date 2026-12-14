@@ -1,20 +1,18 @@
-import { useCallback, useContext } from 'react';
-import { AuthContext } from './AuthContext.jsx';
+import { useCallback, useMemo } from 'react';
+import { useAuth } from './AuthContext.jsx';
 
 export function usePermission() {
-  const { user } = useContext(AuthContext) || {};
-  const permissions = user?.permissions || [];
-  const can = useCallback(
-    (code) =>
-      permissions.some((permission) =>
-        typeof permission === 'string' ? permission === code : permission.code === code,
-      ),
+  const { user } = useAuth();
+  const permissions = useMemo(() => user?.permissions || [], [user?.permissions]);
+  const scopeOf = useCallback(
+    (code) => {
+      const permission = permissions.find((item) =>
+        typeof item === 'string' ? item === code : item.code === code,
+      );
+      return typeof permission === 'string' ? 'all' : permission?.scope || null;
+    },
     [permissions],
   );
-  return { can, permissions };
-}
-
-export function Can({ permission, children, fallback = null }) {
-  const { can } = usePermission();
-  return can(permission) ? children : fallback;
+  const can = useCallback((code) => Boolean(scopeOf(code)), [scopeOf]);
+  return { can, scopeOf, permissions };
 }

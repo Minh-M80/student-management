@@ -5,6 +5,11 @@ const sequelize = new Sequelize(config.db.name, config.db.user, config.db.passwo
   host: config.db.host,
   port: config.db.port,
   dialect: 'mysql',
+  // MySQL 8 caching_sha2_password can request its RSA key on local development connections.
+  // Remote database connections must use TLS or a separately trusted server public key.
+  dialectOptions: {
+    allowPublicKeyRetrieval: ['localhost', '127.0.0.1', '::1'].includes(config.db.host),
+  },
   timezone: '+07:00',
   define: {
     timestamps: false,
