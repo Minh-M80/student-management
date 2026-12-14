@@ -1,0 +1,20 @@
+# Replace these sample handles with the matching GitHub usernames before merging.
+* @minh
+/backend/ @minh
+/frontend/src/core/ @minh
+/frontend/src/App.jsx @minh
+/frontend/src/main.jsx @minh
+/frontend/vite.config.js @minh
+/frontend/package.json @minh
+/backend/src/modules/product/ @dung
+/frontend/src/modules/product/ @dung
+/backend/src/modules/classes/ @thanh
+/backend/src/modules/courses/ @thanh
+/backend/src/modules/grades/ @thanh
+/backend/src/modules/search/ @thanh
+/backend/src/modules/chatbot/ @thanh
+/frontend/src/modules/classes/ @thanh
+/frontend/src/modules/courses/ @thanh
+/frontend/src/modules/grades/ @thanh
+/frontend/src/modules/search/ @thanh
+/frontend/src/modules/chatbot/ @thanh

@@ -1,0 +1,45 @@
+const path = require('node:path');
+const dotenv = require('dotenv');
+
+dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
+
+function required(name) {
+  const value = process.env[name]?.trim();
+  if (!value) {
+    throw new Error(`Missing required environment variable: ${name}. Copy backend/.env.example to backend/.env and set it.`);
+  }
+  return value;
+}
+
+function number(name, fallback) {
+  const raw = process.env[name];
+  if (raw === undefined || raw.trim() === '') return fallback;
+  const value = Number(raw);
+  if (!Number.isInteger(value) || value <= 0) {
+    throw new Error(`${name} must be a positive integer.`);
+  }
+  return value;
+}
+
+const config = {
+  port: number('PORT', 5000),
+  nodeEnv: process.env.NODE_ENV || 'development',
+  db: {
+    host: process.env.DB_HOST || 'localhost',
+    port: number('DB_PORT', 3306),
+    name: process.env.DB_NAME || 'student_management',
+    user: process.env.DB_USER || 'root',
+    // An empty password is valid for local MySQL installations.
+    password: process.env.DB_PASSWORD || '',
+  },
+  jwt: {
+    accessSecret: required('JWT_ACCESS_SECRET'),
+    refreshSecret: process.env.JWT_REFRESH_SECRET || '',
+    accessExpires: process.env.JWT_ACCESS_EXPIRES || '15m',
+    refreshExpires: process.env.JWT_REFRESH_EXPIRES || '7d',
+  },
+  corsOrigin: process.env.CORS_ORIGIN || 'http://localhost:5173',
+  uploadDir: path.resolve(process.cwd(), process.env.UPLOAD_DIR || 'uploads'),
+};
+
+module.exports = config;

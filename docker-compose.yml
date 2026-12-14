@@ -1,0 +1,19 @@
+services:
+  mysql:
+    image: mysql:8.0
+    profiles: [local-mysql]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-local-only-change-me}
+      MYSQL_DATABASE: student_management
+    ports:
+      - '3307:3306'
+    volumes:
+      - student-management-mysql:/var/lib/mysql
+    healthcheck:
+      test: ['CMD', 'mysqladmin', 'ping', '-h', 'localhost', '-p${MYSQL_ROOT_PASSWORD:-local-only-change-me}']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  student-management-mysql:
