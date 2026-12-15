@@ -1,52 +1,52 @@
-const { productCreateSchema, productUpdateSchema, listQuerySchema } = require('../validators');
+﻿const { productCreateSchema, productUpdateSchema, listQuerySchema } = require('../validators');
 
 describe('Product validators', () => {
   const validProduct = {
-    ProductName: 'Bút bi xanh', ProductType: 'Văn phòng phẩm', Quantity: '10', Unit: 'Cái', Price: '5000.25',
+    ProductName: 'BÃºt bi xanh', ProductType: 'VÄƒn phÃ²ng pháº©m', Quantity: '10', Unit: 'CÃ¡i', Price: '5000.25',
   };
 
-  test('chấp nhận multipart dạng chuỗi và coerce số', () => {
+  test('cháº¥p nháº­n multipart dáº¡ng chuá»—i vÃ  coerce sá»‘', () => {
     const result = productCreateSchema.safeParse(validProduct);
     expect(result.success).toBe(true);
     expect(result.data).toMatchObject({ Quantity: 10, Price: 5000.25 });
   });
 
-  test('từ chối giá âm', () => {
+  test('tá»« chá»‘i giÃ¡ Ã¢m', () => {
     const result = productCreateSchema.safeParse({ ...validProduct, Price: '-1' });
     expect(result.success).toBe(false);
     expect(result.error.issues[0].message).toContain('>= 0');
   });
 
-  test('từ chối số lượng thập phân', () => {
+  test('tá»« chá»‘i sá»‘ lÆ°á»£ng tháº­p phÃ¢n', () => {
     const result = productCreateSchema.safeParse({ ...validProduct, Quantity: '1.5' });
     expect(result.success).toBe(false);
-    expect(result.error.issues[0].message).toContain('số nguyên');
+    expect(result.error.issues[0].message).toContain('sá»‘ nguyÃªn');
   });
 
-  test('từ chối tên rỗng bằng thông báo tiếng Việt', () => {
+  test('tá»« chá»‘i tÃªn rá»—ng báº±ng thÃ´ng bÃ¡o tiáº¿ng Viá»‡t', () => {
     const result = productCreateSchema.safeParse({ ...validProduct, ProductName: '   ' });
     expect(result.success).toBe(false);
-    expect(result.error.issues[0].message).toBe('Tên sản phẩm không được để trống');
+    expect(result.error.issues[0].message).toBe('TÃªn sáº£n pháº©m khÃ´ng Ä‘Æ°á»£c Ä‘á»ƒ trá»‘ng');
   });
 
-  test('từ chối giá có quá hai chữ số thập phân', () => {
+  test('tá»« chá»‘i giÃ¡ cÃ³ quÃ¡ hai chá»¯ sá»‘ tháº­p phÃ¢n', () => {
     const result = productCreateSchema.safeParse({ ...validProduct, Price: '10.123' });
     expect(result.success).toBe(false);
-    expect(result.error.issues[0].message).toContain('2 chữ số thập phân');
+    expect(result.error.issues[0].message).toContain('2 chá»¯ sá»‘ tháº­p phÃ¢n');
   });
 
-  test('coerce và áp dụng mặc định cho query danh sách', () => {
+  test('coerce vÃ  Ã¡p dá»¥ng máº·c Ä‘á»‹nh cho query danh sÃ¡ch', () => {
     const result = listQuerySchema.parse({ page: '2', pageSize: '15' });
     expect(result).toMatchObject({ page: 2, pageSize: 15, sortBy: 'CreateDate', sortOrder: 'desc', field: 'all' });
   });
 
-  test('từ chối sortBy ngoài whitelist', () => {
+  test('tá»« chá»‘i sortBy ngoÃ i whitelist', () => {
     const result = listQuerySchema.safeParse({ sortBy: 'DROP TABLE' });
     expect(result.success).toBe(false);
-    expect(result.error.issues[0].message).toBe('sortBy không hợp lệ');
+    expect(result.error.issues[0].message).toBe('sortBy khÃ´ng há»£p lá»‡');
   });
 
-  test('update phải có ít nhất một trường', () => {
+  test('update pháº£i cÃ³ Ã­t nháº¥t má»™t trÆ°á»ng', () => {
     expect(productUpdateSchema.safeParse({}).success).toBe(false);
   });
 });
