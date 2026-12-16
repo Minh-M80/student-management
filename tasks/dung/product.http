@@ -1,0 +1,111 @@
+@baseUrl = http://localhost:5000/api
+@token = paste-access-token-here
+@productId = 1
+
+### Đăng nhập lấy access token
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "123456"
+}
+
+### Danh sách mặc định
+GET {{baseUrl}}/products?page=1&pageSize=10
+Authorization: Bearer {{token}}
+
+### Tìm kiếm và lọc
+GET {{baseUrl}}/products?q=bút&field=all&type=Văn phòng phẩm&minPrice=0&maxPrice=100000&page=1&pageSize=15&sortBy=Price&sortOrder=asc
+Authorization: Bearer {{token}}
+
+### Danh sách loại sản phẩm
+GET {{baseUrl}}/products/meta/types
+Authorization: Bearer {{token}}
+
+### Chi tiết
+GET {{baseUrl}}/products/{{productId}}
+Authorization: Bearer {{token}}
+
+### Thêm sản phẩm không ảnh
+POST {{baseUrl}}/products
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=ProductBoundary
+
+--ProductBoundary
+Content-Disposition: form-data; name="ProductName"
+
+Bút test REST Client
+--ProductBoundary
+Content-Disposition: form-data; name="ProductType"
+
+Văn phòng phẩm
+--ProductBoundary
+Content-Disposition: form-data; name="Quantity"
+
+10
+--ProductBoundary
+Content-Disposition: form-data; name="Unit"
+
+Cái
+--ProductBoundary
+Content-Disposition: form-data; name="Price"
+
+5000
+--ProductBoundary
+Content-Disposition: form-data; name="Description"
+
+Sản phẩm tạo từ product.http
+--ProductBoundary--
+
+### Sửa sản phẩm
+PUT {{baseUrl}}/products/{{productId}}
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=ProductBoundary
+
+--ProductBoundary
+Content-Disposition: form-data; name="ProductName"
+
+Bút test đã sửa
+--ProductBoundary
+Content-Disposition: form-data; name="Quantity"
+
+20
+--ProductBoundary--
+
+### Xóa ảnh của sản phẩm
+PUT {{baseUrl}}/products/{{productId}}
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=ProductBoundary
+
+--ProductBoundary
+Content-Disposition: form-data; name="removeImage"
+
+true
+--ProductBoundary--
+
+### Sao chép một sản phẩm
+POST {{baseUrl}}/products/{{productId}}/duplicate
+Authorization: Bearer {{token}}
+
+### Sao chép nhiều sản phẩm
+POST {{baseUrl}}/products/bulk-duplicate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "ids": [1, 2]
+}
+
+### Xóa một sản phẩm
+DELETE {{baseUrl}}/products/{{productId}}
+Authorization: Bearer {{token}}
+
+### Xóa nhiều sản phẩm
+POST {{baseUrl}}/products/bulk-delete
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "ids": [14, 15]
+}
