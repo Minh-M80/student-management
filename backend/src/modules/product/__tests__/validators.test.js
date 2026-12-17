@@ -1,4 +1,4 @@
-﻿const { productCreateSchema, productUpdateSchema, listQuerySchema } = require('../validators');
+const { productCreateSchema, productUpdateSchema, listQuerySchema } = require('../validators');
 
 describe('Product validators', () => {
   const validProduct = {
@@ -32,7 +32,7 @@ describe('Product validators', () => {
   test('tá»« chá»‘i giÃ¡ cÃ³ quÃ¡ hai chá»¯ sá»‘ tháº­p phÃ¢n', () => {
     const result = productCreateSchema.safeParse({ ...validProduct, Price: '10.123' });
     expect(result.success).toBe(false);
-    expect(result.error.issues[0].message).toContain('2 chá»¯ sá»‘ tháº­p phÃ¢n');
+    expect(result.error.issues[0].message).toContain('2 chữ số thập phân');
   });
 
   test('coerce vÃ  Ã¡p dá»¥ng máº·c Ä‘á»‹nh cho query danh sÃ¡ch', () => {

@@ -29,21 +29,26 @@ function compactParams(params = {}) {
 }
 
 function unwrapListPayload(payload) {
-  const data = payload?.data ?? payload;
-  const rows = data?.items ?? data?.rows ?? data?.products ?? data?.data ?? [];
-  const meta = data?.meta ?? {};
+  // Backend pagination is { success, data: [], meta: {} }.
+  // Keep support for the optional smart-search response shapes as well.
+  const rows = Array.isArray(payload?.data)
+    ? payload.data
+    : Array.isArray(payload)
+      ? payload
+      : payload?.data?.items ?? payload?.data?.rows ?? payload?.data?.products ?? payload?.data?.data ?? payload?.items ?? payload?.rows ?? payload?.products ?? [];
+  const meta = payload?.meta ?? (Array.isArray(payload?.data) ? {} : payload?.data?.meta) ?? {};
+  const source = Array.isArray(payload?.data) ? payload : payload?.data ?? payload;
 
   return {
     rows: Array.isArray(rows) ? rows : [],
     meta: {
       ...meta,
-      total: meta.total ?? data?.total ?? 0,
-      page: meta.page ?? data?.page,
-      pageSize: meta.pageSize ?? data?.pageSize,
+      total: meta.total ?? source?.total ?? 0,
+      page: meta.page ?? source?.page,
+      pageSize: meta.pageSize ?? source?.pageSize,
     },
   };
 }
-
 export function useProducts(params = {}) {
   const queryClient = useQueryClient();
   const queryParams = compactParams(params);
@@ -59,7 +64,10 @@ export function useProducts(params = {}) {
       field: queryParams.field,
       filters: params.filters || {},
     }],
-    queryFn: () => productsApi.list(queryParams),
+    queryFn: async () => {
+      if (!params.smart) return productsApi.list(queryParams);
+      try { return await productsApi.smartList(queryParams); } catch { return productsApi.list(queryParams); }
+    },
     placeholderData: keepPreviousData,
   });
 
