@@ -4,6 +4,7 @@ const unwrap = (request) => request.then(({ data }) => data);
 
 export const productsApi = {
   list: (params) => unwrap(api.get('/products', { params })),
+  smartList: (params) => unwrap(api.get('/search/products', { params })),
   get: (id) => unwrap(api.get('/products/' + id)),
   create: (formData) => unwrap(api.post('/products', formData)),
   update: (id, formData) => unwrap(api.put('/products/' + id, formData)),

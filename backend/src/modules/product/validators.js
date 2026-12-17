@@ -1,4 +1,4 @@
-﻿const { z } = require('zod');
+const { z } = require('zod');
 
 const emptyToUndefined = (value) => {
   if (typeof value === 'string' && value.trim() === '') return undefined;
@@ -32,9 +32,9 @@ const quantitySchema = requiredNumber('Sá»‘ lÆ°á»£ng khÃ´ng há»£p 
   .refine((value) => value >= 0, 'Sá»‘ lÆ°á»£ng pháº£i >= 0')
   .refine(Number.isInteger, 'Sá»‘ lÆ°á»£ng pháº£i lÃ  sá»‘ nguyÃªn >= 0');
 
-const priceSchema = requiredNumber('GiÃ¡ khÃ´ng há»£p lá»‡')
-  .refine((value) => value >= 0, 'GiÃ¡ pháº£i >= 0')
-  .refine((value) => Number.isInteger(value * 100), 'GiÃ¡ chá»‰ Ä‘Æ°á»£c cÃ³ tá»‘i Ä‘a 2 chá»¯ sá»‘ tháº­p phÃ¢n');
+const priceSchema = requiredNumber('Giá không hợp lệ')
+  .refine((value) => value >= 0, 'Giá phải >= 0')
+  .refine((value) => Number.isInteger(value * 100), 'Giá chỉ được có tối đa 2 chữ số thập phân');
 
 const productFields = {
   ProductName: requiredTrimmedString(255, 'TÃªn sáº£n pháº©m khÃ´ng Ä‘Æ°á»£c Ä‘á»ƒ trá»‘ng', 'TÃªn sáº£n pháº©m'),

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Alert, Button, Card, Col, Descriptions, Drawer, Dropdown,
   Empty, Form, Image, Input, InputNumber, Modal, Popconfirm, Row, Select,
-  Space, Table, Tag, Tooltip, Upload, message,
+  Space, Switch, Table, Tag, Tooltip, Upload, message,
 } from 'antd';
 import {
   DeleteOutlined, EditOutlined, EyeOutlined, MoreOutlined, PlusOutlined,
@@ -12,16 +12,22 @@ import dayjs from 'dayjs';
 import { useSearchParams } from 'react-router-dom';
 import { productsApi } from '../api.js';
 import { useProductTypes, useProducts } from '../hooks/useProducts.js';
+import { useHotkeys } from '../hooks/useHotkeys.js';
+import { PRODUCT_SHORTCUTS, shortcutList } from '../shortcuts.js';
+import { downloadProductExport } from '../api.importExport.js';
+import ImportExportModal from '../components/ImportExportModal.jsx';
+import { productImageUrl } from '../imageUrl.js';
 import { usePermission } from '../../../core/auth/usePermission.js';
 
 const defaultColumns = ['id', 'image', 'name', 'type', 'quantity', 'unit', 'price', 'description', 'dates', 'actions'];
+const exportColumnMap = { id: 'ProductID', image: 'PathImage', name: 'ProductName', type: 'ProductType', quantity: 'Quantity', unit: 'Unit', price: 'Price', description: 'Description', dates: 'UpdateDate' };
 const columnLabels = { id: 'Mã SP', image: 'Ảnh', name: 'Tên sản phẩm', type: 'Loại', quantity: 'Số lượng', unit: 'Đơn vị', price: 'Giá', description: 'Mô tả', dates: 'Ngày cập nhật', actions: 'Thao tác' };
 const money = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' });
 const dateFormat = 'DD/MM/YYYY HH:mm';
 
 function productId(row) { return row.ProductID ?? row.productId ?? row.id; }
 function productName(row) { return row.ProductName ?? row.productName ?? row.name; }
-function productImage(row) { return row.PathImage ?? row.pathImage ?? row.imageUrl; }
+function productImage(row) { return productImageUrl(row.PathImage ?? row.pathImage ?? row.imageUrl); }
 function fieldError(form, error) {
   const errors = error.response?.data?.errors || [];
   if (errors.length) form.setFields(errors.map((item) => ({ name: item.field?.split('.') || item.path, errors: [item.message] })));
@@ -44,6 +50,7 @@ function ProductPage() {
   const [page, setPage] = useState(Number(searchParams.get('page')) || 1);
   const [pageSize, setPageSize] = useState(Number(searchParams.get('pageSize')) || 10);
   const [q, setQ] = useState(searchParams.get('q') || '');
+  const [smart, setSmart] = useState(false);
   const [field, setField] = useState(searchParams.get('field') || undefined);
   const [filters, setFilters] = useState({});
   const [selectedRowKeys, setSelectedRowKeys] = useState([]);
@@ -51,12 +58,14 @@ function ProductPage() {
   const [detail, setDetail] = useState(null);
   const [formOpen, setFormOpen] = useState(false);
   const [columnOpen, setColumnOpen] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
   const [visibleColumns, setVisibleColumns] = useState(defaultColumns);
   const [error, setError] = useState('');
   const debounceRef = useRef();
   const { data: typePayload } = useProductTypes();
   const types = Array.isArray(typePayload) ? typePayload : [];
-  const { products, meta, isLoading, isFetching, refetch, create, update, remove, bulkRemove, duplicate, bulkDuplicate } = useProducts({ page, pageSize, q, field, filters });
+  const { products, meta, isLoading, isFetching, refetch, create, update, remove, bulkRemove, duplicate, bulkDuplicate } = useProducts({ page, pageSize, q, field, filters, smart });
 
   useEffect(() => {
     try {
@@ -72,6 +81,15 @@ function ProductPage() {
     setSearchParams(next, { replace: true });
   }, [page, pageSize, q, field, setSearchParams]);
 
+  const exportProducts = async (format = 'xlsx') => {
+    try {
+      const columns = visibleColumns.map((key) => exportColumnMap[key]).filter(Boolean).join(',');
+      await downloadProductExport({ format, ...(selectedRowKeys.length ? { ids: selectedRowKeys.join(',') } : filters), columns });
+      message.success('Đã tải file xuất dữ liệu.');
+    } catch (requestError) {
+      setError(requestError.response?.data?.message || 'Không thể xuất dữ liệu.');
+    }
+  };
   const setColumns = (columns) => {
     const next = columns.length ? columns : ['name'];
     setVisibleColumns(next);
@@ -100,6 +118,19 @@ function ProductPage() {
     } catch (e) { setError(e.response?.data?.message || 'Không thể hoàn tất thao tác.'); }
   } });
 
+  useHotkeys({
+    create: { ...PRODUCT_SHORTCUTS.create, permission: 'product.create', run: openCreate },
+    edit: { ...PRODUCT_SHORTCUTS.edit, permission: 'product.update', run: () => selectedRowKeys.length === 1 && openEdit(products.find((row) => productId(row) === selectedRowKeys[0])) },
+    view: { ...PRODUCT_SHORTCUTS.view, run: () => selectedRowKeys.length === 1 && setDetail(products.find((row) => productId(row) === selectedRowKeys[0])) },
+    delete: { ...PRODUCT_SHORTCUTS.delete, permission: 'product.delete', run: () => selectedRowKeys.length && bulkAction('delete') },
+    duplicate: { ...PRODUCT_SHORTCUTS.duplicate, permission: 'product.duplicate', run: () => selectedRowKeys.length && bulkAction('duplicate') },
+    columns: { ...PRODUCT_SHORTCUTS.columns, run: () => setColumnOpen(true) },
+    import: { ...PRODUCT_SHORTCUTS.import, permission: 'product.import', run: () => setImportOpen(true) },
+    export: { ...PRODUCT_SHORTCUTS.export, permission: 'product.export', run: () => exportProducts('xlsx') },
+    reload: { ...PRODUCT_SHORTCUTS.reload, run: () => refetch() },
+    help: { ...PRODUCT_SHORTCUTS.help, run: () => setHelpOpen(true) },
+    close: { ...PRODUCT_SHORTCUTS.close, run: () => { setFormOpen(false); setImportOpen(false); setHelpOpen(false); setDetail(null); } },
+  }, { modalOpen: formOpen || importOpen || helpOpen, can });
   const columns = useMemo(() => {
     const all = {
       id: { title: 'Mã SP', key: 'id', render: (_, row) => `SP${String(productId(row)).padStart(6, '0')}` },
@@ -136,11 +167,17 @@ function ProductPage() {
         <InputNumber min={0} placeholder="Giá từ" onChange={(value) => setFilters((old) => ({ ...old, minPrice: value }))} />
         <InputNumber min={0} placeholder="Giá đến" onChange={(value) => setFilters((old) => ({ ...old, maxPrice: value }))} />
         {can('product.create') && <Button type="primary" icon={<PlusOutlined />} onClick={openCreate}>Thêm sản phẩm</Button>}
-        <Dropdown menu={{ items: [{ key: 'columns', label: 'Chọn cột', icon: <SettingOutlined />, onClick: () => setColumnOpen(true) }, { key: 'clear', label: 'Xóa bộ lọc', onClick: () => { setFilters({}); setQ(''); setField(undefined); setPage(1); } }] }}><Button icon={<MoreOutlined />} /></Dropdown>
-      </Space>
+        <Dropdown menu={{ items: [
+          ...(can('product.import') ? [{ key: 'import', label: 'Import', onClick: () => setImportOpen(true) }] : []),
+          ...(can('product.export') ? [{ key: 'export', label: 'Export', children: ['xlsx', 'csv', 'json', 'xml'].map((format) => ({ key: format, label: `Export ${format.toUpperCase()}`, onClick: () => exportProducts(format) })) }] : []),
+          { key: 'columns', label: 'Chọn cột', icon: <SettingOutlined />, onClick: () => setColumnOpen(true) },
+          { key: 'clear', label: 'Xóa bộ lọc', onClick: () => { setFilters({}); setQ(''); setField(undefined); setPage(1); } },
+        ] }}><Button icon={<MoreOutlined />} /></Dropdown>      </Space>
       {selectedRowKeys.length > 0 && <Space style={{ marginTop: 16 }}><span>Đã chọn {selectedRowKeys.length}</span><Button onClick={() => setSelectedRowKeys([])}>Bỏ chọn</Button>{can('product.duplicate') && <Button onClick={() => bulkAction('duplicate')}>Nhân bản</Button>}{can('product.delete') && <Button danger onClick={() => bulkAction('delete')}>Xóa đã chọn</Button>}</Space>}
     </Card>
     <Table rowKey={(row) => productId(row)} rowSelection={rowSelection} columns={columns} dataSource={products} loading={isLoading} className={isFetching && !isLoading ? 'product-table-fetching' : ''} locale={{ emptyText: <Empty description="Chưa có sản phẩm" /> }} onChange={changeTable} pagination={{ current: page, pageSize, total: meta.total, showSizeChanger: true, pageSizeOptions: [10, 15], showTotal: (total) => `Tổng ${total} sản phẩm` }} scroll={{ x: 1100 }} />
+    <ImportExportModal open={importOpen} onClose={() => setImportOpen(false)} onDone={() => refetch()} />
+    <Modal title="Ph�m t?t Product" open={helpOpen} onCancel={() => setHelpOpen(false)} footer={null}><Space direction="vertical">{shortcutList.map((item) => <div key={item.label}><Tag>{item.label}</Tag>{item.description}</div>)}</Space></Modal>
     <ProductFormModal open={formOpen} editing={editing} form={form} loading={create.isPending || update.isPending} onCancel={() => setFormOpen(false)} onSubmit={submit} types={types} />
     <ProductDetailDrawer row={detail} open={Boolean(detail)} onClose={() => setDetail(null)} onEdit={(row) => { setDetail(null); openEdit(row); }} />
     <ColumnSettings open={columnOpen} columns={visibleColumns} onClose={() => setColumnOpen(false)} onChange={setColumns} />

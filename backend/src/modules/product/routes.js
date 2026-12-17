@@ -19,6 +19,14 @@ const uploadImage = createUploader({
   allowedMimes: ['image/jpeg', 'image/png', 'image/webp'],
 });
 
+const uploadImport = createUploader({
+  dir: 'product-imports',
+  maxMB: Number(process.env.PRODUCT_IMPORT_MAX_MB || 10),
+  allowedMimes: ['text/csv', 'application/csv', 'application/json', 'text/json', 'text/xml', 'application/xml', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/octet-stream'],
+});
+router.get('/export', authenticate, requirePermission('product.export'), controller.exportProducts);
+router.get('/import-template', authenticate, requirePermission('product.import'), controller.importTemplate);
+router.post('/import', authenticate, requirePermission('product.import'), uploadImport.single('file'), controller.importProducts);
 router.get('/meta/types', authenticate, requirePermission('product.read'), controller.types);
 router.get('/', authenticate, requirePermission('product.read'), validate({ query: listQuerySchema }), controller.list);
 router.get('/:id', authenticate, requirePermission('product.read'), validate({ params: idParamsSchema }), controller.get);

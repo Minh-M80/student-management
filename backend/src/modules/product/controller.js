@@ -2,6 +2,8 @@ const fs = require('node:fs/promises');
 const asyncHandler = require('../../core/utils/asyncHandler');
 const { ok, paginated } = require('../../core/utils/response');
 const service = require('./service');
+const importExport = require('./importExport');
+const AppError = require('../../core/utils/AppError');
 
 async function cleanupUploadedFile(file) {
   if (!file?.path) return;
@@ -58,4 +60,17 @@ const bulkDuplicate = asyncHandler(async (req, res) => ok(
   201,
 ));
 
-module.exports = { list, types, get, create, update, remove, bulkDelete, duplicate, bulkDuplicate };
+const exportProducts = asyncHandler(async (req, res) => importExport.exportFile(res, {
+  ...req.query,
+  ids: req.query.ids ? req.query.ids.split(',').map(Number).filter(Number.isInteger) : undefined,
+}));
+const importTemplate = asyncHandler(async (req, res) => importExport.template(res, req.query.format || 'xlsx'));
+const importProducts = asyncHandler(async (req, res, next) => {
+  try {
+    if (!req.file) return next(new AppError('VALIDATION_ERROR', 'C?n ch?n file d? nh?p.', 400));
+    const result = await importExport.importFile(req.file, { mode: req.body.mode === 'update' ? 'update' : 'skip', dryRun: String(req.body.dryRun).toLowerCase() === 'true' }, req.user.id);
+    return ok(res, result);
+  } finally { await cleanupUploadedFile(req.file); }
+});
+
+module.exports = { list, types, get, create, update, remove, bulkDelete, duplicate, bulkDuplicate, exportProducts, importTemplate, importProducts };
