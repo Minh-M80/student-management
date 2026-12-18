@@ -1,4 +1,15 @@
 services:
+  meilisearch:
+    image: getmeili/meilisearch:v1.60.1
+    environment:
+      MEILI_ENV: development
+      MEILI_MASTER_KEY: "${MEILI_MASTER_KEY:?Set MEILI_MASTER_KEY in the environment or use --env-file backend/.env}"
+    ports:
+      - '7700:7700'
+    volumes:
+      - meilisearch-data:/meili_data
+    restart: unless-stopped
+
   mysql:
     image: mysql:8.0
     profiles: [local-mysql]
@@ -16,4 +27,5 @@ services:
       retries: 20
 
 volumes:
+  meilisearch-data:
   student-management-mysql:
