@@ -1,4 +1,4 @@
-﻿process.env.JWT_ACCESS_SECRET = 'test-access-secret';
+process.env.JWT_ACCESS_SECRET = 'test-access-secret';
 
 const express = require('express');
 const request = require('supertest');
@@ -8,6 +8,7 @@ jest.mock('../../../core/middlewares/auth', () => {
     guest: ['product.read'],
     student: ['product.read'],
     admin: ['product.read', 'product.create', 'product.update', 'product.delete', 'product.duplicate'],
+    teacher: ['product.read'],
   };
   return {
     authenticate: (req, _res, next) => {
@@ -81,5 +82,21 @@ describe('Product routes', () => {
     expect(response.body.success).toBe(true);
     expect(response.body.data.ProductID).toBe(2);
   });
-});
+
+  test('teacher cannot mutate products', async () => {
+    const create = await request(app).post('/api/products').set('x-test-user', 'teacher').send({});
+    const update = await request(app).put('/api/products/1').set('x-test-user', 'teacher').send({ ProductName: 'Blocked' });
+    const remove = await request(app).delete('/api/products/1').set('x-test-user', 'teacher');
+    expect(create.status).toBe(403);
+    expect(update.status).toBe(403);
+    expect(remove.status).toBe(403);
+  });
+  test('student cannot mutate products', async () => {
+    const create = await request(app).post('/api/products').set('x-test-user', 'student').send({});
+    const update = await request(app).put('/api/products/1').set('x-test-user', 'student').send({ ProductName: 'Blocked' });
+    const remove = await request(app).delete('/api/products/1').set('x-test-user', 'student');
+    expect(create.status).toBe(403);
+    expect(update.status).toBe(403);
+    expect(remove.status).toBe(403);
+  });});
 

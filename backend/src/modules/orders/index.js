@@ -1,0 +1,1 @@
+module.exports = { basePath: '/orders', router: require('./routes') };

@@ -1,6 +1,6 @@
 export default [{
   key: 'products',
-  label: 'Sản phẩm',
+  label: 'Cửa hàng / Sản phẩm',
   icon: 'ShoppingOutlined',
   path: '/products',
   permission: 'product.read',

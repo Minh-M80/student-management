@@ -16,6 +16,7 @@ import { useHotkeys } from '../hooks/useHotkeys.js';
 import { PRODUCT_SHORTCUTS, shortcutList } from '../shortcuts.js';
 import { downloadProductExport } from '../api.importExport.js';
 import ImportExportModal from '../components/ImportExportModal.jsx';
+import ProductShop from '../components/ProductShop.jsx';
 import { productImageUrl } from '../imageUrl.js';
 import { usePermission } from '../../../core/auth/usePermission.js';
 
@@ -43,7 +44,7 @@ function toFormData(values) {
   return formData;
 }
 
-function ProductPage() {
+function ProductManagementPage() {
   const { can } = usePermission();
   const [searchParams, setSearchParams] = useSearchParams();
   const [form] = Form.useForm();
@@ -197,6 +198,12 @@ function ColumnSettings({ open, columns, onClose, onChange }) {
   const [value, setValue] = useState(columns);
   useEffect(() => setValue(columns), [columns, open]);
   return <Modal title="Cài đặt cột" open={open} onCancel={onClose} onOk={() => { onChange(value); onClose(); }}><Select mode="multiple" style={{ width: '100%' }} value={value} onChange={setValue} options={defaultColumns.filter((key) => key !== 'actions').map((key) => ({ value: key, label: columnLabels[key] }))} /></Modal>;
+}
+
+function ProductPage() {
+  const { can } = usePermission();
+  if (can('product.create')) return <ProductManagementPage />;
+  return <ProductShop canBuy={can('cart.create')} canOrders={can('order.read')} />;
 }
 
 export default ProductPage;
