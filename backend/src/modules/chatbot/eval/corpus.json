@@ -1,0 +1,82 @@
+[
+  {
+    "key": "regulation:REG-01",
+    "title": "Quy chế thi cử",
+    "content": "Sinh viên phải có mặt trước giờ thi 15 phút và mang theo thẻ sinh viên. Không được mang điện thoại vào phòng thi. Sinh viên vi phạm quy chế thi lần đầu bị đình chỉ thi môn đó và bị điểm 0 cho môn đó. Điểm tổng kết môn bằng 40% điểm giữa kỳ cộng 60% điểm cuối kỳ. Sinh viên có điểm tổng kết dưới 4.0 phải học lại."
+  },
+  {
+    "key": "faq:FAQ-01",
+    "title": "Hướng dẫn đăng ký học phần",
+    "content": "Sinh viên đăng ký học phần trong 2 tuần đầu của mỗi học kỳ. Mỗi học kỳ đăng ký tối thiểu 14 tín chỉ và tối đa 24 tín chỉ. Muốn hủy học phần phải gửi đơn cho giảng viên phụ trách trước tuần thứ 4 của học kỳ. Mọi thắc mắc liên hệ phòng đào tạo."
+  },
+  {
+    "key": "faq:FAQ-02",
+    "title": "Hướng dẫn mua giáo trình và đồng phục",
+    "content": "Giáo trình, văn phòng phẩm và đồng phục được bán tại cửa hàng của trường. Danh sách sản phẩm, giá và số lượng tồn kho xem trong mục Sản phẩm. Sinh viên được mua tối đa 2 bộ đồng phục mỗi năm học với giá ưu đãi."
+  },
+  {
+    "key": "product:1",
+    "title": "Giáo trình Lập trình Web",
+    "content": "Sản phẩm: Giáo trình Lập trình Web. Loại: Sách. Giá: 85000 đồng. Tồn kho: 120 cuốn. Mô tả: Giáo trình HTML, CSS, JavaScript, Node.js, React cho sinh viên năm 2."
+  },
+  {
+    "key": "product:2",
+    "title": "Giáo trình Cơ sở dữ liệu",
+    "content": "Sản phẩm: Giáo trình Cơ sở dữ liệu. Loại: Sách. Giá: 78000 đồng. Tồn kho: 95 cuốn. Mô tả: Mô hình quan hệ, SQL nâng cao và thiết kế CSDL MySQL."
+  },
+  {
+    "key": "product:3",
+    "title": "Sách Nhập môn Trí tuệ nhân tạo",
+    "content": "Sản phẩm: Sách Nhập môn Trí tuệ nhân tạo. Loại: Sách. Giá: 120000 đồng. Tồn kho: 60 cuốn. Mô tả: Học máy, xử lý ngôn ngữ tự nhiên, RAG và chatbot."
+  },
+  {
+    "key": "product:7",
+    "title": "Máy tính Casio FX-580VN X",
+    "content": "Sản phẩm: Máy tính Casio FX-580VN X. Loại: Thiết bị học tập. Giá: 650000 đồng. Tồn kho: 80 cái. Mô tả: Máy tính khoa học cho sinh viên kỹ thuật."
+  },
+  {
+    "key": "product:8",
+    "title": "USB Kingston 64GB",
+    "content": "Sản phẩm: USB Kingston 64GB. Loại: Thiết bị điện tử. Giá: 120000 đồng. Tồn kho: 150 cái. Mô tả: USB 3.2 tốc độ cao, bảo hành 12 tháng."
+  },
+  {
+    "key": "product:15",
+    "title": "Tai nghe Sony WH-CH520",
+    "content": "Sản phẩm: Tai nghe Sony WH-CH520. Loại: Thiết bị điện tử. Giá: 950000 đồng. Tồn kho: 40 cái. Mô tả: Tai nghe Bluetooth pin 50 giờ, có micro."
+  },
+  {
+    "key": "course:WEB101",
+    "title": "WEB101 – Lập trình Web",
+    "content": "Môn học WEB101: Lập trình Web. Số tín chỉ: 3. Mô tả: HTML, CSS, JavaScript, Node.js và React cơ bản."
+  },
+  {
+    "key": "course:DB101",
+    "title": "DB101 – Cơ sở dữ liệu",
+    "content": "Môn học DB101: Cơ sở dữ liệu. Số tín chỉ: 3. Mô tả: Mô hình quan hệ, SQL, thiết kế CSDL với MySQL."
+  },
+  {
+    "key": "course:AI101",
+    "title": "AI101 – Nhập môn Trí tuệ nhân tạo",
+    "content": "Môn học AI101: Nhập môn Trí tuệ nhân tạo. Số tín chỉ: 3. Mô tả: Học máy cơ bản, NLP, RAG và chatbot."
+  },
+  {
+    "key": "course:SE101",
+    "title": "SE101 – Công nghệ phần mềm",
+    "content": "Môn học SE101: Công nghệ phần mềm. Số tín chỉ: 3. Mô tả: Quy trình phát triển phần mềm, Git, làm việc nhóm."
+  },
+  {
+    "key": "class:CNTT01",
+    "title": "CNTT01 – Công nghệ thông tin 01",
+    "content": "Lớp CNTT01: Công nghệ thông tin 01. Niên khóa: 2023-2027."
+  },
+  {
+    "key": "class:CNTT02",
+    "title": "CNTT02 – Công nghệ thông tin 02",
+    "content": "Lớp CNTT02: Công nghệ thông tin 02. Niên khóa: 2023-2027."
+  },
+  {
+    "key": "grade:sample",
+    "title": "Bảng điểm cá nhân mẫu",
+    "content": "Sinh viên mẫu SV-MAU. Môn WEB101 – Lập trình Web, học kỳ 2025-HK1: điểm giữa kỳ 8.0, điểm cuối kỳ 9.0, điểm tổng kết 8.6. Môn DB101 – Cơ sở dữ liệu, học kỳ 2025-HK1: điểm giữa kỳ 7.0, điểm cuối kỳ 7.5, điểm tổng kết 7.3. Môn SE101 – Công nghệ phần mềm: điểm giữa kỳ 7.5, chưa có điểm cuối kỳ."
+  }
+]

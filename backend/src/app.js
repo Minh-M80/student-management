@@ -12,7 +12,9 @@ const errorHandler = require('./core/middlewares/errorHandler');
 const app = express();
 
 fs.mkdirSync(config.uploadDir, { recursive: true });
-app.use(helmet());
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: 'cross-origin' },
+}));
 app.use(cors({ origin: config.corsOrigin, credentials: true }));
 app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: true }));

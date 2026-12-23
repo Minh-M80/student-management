@@ -352,7 +352,7 @@ SELECT r.id, p.id, 'all' FROM roles r JOIN permissions p
                 'class.read','class.update',
                 'course.read','grade.read','grade.update',
                 'teacher.read',
-                'product.read','product.export',
+                'product.read',
                 'chatbot.use','search.use')
 WHERE r.code = 'teacher';
 -- teacher: phạm vi own (chỉ hồ sơ / môn của mình)

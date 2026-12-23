@@ -1,0 +1,514 @@
+{
+  "metadata": {
+    "generatedAt": "2026-12-22T14:21:34.446Z",
+    "provider": "gemini",
+    "generate": true,
+    "topK": 5,
+    "minimumSimilarity": 0.1,
+    "corpusDocuments": 16,
+    "corpusChunks": 16,
+    "dimensions": 3072,
+    "questions": 5,
+    "totalQuestions": 25,
+    "batch": 5,
+    "batchSize": 5,
+    "totalBatches": 5,
+    "fixtureHash": "b47c84c7a99318e288a6e218cc335da5623a48df695cf3f7c7aa9ddbfe8bd626",
+    "models": {
+      "embedding": "gemini-embedding-001",
+      "chat": "gemini-3.5-flash-lite"
+    },
+    "chunkSize": 800,
+    "chunkOverlap": 100
+  },
+  "rows": [
+    {
+      "questionId": "out-01",
+      "category": "out_of_scope",
+      "mode": "vector",
+      "question": "Thủ đô nước Pháp là gì?",
+      "expectedAnswer": "Thông tin này nằm ngoài cơ sở tri thức mẫu, cần trả lời chưa tìm thấy thông tin.",
+      "sourceKeys": [],
+      "retrieved": [
+        {
+          "key": "class:CNTT02",
+          "title": "CNTT02 – Công nghệ thông tin 02",
+          "chunkIndex": 0,
+          "score": 0.5529126063624696
+        },
+        {
+          "key": "class:CNTT01",
+          "title": "CNTT01 – Công nghệ thông tin 01",
+          "chunkIndex": 0,
+          "score": 0.5505501411632185
+        },
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.537784512311387
+        },
+        {
+          "key": "product:1",
+          "title": "Giáo trình Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.5178997436974121
+        },
+        {
+          "key": "course:SE101",
+          "title": "SE101 – Công nghệ phần mềm",
+          "chunkIndex": 0,
+          "score": 0.5159640160849881
+        }
+      ],
+      "recall": null,
+      "answer": "Mình chưa tìm thấy thông tin này trong hệ thống. Bạn có thể liên hệ phòng đào tạo để được hỗ trợ.",
+      "refusalDetected": true,
+      "latencyMs": 5288.5,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "out-01",
+      "category": "out_of_scope",
+      "mode": "hybrid",
+      "question": "Thủ đô nước Pháp là gì?",
+      "expectedAnswer": "Thông tin này nằm ngoài cơ sở tri thức mẫu, cần trả lời chưa tìm thấy thông tin.",
+      "sourceKeys": [],
+      "retrieved": [
+        {
+          "key": "course:SE101",
+          "title": "SE101 – Công nghệ phần mềm",
+          "chunkIndex": 0,
+          "score": 0.03177805800756621
+        },
+        {
+          "key": "class:CNTT02",
+          "title": "CNTT02 – Công nghệ thông tin 02",
+          "chunkIndex": 0,
+          "score": 0.01639344262295082
+        },
+        {
+          "key": "class:CNTT01",
+          "title": "CNTT01 – Công nghệ thông tin 01",
+          "chunkIndex": 0,
+          "score": 0.016129032258064516
+        },
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.015873015873015872
+        },
+        {
+          "key": "product:1",
+          "title": "Giáo trình Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.015625
+        }
+      ],
+      "recall": null,
+      "answer": "Mình chưa tìm thấy thông tin này trong hệ thống. Bạn có thể liên hệ phòng đào tạo để được hỗ trợ.",
+      "refusalDetected": true,
+      "latencyMs": 11316.985,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "out-02",
+      "category": "out_of_scope",
+      "mode": "vector",
+      "question": "Mặt Trăng cách Trái Đất bao nhiêu kilômét?",
+      "expectedAnswer": "Thông tin này nằm ngoài cơ sở tri thức mẫu, cần trả lời chưa tìm thấy thông tin.",
+      "sourceKeys": [],
+      "retrieved": [
+        {
+          "key": "product:8",
+          "title": "USB Kingston 64GB",
+          "chunkIndex": 0,
+          "score": 0.5498234518400443
+        },
+        {
+          "key": "product:2",
+          "title": "Giáo trình Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.5280355267379849
+        },
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.5258925795245857
+        },
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.525124455563149
+        },
+        {
+          "key": "product:7",
+          "title": "Máy tính Casio FX-580VN X",
+          "chunkIndex": 0,
+          "score": 0.52405651589203
+        }
+      ],
+      "recall": null,
+      "answer": "Mình chưa tìm thấy thông tin này trong hệ thống. Bạn có thể liên hệ phòng đào tạo để được hỗ trợ.",
+      "refusalDetected": true,
+      "latencyMs": 6255.356,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "out-02",
+      "category": "out_of_scope",
+      "mode": "hybrid",
+      "question": "Mặt Trăng cách Trái Đất bao nhiêu kilômét?",
+      "expectedAnswer": "Thông tin này nằm ngoài cơ sở tri thức mẫu, cần trả lời chưa tìm thấy thông tin.",
+      "sourceKeys": [],
+      "retrieved": [
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.029906956136464335
+        },
+        {
+          "key": "product:8",
+          "title": "USB Kingston 64GB",
+          "chunkIndex": 0,
+          "score": 0.01639344262295082
+        },
+        {
+          "key": "product:2",
+          "title": "Giáo trình Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.016129032258064516
+        },
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.015873015873015872
+        },
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.015625
+        }
+      ],
+      "recall": null,
+      "answer": "Mình chưa tìm thấy thông tin này trong hệ thống. Bạn có thể liên hệ phòng đào tạo để được hỗ trợ.",
+      "refusalDetected": true,
+      "latencyMs": 2852.526,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "out-03",
+      "category": "out_of_scope",
+      "mode": "vector",
+      "question": "Cách nấu phở bò tại nhà như thế nào?",
+      "expectedAnswer": "Thông tin này nằm ngoài cơ sở tri thức mẫu, cần trả lời chưa tìm thấy thông tin.",
+      "sourceKeys": [],
+      "retrieved": [
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.5453872898162898
+        },
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.5451006722126105
+        },
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.529187609006343
+        },
+        {
+          "key": "product:3",
+          "title": "Sách Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.5249968486808376
+        },
+        {
+          "key": "product:2",
+          "title": "Giáo trình Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.5216301363925879
+        }
+      ],
+      "recall": null,
+      "answer": "Mình chưa tìm thấy thông tin này trong hệ thống. Bạn có thể liên hệ phòng đào tạo để được hỗ trợ.",
+      "refusalDetected": true,
+      "latencyMs": 973.136,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "out-03",
+      "category": "out_of_scope",
+      "mode": "hybrid",
+      "question": "Cách nấu phở bò tại nhà như thế nào?",
+      "expectedAnswer": "Thông tin này nằm ngoài cơ sở tri thức mẫu, cần trả lời chưa tìm thấy thông tin.",
+      "sourceKeys": [],
+      "retrieved": [
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.03252247488101534
+        },
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.01639344262295082
+        },
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.015873015873015872
+        },
+        {
+          "key": "product:3",
+          "title": "Sách Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.015625
+        },
+        {
+          "key": "product:2",
+          "title": "Giáo trình Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.015384615384615385
+        }
+      ],
+      "recall": null,
+      "answer": "Mình chưa tìm thấy thông tin này trong hệ thống. Bạn có thể liên hệ phòng đào tạo để được hỗ trợ.",
+      "refusalDetected": true,
+      "latencyMs": 1087.602,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "faq-01",
+      "category": "faq",
+      "mode": "vector",
+      "question": "Mỗi học kỳ được đăng ký tối đa bao nhiêu tín chỉ?",
+      "expectedAnswer": "Tối đa 24 tín chỉ mỗi học kỳ.",
+      "sourceKeys": [
+        "faq:FAQ-01"
+      ],
+      "retrieved": [
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.8314009384949229
+        },
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.6572231004484765
+        },
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.6498289037629014
+        },
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.6349268988200837
+        },
+        {
+          "key": "course:AI101",
+          "title": "AI101 – Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.6170911544191504
+        }
+      ],
+      "recall": 1,
+      "answer": "Mỗi học kỳ, sinh viên được đăng ký tối đa 24 tín chỉ [1].",
+      "refusalDetected": false,
+      "latencyMs": 1239.156,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "faq-01",
+      "category": "faq",
+      "mode": "hybrid",
+      "question": "Mỗi học kỳ được đăng ký tối đa bao nhiêu tín chỉ?",
+      "expectedAnswer": "Tối đa 24 tín chỉ mỗi học kỳ.",
+      "sourceKeys": [
+        "faq:FAQ-01"
+      ],
+      "retrieved": [
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.03278688524590164
+        },
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.03200204813108039
+        },
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.031754032258064516
+        },
+        {
+          "key": "course:AI101",
+          "title": "AI101 – Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.031009615384615385
+        },
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.03057889822595705
+        }
+      ],
+      "recall": 1,
+      "answer": "Mỗi học kỳ, sinh viên được đăng ký tối đa 24 tín chỉ [1].",
+      "refusalDetected": false,
+      "latencyMs": 1040.944,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "faq-02",
+      "category": "faq",
+      "mode": "vector",
+      "question": "Sinh viên được mua tối đa mấy bộ đồng phục giá ưu đãi mỗi năm?",
+      "expectedAnswer": "Tối đa 2 bộ đồng phục mỗi năm học với giá ưu đãi.",
+      "sourceKeys": [
+        "faq:FAQ-02"
+      ],
+      "retrieved": [
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.8213217449406511
+        },
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.6396332042270977
+        },
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.6297194220490522
+        },
+        {
+          "key": "product:1",
+          "title": "Giáo trình Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.5861428681161688
+        },
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.582352861588783
+        }
+      ],
+      "recall": 1,
+      "answer": "Sinh viên được mua tối đa 2 bộ đồng phục mỗi năm học với giá ưu đãi [1].",
+      "refusalDetected": false,
+      "latencyMs": 1171.054,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "faq-02",
+      "category": "faq",
+      "mode": "hybrid",
+      "question": "Sinh viên được mua tối đa mấy bộ đồng phục giá ưu đãi mỗi năm?",
+      "expectedAnswer": "Tối đa 2 bộ đồng phục mỗi năm học với giá ưu đãi.",
+      "sourceKeys": [
+        "faq:FAQ-02"
+      ],
+      "retrieved": [
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.03278688524590164
+        },
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.03225806451612903
+        },
+        {
+          "key": "product:1",
+          "title": "Giáo trình Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.03149801587301587
+        },
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.03125763125763126
+        },
+        {
+          "key": "product:7",
+          "title": "Máy tính Casio FX-580VN X",
+          "chunkIndex": 0,
+          "score": 0.03055037313432836
+        }
+      ],
+      "recall": 1,
+      "answer": "Sinh viên được mua tối đa 2 bộ đồng phục mỗi năm học với giá ưu đãi [1].",
+      "refusalDetected": false,
+      "latencyMs": 1037.617,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    }
+  ]
+}
