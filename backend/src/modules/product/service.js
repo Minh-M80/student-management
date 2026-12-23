@@ -6,6 +6,7 @@ const { Op } = require('sequelize');
 const config = require('../../core/config');
 const { sequelize } = require('../../core/db');
 const { emitChanged } = require('../../core/events');
+const redisCache = require('../../core/services/redisCache');
 const AppError = require('../../core/utils/AppError');
 
 const SORT_COLUMNS = new Set([
@@ -132,33 +133,40 @@ async function uniqueDuplicateName(Product, originalName, transaction) {
 }
 
 async function list(query) {
-  const Product = getProductModel();
-  const sortBy = SORT_COLUMNS.has(query.sortBy) ? query.sortBy : 'CreateDate';
-  const sortOrder = query.sortOrder === 'asc' ? 'ASC' : 'DESC';
-  const { count, rows } = await Product.findAndCountAll({
-    where: buildWhere(query),
-    order: [[sortBy, sortOrder]],
-    offset: (query.page - 1) * query.pageSize,
-    limit: query.pageSize,
+  return redisCache.getOrSet('products', { kind: 'list', query }, 30, async () => {
+    const Product = getProductModel();
+    const sortBy = SORT_COLUMNS.has(query.sortBy) ? query.sortBy : 'CreateDate';
+    const sortOrder = query.sortOrder === 'asc' ? 'ASC' : 'DESC';
+    const { count, rows } = await Product.findAndCountAll({
+      where: buildWhere(query),
+      order: [[sortBy, sortOrder]],
+      offset: (query.page - 1) * query.pageSize,
+      limit: query.pageSize,
+    });
+    return { rows: rows.map(plain), meta: { page: query.page, pageSize: query.pageSize, total: count } };
   });
-  return { rows: rows.map(plain), meta: { page: query.page, pageSize: query.pageSize, total: count } };
 }
 
 async function listTypes() {
-  const Product = getProductModel();
-  const rows = await Product.findAll({
-    attributes: ['ProductType'],
-    group: ['ProductType'],
-    order: [['ProductType', 'ASC']],
-    raw: true,
+  return redisCache.getOrSet('products', { kind: 'types' }, 60, async () => {
+    const Product = getProductModel();
+    const rows = await Product.findAll({
+      attributes: ['ProductType'],
+      group: ['ProductType'],
+      order: [['ProductType', 'ASC']],
+      raw: true,
+    });
+    return rows.map((row) => row.ProductType);
   });
-  return rows.map((row) => row.ProductType);
 }
 
 async function getById(id) {
-  const product = await getProductModel().findByPk(id);
+  const product = await redisCache.getOrSet('products', { kind: 'detail', id: Number(id) }, 30, async () => {
+    const row = await getProductModel().findByPk(id);
+    return row ? plain(row) : null;
+  });
   if (!product) throw notFound(id);
-  return plain(product);
+  return product;
 }
 
 async function create(data, file, actorId) {

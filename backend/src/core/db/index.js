@@ -17,6 +17,12 @@ const sequelize = new Sequelize(config.db.name, config.db.user, config.db.passwo
   },
   logging: config.nodeEnv === 'development' ? console.log : false,
   retry: { max: 2 },
+  pool: {
+    max: config.db.poolMax,
+    min: 0,
+    acquire: 30000,
+    idle: 10000,
+  },
 });
 
 async function connect() {

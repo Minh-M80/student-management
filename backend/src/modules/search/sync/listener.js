@@ -1,4 +1,5 @@
 const { getMeiliClient } = require('../meili/client');
+const redisCache = require('../../../core/services/redisCache');
 const { fetchDocuments, normalizeIds } = require('./documents');
 
 const MAX_ATTEMPTS = 3;
@@ -91,6 +92,12 @@ function registerSyncListener({ models, eventBus, logger = console }) {
     queue = queue
       .then(async () => {
         await syncEventWithRetry({ ...context, event }, logger);
+        const affectedCaches = {
+          product: ['products', 'search-global'],
+          student: ['search-global'],
+          course: ['search-global', 'search-suggest'],
+        }[event?.entity] || [];
+        await Promise.all(affectedCaches.map((namespace) => redisCache.invalidateNamespace(namespace)));
       })
       .catch((error) => {
         logger.error(`[search] Could not process entity.changed event: ${error.message}`);

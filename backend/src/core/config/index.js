@@ -31,6 +31,10 @@ const config = {
     user: process.env.DB_USER || 'root',
     // An empty password is valid for local MySQL installations.
     password: process.env.DB_PASSWORD || '',
+    poolMax: number('DB_POOL_MAX', 10),
+  },
+  redis: {
+    url: process.env.REDIS_URL || '',
   },
   jwt: {
     accessSecret: required('JWT_ACCESS_SECRET'),

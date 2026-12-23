@@ -5,6 +5,7 @@ const Papa = require('papaparse');
 const { XMLBuilder, XMLParser } = require('fast-xml-parser');
 const { Op } = require('sequelize');
 const { sequelize } = require('../../../core/db');
+const { emitChanged } = require('../../../core/events');
 const { buildWhere } = require('../service');
 const { productCreateSchema } = require('../validators');
 const AppError = require('../../../core/utils/AppError');
@@ -85,16 +86,18 @@ function validateRows(records) {
 async function importFile(file, options = {}, _actorId) {
   const records = await parseFile(file); if (records.length > MAX_IMPORT_ROWS) throw new AppError('IMPORT_LIMIT', 'File vượt quá 20.000 dòng.', 400);
   const report = validateRows(records); const Product = getModel(); let inserted = 0; let updated = 0; let skipped = 0;
+  const changedIds = [];
   if (!options.dryRun && !report.errors.length) {
     const transaction = await sequelize.transaction();
     try {
       for (const row of report.valid) {
         if (row.ProductID) {
           const existing = await Product.findByPk(row.ProductID, { transaction });
-          if (existing && options.mode === 'update') { const data = Object.fromEntries(Object.entries(row).filter(([key]) => key !== 'ProductID')); await existing.update(data, { transaction }); updated += 1; } else if (existing) skipped += 1; else { const data = Object.fromEntries(Object.entries(row).filter(([key]) => key !== 'ProductID')); await Product.create(data, { transaction }); inserted += 1; }
-        } else { await Product.create(row, { transaction }); inserted += 1; }
+          if (existing && options.mode === 'update') { const data = Object.fromEntries(Object.entries(row).filter(([key]) => key !== 'ProductID')); await existing.update(data, { transaction }); changedIds.push(existing.ProductID); updated += 1; } else if (existing) skipped += 1; else { const data = Object.fromEntries(Object.entries(row).filter(([key]) => key !== 'ProductID')); const created = await Product.create(data, { transaction }); changedIds.push(created.ProductID); inserted += 1; }
+        } else { const created = await Product.create(row, { transaction }); changedIds.push(created.ProductID); inserted += 1; }
       }
       await transaction.commit();
+      if (changedIds.length) emitChanged({ entity: 'product', action: 'updated', ids: changedIds, actorId: _actorId });
     } catch (error) { await transaction.rollback(); throw error; }
   }
   return { total: report.total, inserted, updated, skipped, errors: report.errors.slice(0, 100), errorCount: report.errors.length };

@@ -1,6 +1,7 @@
 const { randomUUID } = require('crypto');
 const { can } = require('../../core/middlewares/auth');
 const permissionCache = require('../../core/services/permissionCache');
+const redisCache = require('../../core/services/redisCache');
 const { getMeiliClient, isHealthy } = require('./meili/client');
 const fallback = require('./fallback');
 
@@ -128,12 +129,14 @@ async function searchProductsWithMeili(query) {
 }
 
 async function searchProducts(query) {
-  try {
-    if (await isHealthy()) return await searchProductsWithMeili(query);
-  } catch (error) {
-    console.warn(`[search] Meilisearch product search failed; using MySQL: ${error.message}`);
-  }
-  return fallback.searchProducts(models, query);
+  return redisCache.getOrSet('products', { kind: 'search', query }, 15, async () => {
+    try {
+      if (await isHealthy()) return await searchProductsWithMeili(query);
+    } catch (error) {
+      console.warn(`[search] Meilisearch product search failed; using MySQL: ${error.message}`);
+    }
+    return fallback.searchProducts(models, query);
+  });
 }
 
 async function getStudentScope(req) {
@@ -204,14 +207,22 @@ async function searchGlobalWithFallback(query, indexes) {
 async function searchGlobal(query, req) {
   const indexes = requestedIndexes(query.index);
   const studentScope = indexes.includes('students') ? await getStudentScope(req) : null;
+  const cacheKey = {
+    query,
+    roleId: req.user.roleId,
+    studentScope,
+    ...(studentScope === 'own' ? { userId: req.user.id } : {}),
+  };
 
-  try {
-    if (await isHealthy()) return await searchGlobalWithMeili(query, req, studentScope, indexes);
-  } catch (error) {
-    console.warn(`[search] Meilisearch global search failed; using MySQL fallback: ${error.message}`);
-  }
+  return redisCache.getOrSet('search-global', cacheKey, 15, async () => {
+    try {
+      if (await isHealthy()) return await searchGlobalWithMeili(query, req, studentScope, indexes);
+    } catch (error) {
+      console.warn(`[search] Meilisearch global search failed; using MySQL fallback: ${error.message}`);
+    }
 
-  return searchGlobalWithFallback(query, indexes);
+    return searchGlobalWithFallback(query, indexes);
+  });
 }
 
 function interleaveSuggestions(products, courses, limit = 8) {
@@ -253,24 +264,26 @@ async function suggestWithMeili(query) {
 
 async function suggest(query) {
   if (!query) return [];
-  try {
-    if (await isHealthy()) return await suggestWithMeili(query);
-  } catch (error) {
-    console.warn(`[search] Meilisearch suggestions failed; using MySQL: ${error.message}`);
-  }
+  return redisCache.getOrSet('search-suggest', { query }, 15, async () => {
+    try {
+      if (await isHealthy()) return await suggestWithMeili(query);
+    } catch (error) {
+      console.warn(`[search] Meilisearch suggestions failed; using MySQL: ${error.message}`);
+    }
 
-  const result = await fallback.searchProducts(models, {
-    q: query,
-    page: 1,
-    pageSize: 8,
-    sortBy: 'CreateDate',
-    sortOrder: 'desc',
+    const result = await fallback.searchProducts(models, {
+      q: query,
+      page: 1,
+      pageSize: 8,
+      sortBy: 'CreateDate',
+      sortOrder: 'desc',
+    });
+    return result.data.slice(0, 8).map((product) => ({
+      type: 'product',
+      id: product.ProductID,
+      title: product.ProductName,
+    }));
   });
-  return result.data.slice(0, 8).map((product) => ({
-    type: 'product',
-    id: product.ProductID,
-    title: product.ProductName,
-  }));
 }
 
 module.exports = {
