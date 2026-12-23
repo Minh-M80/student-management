@@ -1,0 +1,171 @@
+.search-page {
+  display: grid;
+  gap: 16px;
+}
+
+.search-page-heading,
+.search-product-heading,
+.search-results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.search-page-heading h2 {
+  margin-bottom: 4px;
+}
+
+.search-filter-card .ant-card-body {
+  display: grid;
+  gap: 16px;
+}
+
+.search-filter-form,
+.search-filter-fields {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.search-filter-form .ant-input-affix-wrapper {
+  flex: 1 1 280px;
+}
+
+.search-filter-fields .ant-select {
+  min-width: 220px;
+}
+
+.search-filter-fields .ant-input-number {
+  width: 150px;
+}
+
+.search-results-list {
+  width: 100%;
+}
+
+.search-product-card .ant-card-body {
+  display: grid;
+  gap: 8px;
+}
+
+.search-product-heading h4 {
+  margin: 0;
+}
+
+.search-product-meta {
+  row-gap: 4px;
+}
+
+.search-product-description {
+  margin: 4px 0 0;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.search-pagination {
+  justify-self: end;
+}
+
+.search-launcher {
+  position: fixed !important;
+  z-index: 1001;
+  top: 72px;
+  right: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.search-launcher kbd {
+  margin-left: 6px;
+  padding: 0 5px;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.04);
+  font: inherit;
+}
+
+.quick-search-results {
+  max-height: min(60vh, 520px);
+  overflow-y: auto;
+  margin-top: 12px;
+}
+
+.quick-search-group {
+  padding: 8px 0;
+}
+
+.quick-search-group-title {
+  display: block;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.quick-search-option {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.quick-search-option:hover,
+.quick-search-option.is-active {
+  background: #f0f5ff;
+}
+
+.quick-search-option > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quick-search-option mark,
+.search-product-card mark {
+  padding: 0 2px;
+  border-radius: 2px;
+  background: #ffe58f;
+}
+
+.quick-search-all {
+  margin-top: 8px;
+}
+
+.quick-search-help {
+  display: block;
+  margin-top: 12px;
+  text-align: right;
+}
+
+@media (max-width: 992px) {
+  .search-launcher {
+    top: 72px;
+    right: 12px;
+  }
+}
+
+@media (max-width: 576px) {
+  .search-page-heading,
+  .search-product-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .search-filter-fields > * {
+    flex: 1 1 100%;
+  }
+
+  .search-filter-fields .ant-select,
+  .search-filter-fields .ant-input-number {
+    width: 100%;
+  }
+}
+
