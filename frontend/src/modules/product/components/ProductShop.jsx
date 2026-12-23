@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useSearchParams } from 'react-router-dom';
 import { Alert, Badge, Button, Card, Col, Drawer, Empty, Image, Input, InputNumber, List, Modal, Row, Select, Space, Tag, message } from 'antd';
 import { ShoppingCartOutlined } from '@ant-design/icons';
 import { useProductTypes, useProducts } from '../hooks/useProducts.js';
@@ -11,13 +12,17 @@ const money = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND
 function cartTotal(items) { return items.reduce((sum, item) => sum + Number(item.product?.Price || 0) * item.quantity, 0); }
 
 export default function ProductShop({ canBuy, canOrders }) {
-  const [q, setQ] = useState('');
+  const [searchParams] = useSearchParams();
+  const [q, setQ] = useState(() => searchParams.get('q') || '');
   const [type, setType] = useState();
   const [cart, setCart] = useState([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [ordersOpen, setOrdersOpen] = useState(false);
   const [orders, setOrders] = useState([]);
   const queryClient = useQueryClient();
+  useEffect(() => {
+    setQ(searchParams.get('q') || '');
+  }, [searchParams]);
   const { data: typePayload } = useProductTypes();
   const types = Array.isArray(typePayload) ? typePayload : [];
   const { products, isLoading } = useProducts({ page: 1, pageSize: 15, q, filters: type ? { type } : {} });

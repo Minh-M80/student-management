@@ -14,7 +14,7 @@ function isEditableTarget(target) {
   return target?.isContentEditable || ['input', 'textarea', 'select'].includes(tagName);
 }
 
-function makeGroups(results, canReadStudents) {
+function makeGroups(results, canReadStudents, canReadTeachers, canReadUsers, canReadClasses) {
   const groups = [
     {
       key: 'products',
@@ -25,6 +25,7 @@ function makeGroups(results, canReadStudents) {
         label: record.ProductName,
         highlight: record._highlight?.ProductName ?? record.ProductName,
         detail: record.ProductCode || `SP${String(record.ProductID).padStart(6, '0')}`,
+        searchValue: record.ProductCode || `SP${String(record.ProductID).padStart(6, '0')}`,
         path: '/products',
       })),
     },
@@ -36,10 +37,41 @@ function makeGroups(results, canReadStudents) {
         label: record.courseName,
         highlight: record._highlight?.courseName ?? record.courseName,
         detail: record.courseCode || record.teacherName || '',
+        searchValue: record.courseCode,
         path: '/courses',
       })),
     },
   ];
+
+  if (canReadClasses) {
+    groups.push({
+      key: 'classes',
+      label: 'Lớp học',
+      items: (results?.classes || []).map((record) => ({
+        key: `class-${record.id}`,
+        label: record.className,
+        highlight: record._highlight?.className ?? record.className,
+        detail: record._highlight?.classCode ?? record.classCode,
+        searchValue: record.classCode,
+        path: '/classes',
+      })),
+    });
+  }
+
+  if (canReadTeachers) {
+    groups.push({
+      key: 'teachers',
+      label: 'Giảng viên',
+      items: (results?.teachers || []).map((record) => ({
+        key: `teacher-${record.id}`,
+        label: record.fullName,
+        highlight: record._highlight?.fullName ?? record.fullName,
+        detail: record.teacherCode,
+        searchValue: record.teacherCode,
+        path: '/teachers',
+      })),
+    });
+  }
 
   if (canReadStudents) {
     groups.push({
@@ -50,7 +82,23 @@ function makeGroups(results, canReadStudents) {
         label: record.fullName,
         highlight: record._highlight?.fullName ?? record.fullName,
         detail: record._highlight?.studentCode ?? record.studentCode,
+        searchValue: record.studentCode,
         path: '/students',
+      })),
+    });
+  }
+
+  if (canReadUsers) {
+    groups.push({
+      key: 'users',
+      label: 'Người dùng',
+      items: (results?.users || []).map((record) => ({
+        key: `user-${record.id}`,
+        label: record.fullName,
+        highlight: record._highlight?.fullName ?? record.fullName,
+        detail: record._highlight?.username ?? record.username,
+        searchValue: record.username,
+        path: '/users',
       })),
     });
   }
@@ -59,7 +107,7 @@ function makeGroups(results, canReadStudents) {
 }
 
 function SearchWidget() {
-  const { can } = usePermission();
+  const { can, scopeOf } = usePermission();
   const navigate = useNavigate();
   const inputRef = useRef(null);
   const [open, setOpen] = useState(false);
@@ -134,7 +182,16 @@ function SearchWidget() {
     };
   }, [open, query]);
 
-  const groups = useMemo(() => makeGroups(results, can('student.read')), [results, can]);
+  const groups = useMemo(
+    () => makeGroups(
+      results,
+      can('student.read') && scopeOf('student.read') !== 'own',
+      can('teacher.read'),
+      can('user.read'),
+      can('class.read'),
+    ),
+    [results, can, scopeOf],
+  );
   const flatResults = useMemo(() => groups.flatMap((group) => group.items), [groups]);
 
   useEffect(() => {
@@ -149,6 +206,16 @@ function SearchWidget() {
 
   function selectResult(result) {
     closeSearch();
+    if (result.searchValue) {
+      const params = new URLSearchParams({ q: result.searchValue });
+      if (result.key.startsWith('product-')) {
+        params.set('page', '1');
+        params.set('pageSize', '10');
+      }
+      navigate(`${result.path}?${params.toString()}`);
+      return;
+    }
+
     navigate(result.path);
   }
 
@@ -200,7 +267,7 @@ function SearchWidget() {
           onKeyDown={handleInputKeyDown}
           prefix={<SearchOutlined />}
           suffix={loading ? <Spin size="small" /> : null}
-          placeholder="Tìm sản phẩm, môn học hoặc sinh viên..."
+          placeholder="Tìm sản phẩm, môn học, lớp học, sinh viên, giảng viên hoặc người dùng..."
           aria-label="Từ khóa tìm nhanh"
           aria-controls="quick-search-results"
           aria-activedescendant={activeIndex >= 0 ? `quick-search-option-${activeIndex}` : undefined}

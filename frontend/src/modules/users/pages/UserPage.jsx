@@ -3,13 +3,18 @@ import { Alert, Button, Form, Input, message, Modal, Popconfirm, Select, Space, 
 import { usersApi } from '../api.js';
 import api from '../../../core/api/client.js';
 import { usePermission } from '../../../core/auth/usePermission.js';
+import { useSearchParams } from 'react-router-dom';
 
 function UserPage() {
   const { can } = usePermission();
+  const [searchParams] = useSearchParams();
   const [rows, setRows] = useState([]);
   const [roles, setRoles] = useState([]);
   const [meta, setMeta] = useState({ page: 1, pageSize: 10, total: 0 });
-  const [filters, setFilters] = useState({});
+  const [filters, setFilters] = useState(() => {
+    const q = searchParams.get('q');
+    return q ? { q } : {};
+  });
   const [editing, setEditing] = useState(null);
   const [mode, setMode] = useState('edit');
   const [loading, setLoading] = useState(false);
@@ -31,6 +36,12 @@ function UserPage() {
   }, [filters, meta.page, meta.pageSize]);
 
   useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    const q = searchParams.get('q') || '';
+    setFilters((current) => (current.q || '') === q
+      ? current
+      : { ...current, q: q || undefined });
+  }, [searchParams]);
   useEffect(() => {
     if (can('role.read')) api.get('/roles').then((response) => setRoles(response.data.data || [])).catch(() => setRoles([]));
   }, [can]);
@@ -99,7 +110,7 @@ function UserPage() {
     <Typography.Title level={3}>Quản lý người dùng</Typography.Title>
     {error && <Alert type="error" showIcon message={error} />}
     <Space wrap>
-      <Input.Search allowClear placeholder="Tìm tên, username, email" onSearch={(q) => { const next = { ...filters, q: q || undefined }; setFilters(next); load(1, meta.pageSize, next); }} />
+      <Input.Search value={filters.q || ''} allowClear placeholder="Tìm tên, username, email" onSearch={(q) => setFilters((current) => ({ ...current, q: q || undefined }))} />
       <Select allowClear placeholder="Lọc vai trò" style={{ width: 190 }} options={roles.map((role) => ({ value: role.id, label: role.name }))} onChange={(roleId) => { const next = { ...filters, roleId }; setFilters(next); load(1, meta.pageSize, next); }} />
       <Select allowClear placeholder="Lọc trạng thái" style={{ width: 160 }} options={[{ value: 'active', label: 'Hoạt động' }, { value: 'locked', label: 'Đã khóa' }]} onChange={(status) => { const next = { ...filters, status }; setFilters(next); load(1, meta.pageSize, next); }} />
       {can('user.create') && <Button type="primary" onClick={openCreate}>Thêm người dùng</Button>}

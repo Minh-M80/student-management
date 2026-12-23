@@ -76,11 +76,19 @@ function ProductManagementPage() {
   }, []);
   useEffect(() => () => clearTimeout(debounceRef.current), []);
   useEffect(() => {
+    const nextQuery = searchParams.get('q') || '';
+    if (nextQuery !== q) {
+      setPage(1);
+      setQ(nextQuery);
+    }
+  }, [q, searchParams]);
+  useEffect(() => {
+    if ((searchParams.get('q') || '') !== q) return;
     const next = { page, pageSize };
     if (q) next.q = q;
     if (field) next.field = field;
     setSearchParams(next, { replace: true });
-  }, [page, pageSize, q, field, setSearchParams]);
+  }, [page, pageSize, q, field, searchParams, setSearchParams]);
 
   const exportProducts = async (format = 'xlsx') => {
     try {
@@ -153,7 +161,17 @@ function ProductManagementPage() {
     return visibleColumns.map((key) => all[key]).filter(Boolean);
   }, [visibleColumns, can]);
 
-  const onSearch = (value) => { clearTimeout(debounceRef.current); debounceRef.current = setTimeout(() => { setPage(1); setQ(value); }, 400); };
+  const onSearch = (value) => {
+    clearTimeout(debounceRef.current);
+    debounceRef.current = setTimeout(() => {
+      setPage(1);
+      setQ(value);
+      const next = { page: 1, pageSize };
+      if (value) next.q = value;
+      if (field) next.field = field;
+      setSearchParams(next, { replace: true });
+    }, 400);
+  };
   const changeTable = (pagination, _filters, sorter) => { setPage(pagination.current); setPageSize(pagination.pageSize); if (sorter?.field) setFilters((old) => ({ ...old, sortBy: sorter.field, sortOrder: sorter.order === 'descend' ? 'desc' : 'asc' })); };
   const rowSelection = { selectedRowKeys, onChange: setSelectedRowKeys, preserveSelectedRowKeys: true };
 
@@ -162,7 +180,7 @@ function ProductManagementPage() {
     {error && <Alert type="error" showIcon closable message={error} onClose={() => setError('')} />}
     <Card>
       <Space wrap>
-        <Input.Search allowClear defaultValue={q} placeholder="Tìm sản phẩm..." onChange={(e) => onSearch(e.target.value)} style={{ width: 260 }} />
+        <Input.Search key={q} allowClear defaultValue={q} placeholder="Tìm sản phẩm..." onChange={(e) => onSearch(e.target.value)} style={{ width: 260 }} />
         <Select allowClear placeholder="Tìm theo trường" value={field} onChange={(value) => { setField(value); setPage(1); }} options={[{ value: 'ProductName', label: 'Tên' }, { value: 'Description', label: 'Mô tả' }, { value: 'ProductID', label: 'Mã' }, { value: 'ProductType', label: 'Loại' }]} />
         <Select allowClear placeholder="Loại sản phẩm" onChange={(value) => { setFilters((old) => ({ ...old, type: value })); setPage(1); }} options={types.map((type) => ({ value: type, label: type }))} />
         <InputNumber min={0} placeholder="Giá từ" onChange={(value) => setFilters((old) => ({ ...old, minPrice: value }))} />

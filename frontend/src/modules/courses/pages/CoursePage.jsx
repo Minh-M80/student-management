@@ -16,15 +16,17 @@ import {
 } from 'antd';
 import { coursesApi } from '../api.js';
 import { usePermission } from '../../../core/auth/usePermission.js';
+import { useSearchParams } from 'react-router-dom';
 
 function CoursePage() {
   const { can } = usePermission();
+  const [searchParams] = useSearchParams();
   const [form] = Form.useForm();
   const [rows, setRows] = useState([]);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [total, setTotal] = useState(0);
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState(() => searchParams.get('q') || '');
   const [refreshKey, setRefreshKey] = useState(0);
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -61,6 +63,11 @@ function CoursePage() {
       clearTimeout(timer);
     };
   }, [page, pageSize, refreshKey, search]);
+  useEffect(() => {
+    const nextQuery = searchParams.get('q') || '';
+    setSearch((current) => current === nextQuery ? current : nextQuery);
+    setPage(1);
+  }, [searchParams]);
 
   useEffect(() => {
     if (!formOpen) return;

@@ -34,7 +34,13 @@ const productSearchSchema = z
 const globalSearchSchema = z
   .object({
     q: searchText,
-    index: z.enum(['all', 'products', 'students', 'courses']).default('all'),
+    index: z.enum(['all', 'products', 'students', 'courses', 'teachers', 'users', 'classes']).default('all'),
+    page: pageSchema.default(1),
+    pageSize: z.coerce
+      .number()
+      .int('pageSize phải là số nguyên')
+      .refine((value) => value === 8 || value === 10 || value === 15, 'pageSize chỉ nhận 8, 10 hoặc 15')
+      .default(8),
   })
   .strict();
 

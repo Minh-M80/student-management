@@ -36,6 +36,21 @@ const GLOBAL_INDEXES = {
     attributes: ['id', 'courseCode', 'courseName', 'description', 'teacherName', 'credits'],
     highlight: ['courseCode', 'courseName', 'description', 'teacherName'],
   },
+  teachers: {
+    primaryKey: 'id',
+    attributes: ['id', 'teacherCode', 'fullName', 'department', 'degree', 'specialization'],
+    highlight: ['teacherCode', 'fullName', 'department', 'specialization'],
+  },
+  users: {
+    primaryKey: 'id',
+    attributes: ['id', 'username', 'fullName', 'email', 'status'],
+    highlight: ['username', 'fullName', 'email'],
+  },
+  classes: {
+    primaryKey: 'id',
+    attributes: ['id', 'classCode', 'className', 'schoolYear'],
+    highlight: ['classCode', 'className', 'schoolYear'],
+  },
 };
 
 let models;
@@ -144,25 +159,46 @@ async function getStudentScope(req) {
   return permissionCache.getScope(req.user.roleId, 'student.read');
 }
 
+async function getTeacherScope(req) {
+  if (!(await can(req, 'teacher.read'))) return null;
+  return permissionCache.getScope(req.user.roleId, 'teacher.read');
+}
+
+async function canReadUsers(req) {
+  return can(req, 'user.read');
+}
+
+async function getClassScope(req) {
+  if (!(await can(req, 'class.read'))) return null;
+  return permissionCache.getScope(req.user.roleId, 'class.read');
+}
+
 function requestedIndexes(index) {
-  return index === 'all' ? ['products', 'students', 'courses'] : [index];
+  return index === 'all' ? ['products', 'students', 'courses', 'teachers', 'users', 'classes'] : [index];
 }
 
 function createGlobalData(indexes) {
   return Object.fromEntries(indexes.map((index) => [index, []]));
 }
 
-async function searchGlobalWithMeili(query, req, studentScope, indexes) {
+async function searchGlobalWithMeili(query, req, studentScope, teacherScope, userAccess, classScope, indexes) {
   const client = await getMeiliClient();
   const data = createGlobalData(indexes);
-  const searchableIndexes = indexes.filter((index) => index !== 'students' || studentScope);
+  const searchableIndexes = indexes.filter((index) => {
+    if (index === 'students') return Boolean(studentScope);
+    if (index === 'teachers') return Boolean(teacherScope);
+    if (index === 'users') return userAccess;
+    if (index === 'classes') return Boolean(classScope);
+    return true;
+  });
   const tags = createHighlightTags();
 
   const results = await Promise.all(
     searchableIndexes.map(async (indexUid) => {
       const definition = GLOBAL_INDEXES[indexUid];
       const options = {
-        limit: 8,
+        limit: query.pageSize,
+        offset: (query.page - 1) * query.pageSize,
         attributesToRetrieve: definition.attributes,
         attributesToHighlight: definition.highlight,
         highlightPreTag: tags.pre,
@@ -170,6 +206,12 @@ async function searchGlobalWithMeili(query, req, studentScope, indexes) {
       };
       if (indexUid === 'students' && studentScope === 'own') {
         options.filter = `userId = ${Number(req.user.id)}`;
+      }
+      if (indexUid === 'teachers' && teacherScope === 'own') {
+        options.filter = `userId = ${Number(req.user.id)}`;
+      }
+      if (indexUid === 'classes' && classScope === 'own') {
+        options.filter = `ownerUserId = ${Number(req.user.id)}`;
       }
 
       const result = await client.index(indexUid).search(query.q, options);
@@ -189,39 +231,47 @@ async function searchGlobalWithMeili(query, req, studentScope, indexes) {
   };
 }
 
-async function searchGlobalWithFallback(query, indexes) {
-  const data = createGlobalData(indexes);
-  if (indexes.includes('products')) {
-    const result = await fallback.searchProducts(models, {
-      q: query.q,
-      page: 1,
-      pageSize: 8,
-      sortBy: 'CreateDate',
-      sortOrder: 'desc',
-    });
-    data.products = result.data;
-  }
-  return { data, meta: { engine: 'mysql' } };
+async function searchGlobalWithFallback(query, req, indexes, permissions) {
+  const result = await fallback.searchGlobal(models, query, indexes, {
+    ...permissions,
+    userId: req.user.id,
+  });
+  return { data: result.data, meta: { engine: 'mysql', counts: result.counts } };
 }
 
 async function searchGlobal(query, req) {
   const indexes = requestedIndexes(query.index);
   const studentScope = indexes.includes('students') ? await getStudentScope(req) : null;
+  const teacherScope = indexes.includes('teachers') ? await getTeacherScope(req) : null;
+  const userAccess = indexes.includes('users') ? await canReadUsers(req) : false;
+  const classScope = indexes.includes('classes') ? await getClassScope(req) : null;
   const cacheKey = {
     query,
     roleId: req.user.roleId,
     studentScope,
+    teacherScope,
+    userAccess,
+    classScope,
     ...(studentScope === 'own' ? { userId: req.user.id } : {}),
+    ...(teacherScope === 'own' ? { userId: req.user.id } : {}),
+    ...(classScope === 'own' ? { userId: req.user.id } : {}),
   };
 
   return redisCache.getOrSet('search-global', cacheKey, 15, async () => {
     try {
-      if (await isHealthy()) return await searchGlobalWithMeili(query, req, studentScope, indexes);
+      if (await isHealthy()) {
+        return await searchGlobalWithMeili(query, req, studentScope, teacherScope, userAccess, classScope, indexes);
+      }
     } catch (error) {
       console.warn(`[search] Meilisearch global search failed; using MySQL fallback: ${error.message}`);
     }
 
-    return searchGlobalWithFallback(query, indexes);
+    return searchGlobalWithFallback(query, req, indexes, {
+      studentScope,
+      teacherScope,
+      userAccess,
+      classScope,
+    });
   });
 }
 

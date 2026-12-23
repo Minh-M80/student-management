@@ -3,13 +3,18 @@ import { Alert, Button, Input, InputNumber, message, Popconfirm, Select, Space, 
 import { studentsApi } from '../api.js';
 import StudentFormModal from './StudentFormModal.jsx';
 import { usePermission } from '../../../core/auth/usePermission.js';
+import { useSearchParams } from 'react-router-dom';
 
 function StudentPage() {
   const { can, scopeOf } = usePermission();
+  const [searchParams] = useSearchParams();
   const own = scopeOf('student.read') === 'own';
   const [rows, setRows] = useState([]);
   const [meta, setMeta] = useState({ page: 1, pageSize: 10, total: 0 });
-  const [filters, setFilters] = useState({});
+  const [filters, setFilters] = useState(() => {
+    const q = searchParams.get('q');
+    return q && !own ? { q } : {};
+  });
   const [editing, setEditing] = useState(null);
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -28,6 +33,13 @@ function StudentPage() {
     finally { setLoading(false); }
   }, [filters, meta.page, meta.pageSize]);
   useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    if (own) return;
+    const q = searchParams.get('q') || '';
+    setFilters((current) => (current.q || '') === q
+      ? current
+      : { ...current, q: q || undefined });
+  }, [own, searchParams]);
 
   async function submit(values) {
     setSaving(true);
@@ -76,7 +88,7 @@ function StudentPage() {
     <Typography.Title level={3}>Quản lý sinh viên</Typography.Title>
     {error && <Alert type="error" showIcon message={error} />}
     <Space wrap>
-      <Input.Search placeholder="Tìm mã, tên, email" allowClear onSearch={(q) => { const next = { ...filters, q: q || undefined }; setFilters(next); load(1, meta.pageSize, next); }} />
+      <Input.Search value={filters.q || ''} placeholder="Tìm mã, tên, email" allowClear onSearch={(q) => setFilters((current) => ({ ...current, q: q || undefined }))} />
       <InputNumber placeholder="ID lớp" min={1} onChange={(classId) => { const next = { ...filters, classId: classId || undefined }; setFilters(next); load(1, meta.pageSize, next); }} />
       <Select allowClear placeholder="Trạng thái" style={{ width: 170 }} options={[
         { value: 'studying', label: 'Đang học' }, { value: 'reserved', label: 'Bảo lưu' },

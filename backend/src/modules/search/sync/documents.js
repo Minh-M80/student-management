@@ -28,13 +28,37 @@ const COURSE_SELECT = `
   LEFT JOIN users AS u ON u.id = t.user_id
 `;
 
+const TEACHER_SELECT = `
+  SELECT
+    t.id AS id,
+    t.user_id AS userId,
+    t.teacher_code AS teacherCode,
+    u.full_name AS fullName,
+    t.department AS department,
+    t.degree AS degree,
+    t.specialization AS specialization
+  FROM teachers AS t
+  LEFT JOIN users AS u ON u.id = t.user_id
+`;
+
+const CLASS_SELECT = `
+  SELECT
+    c.id AS id,
+    c.class_code AS classCode,
+    c.class_name AS className,
+    c.school_year AS schoolYear,
+    t.user_id AS ownerUserId
+  FROM classes AS c
+  LEFT JOIN teachers AS t ON t.id = c.homeroom_teacher_id
+`;
+
 function normalizeIds(ids) {
   const values = Array.isArray(ids) ? ids : ids === undefined || ids === null ? [] : [ids];
   return [...new Set(values.map(Number).filter((id) => Number.isSafeInteger(id) && id > 0))];
 }
 
 function getSequelize(models) {
-  const model = models.Product || models.Student || models.User || models.Teacher;
+  const model = models.Product || models.Student || models.User || models.Teacher || models.Class;
   if (!model?.sequelize) throw new Error('No loaded Sequelize model is available for search sync.');
   return model.sequelize;
 }
@@ -299,6 +323,82 @@ async function fetchCourses(models, options) {
   return rows.map((row) => toCourseDocument(row, teacherNames));
 }
 
+function toTeacherDocument(row) {
+  return {
+    id: Number(row.id),
+    userId: Number(row.userId),
+    teacherCode: row.teacherCode,
+    fullName: row.fullName ?? null,
+    department: row.department ?? null,
+    degree: row.degree ?? null,
+    specialization: row.specialization ?? null,
+  };
+}
+
+async function fetchTeachers(models, options) {
+  const replacements = {};
+  let sql;
+
+  if (options.ids) {
+    sql = `${TEACHER_SELECT} WHERE t.id IN (:ids) ORDER BY t.id ASC`;
+    replacements.ids = options.ids;
+  } else if (options.afterId !== undefined && options.afterId !== null) {
+    sql = `${TEACHER_SELECT} WHERE t.id > :afterId ORDER BY t.id ASC LIMIT :limit`;
+    replacements.afterId = options.afterId;
+    replacements.limit = options.limit;
+  } else {
+    sql = `${TEACHER_SELECT} ORDER BY t.id ASC LIMIT :limit`;
+    replacements.limit = options.limit;
+  }
+
+  const rows = await queryRows(models, sql, replacements);
+  return rows.map(toTeacherDocument);
+}
+
+async function fetchUsers(models, options) {
+  const User = models.User;
+  if (!User) throw new Error('User model is not loaded.');
+
+  const query = withLimit(
+    {
+      where: buildWhere('id', options),
+      attributes: ['id', 'username', 'fullName', 'email', 'status'],
+      order: [['id', 'ASC']],
+      raw: true,
+    },
+    options.limit,
+  );
+  if (!query.where) delete query.where;
+
+  return User.findAll(query);
+}
+
+async function fetchClasses(models, options) {
+  const replacements = {};
+  let sql;
+
+  if (options.ids) {
+    sql = `${CLASS_SELECT} WHERE c.id IN (:ids) ORDER BY c.id ASC`;
+    replacements.ids = options.ids;
+  } else if (options.afterId !== undefined && options.afterId !== null) {
+    sql = `${CLASS_SELECT} WHERE c.id > :afterId ORDER BY c.id ASC LIMIT :limit`;
+    replacements.afterId = options.afterId;
+    replacements.limit = options.limit;
+  } else {
+    sql = `${CLASS_SELECT} ORDER BY c.id ASC LIMIT :limit`;
+    replacements.limit = options.limit;
+  }
+
+  const rows = await queryRows(models, sql, replacements);
+  return rows.map((row) => ({
+    id: Number(row.id),
+    classCode: row.classCode,
+    className: row.className,
+    schoolYear: row.schoolYear ?? null,
+    ownerUserId: row.ownerUserId === null ? null : Number(row.ownerUserId),
+  }));
+}
+
 async function fetchDocuments(entity, models, options = {}) {
   const normalizedOptions = {
     ...options,
@@ -309,6 +409,9 @@ async function fetchDocuments(entity, models, options = {}) {
   if (entity === 'product') return fetchProducts(models, normalizedOptions);
   if (entity === 'student') return fetchStudents(models, normalizedOptions);
   if (entity === 'course') return fetchCourses(models, normalizedOptions);
+  if (entity === 'teacher') return fetchTeachers(models, normalizedOptions);
+  if (entity === 'user') return fetchUsers(models, normalizedOptions);
+  if (entity === 'class') return fetchClasses(models, normalizedOptions);
   throw new Error(`Unsupported search entity "${entity}".`);
 }
 

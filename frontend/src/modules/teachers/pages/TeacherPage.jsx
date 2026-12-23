@@ -2,12 +2,14 @@ import { useCallback, useEffect, useState } from 'react';
 import { Alert, Button, Form, Input, message, Modal, Popconfirm, Space, Table, Typography } from 'antd';
 import { teachersApi } from '../api.js';
 import { usePermission } from '../../../core/auth/usePermission.js';
+import { useSearchParams } from 'react-router-dom';
 
 function TeacherPage() {
   const { can } = usePermission();
+  const [searchParams] = useSearchParams();
   const [rows, setRows] = useState([]);
   const [meta, setMeta] = useState({ page: 1, pageSize: 10, total: 0 });
-  const [q, setQ] = useState('');
+  const [q, setQ] = useState(() => searchParams.get('q') || '');
   const [editing, setEditing] = useState(null);
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -23,6 +25,10 @@ function TeacherPage() {
     finally { setLoading(false); }
   }, [meta.page, meta.pageSize, q]);
   useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    const nextQuery = searchParams.get('q') || '';
+    setQ((current) => current === nextQuery ? current : nextQuery);
+  }, [searchParams]);
 
   function addTeacher() { setEditing(null); form.resetFields(); setOpen(true); }
   function editTeacher(row) {
@@ -67,7 +73,7 @@ function TeacherPage() {
     <Typography.Title level={3}>Quản lý giảng viên</Typography.Title>
     {error && <Alert type="error" showIcon message={error} />}
     <Space wrap>
-      <Input.Search allowClear placeholder="Tìm mã, tên, username, email" onSearch={(value) => { setQ(value); load(1, meta.pageSize, value); }} />
+      <Input.Search value={q} allowClear placeholder="Tìm mã, tên, username, email" onSearch={(value) => setQ(value)} />
       {can('teacher.create') && <Button type="primary" onClick={addTeacher}>Thêm giảng viên</Button>}
     </Space>
     <Table rowKey="id" columns={columns} dataSource={rows} loading={loading} pagination={{ current: meta.page, pageSize: meta.pageSize, total: meta.total, onChange: (page, size) => load(page, size) }} />

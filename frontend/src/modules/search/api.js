@@ -5,9 +5,12 @@ export async function searchProducts(params = {}) {
   return response.data;
 }
 
-export async function searchGlobal(query, { signal } = {}) {
+export async function searchGlobal(query, { signal, index = 'all', page, pageSize } = {}) {
+  const params = { q: query, index };
+  if (page !== undefined) params.page = page;
+  if (pageSize !== undefined) params.pageSize = pageSize;
   const response = await api.get('/search', {
-    params: { q: query, index: 'all' },
+    params,
     signal,
   });
   return response.data;

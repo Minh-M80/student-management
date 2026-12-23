@@ -12,6 +12,9 @@ const indexEntities = {
   products: 'product',
   students: 'student',
   courses: 'course',
+  teachers: 'teacher',
+  users: 'user',
+  classes: 'class',
 };
 
 function assertTaskSucceeded(task, operation) {

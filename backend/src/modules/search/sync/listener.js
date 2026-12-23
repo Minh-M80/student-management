@@ -8,6 +8,8 @@ const entityIndexes = {
   product: 'products',
   student: 'students',
   course: 'courses',
+  teacher: 'teachers',
+  class: 'classes',
 };
 
 function sleep(ms) {
@@ -96,6 +98,8 @@ function registerSyncListener({ models, eventBus, logger = console }) {
           product: ['products', 'search-global'],
           student: ['search-global'],
           course: ['search-global', 'search-suggest'],
+          teacher: ['search-global'],
+          class: ['search-global'],
         }[event?.entity] || [];
         await Promise.all(affectedCaches.map((namespace) => redisCache.invalidateNamespace(namespace)));
       })

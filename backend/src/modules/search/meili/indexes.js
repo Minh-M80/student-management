@@ -70,6 +70,29 @@ const indexDefinitions = {
       displayedAttributes: ['id', 'courseCode', 'courseName', 'description', 'teacherName', 'credits'],
     },
   },
+  teachers: {
+    primaryKey: 'id',
+    settings: {
+      searchableAttributes: ['teacherCode', 'fullName', 'department', 'specialization', 'degree'],
+      filterableAttributes: ['userId'],
+      displayedAttributes: ['id', 'teacherCode', 'fullName', 'department', 'degree', 'specialization'],
+    },
+  },
+  users: {
+    primaryKey: 'id',
+    settings: {
+      searchableAttributes: ['username', 'fullName', 'email'],
+      displayedAttributes: ['id', 'username', 'fullName', 'email', 'status'],
+    },
+  },
+  classes: {
+    primaryKey: 'id',
+    settings: {
+      searchableAttributes: ['classCode', 'className', 'schoolYear'],
+      filterableAttributes: ['ownerUserId'],
+      displayedAttributes: ['id', 'classCode', 'className', 'schoolYear'],
+    },
+  },
 };
 
 function assertTaskSucceeded(task, operation) {
