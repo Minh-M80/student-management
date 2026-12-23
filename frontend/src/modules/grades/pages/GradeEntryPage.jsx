@@ -10,7 +10,7 @@ import {
   Typography,
   message,
 } from 'antd';
-import { gradesApi } from '../api.js';
+import { classifyTotalScore, gradesApi } from '../api.js';
 
 function scoreFor(row, drafts, field) {
   const draft = drafts[row.enrollmentId];
@@ -20,7 +20,9 @@ function scoreFor(row, drafts, field) {
 
 function calculateTotal(midterm, finalScore) {
   if (midterm == null || finalScore == null) return null;
-  return Number((Number(midterm) * 0.4 + Number(finalScore) * 0.6).toFixed(2));
+  const midtermHundredths = Math.round(Number(midterm) * 100);
+  const finalHundredths = Math.round(Number(finalScore) * 100);
+  return Math.round((midtermHundredths * 40 + finalHundredths * 60) / 100) / 100;
 }
 
 function GradeEntryPage({ canEdit }) {
@@ -202,6 +204,28 @@ function GradeEntryPage({ canEdit }) {
           scoreFor(row, drafts, 'finalScore'),
         );
         return calculated == null ? '—' : calculated.toFixed(2);
+      },
+    },
+    {
+      title: 'Điểm chữ',
+      width: 100,
+      render: (_, row) => {
+        const total = calculateTotal(
+          scoreFor(row, drafts, 'midtermScore'),
+          scoreFor(row, drafts, 'finalScore'),
+        );
+        return classifyTotalScore(total).letterGrade || '—';
+      },
+    },
+    {
+      title: 'Nhận xét tự động',
+      width: 180,
+      render: (_, row) => {
+        const total = calculateTotal(
+          scoreFor(row, drafts, 'midtermScore'),
+          scoreFor(row, drafts, 'finalScore'),
+        );
+        return classifyTotalScore(total).note || 'Chưa đủ điểm';
       },
     },
   ];

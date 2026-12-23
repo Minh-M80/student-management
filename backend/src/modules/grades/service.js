@@ -73,10 +73,29 @@ function asScore(value) {
   return value == null ? null : Number(value);
 }
 
+function calculateTotalScore(midtermScore, finalScore) {
+  if (midtermScore == null || finalScore == null) return null;
+
+  const midtermHundredths = Math.round(Number(midtermScore) * 100);
+  const finalHundredths = Math.round(Number(finalScore) * 100);
+  const totalHundredths = Math.round((midtermHundredths * 40 + finalHundredths * 60) / 100);
+  return totalHundredths / 100;
+}
+
+function classifyTotalScore(totalScore) {
+  if (totalScore == null) return { letterGrade: null, note: null };
+  if (totalScore < 4) return { letterGrade: 'F', note: 'Trượt môn' };
+  if (totalScore < 7) return { letterGrade: 'C', note: 'Đồ án trung bình' };
+  if (totalScore < 8.5) return { letterGrade: 'B', note: 'Đồ án khá' };
+  return { letterGrade: 'A', note: 'Đồ án giỏi' };
+}
+
 function serializeGrade(grade) {
   const enrollment = grade.Enrollment;
   const student = enrollment?.Student;
   const course = enrollment?.Course;
+  const totalScore = asScore(grade.totalScore);
+  const classification = classifyTotalScore(totalScore);
 
   return {
     id: grade.id,
@@ -86,8 +105,9 @@ function serializeGrade(grade) {
     semester: enrollment?.semester ?? null,
     midtermScore: asScore(grade.midtermScore),
     finalScore: asScore(grade.finalScore),
-    totalScore: asScore(grade.totalScore),
-    note: grade.note,
+    totalScore,
+    letterGrade: classification.letterGrade,
+    note: totalScore == null ? grade.note : classification.note,
     updatedAt: grade.updatedAt,
     student: student
       ? {
@@ -304,6 +324,19 @@ async function updateGrade(actor, enrollmentId, values, scope) {
       transaction,
       lock: transaction.LOCK.UPDATE,
     });
+
+    if (values.midtermScore !== undefined || values.finalScore !== undefined) {
+      const nextMidtermScore = changes.midtermScore !== undefined
+        ? changes.midtermScore
+        : grade?.midtermScore ?? null;
+      const nextFinalScore = changes.finalScore !== undefined
+        ? changes.finalScore
+        : grade?.finalScore ?? null;
+      changes.note = classifyTotalScore(
+        calculateTotalScore(nextMidtermScore, nextFinalScore),
+      ).note;
+    }
+
     let action = 'updated';
     if (grade) {
       await grade.update(changes, { transaction });

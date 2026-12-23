@@ -65,6 +65,7 @@ function MyGradesPage() {
     { title: 'Giữa kỳ', dataIndex: 'midtermScore', render: (value) => value ?? '—', width: 90 },
     { title: 'Cuối kỳ', dataIndex: 'finalScore', render: (value) => value ?? '—', width: 90 },
     { title: 'Tổng kết', dataIndex: 'totalScore', render: (value) => value ?? '—', width: 95 },
+    { title: 'Điểm chữ', dataIndex: 'letterGrade', render: (value) => value || '—', width: 90 },
     { title: 'Ghi chú', dataIndex: 'note', render: (value) => value || '—' },
   ];
 
