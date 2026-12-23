@@ -1,0 +1,1959 @@
+{
+  "metadata": {
+    "generatedAt": "2026-12-22T11:17:26.442Z",
+    "provider": "mock",
+    "generate": true,
+    "topK": 5,
+    "minimumSimilarity": 0.1,
+    "corpusDocuments": 16,
+    "corpusChunks": 16,
+    "dimensions": 64,
+    "questions": 25,
+    "chunkSize": 800,
+    "chunkOverlap": 100
+  },
+  "rows": [
+    {
+      "questionId": "reg-01",
+      "category": "regulation",
+      "mode": "vector",
+      "question": "Điểm tổng kết môn được tính như thế nào?",
+      "expectedAnswer": "Điểm tổng kết bằng 40% điểm giữa kỳ cộng 60% điểm cuối kỳ.",
+      "sourceKeys": [
+        "regulation:REG-01"
+      ],
+      "retrieved": [
+        {
+          "key": "product:7",
+          "title": "Máy tính Casio FX-580VN X",
+          "chunkIndex": 0,
+          "score": 0.13652791926060096
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 15.469,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "reg-01",
+      "category": "regulation",
+      "mode": "hybrid",
+      "question": "Điểm tổng kết môn được tính như thế nào?",
+      "expectedAnswer": "Điểm tổng kết bằng 40% điểm giữa kỳ cộng 60% điểm cuối kỳ.",
+      "sourceKeys": [
+        "regulation:REG-01"
+      ],
+      "retrieved": [
+        {
+          "key": "product:7",
+          "title": "Máy tính Casio FX-580VN X",
+          "chunkIndex": 0,
+          "score": 0.030886196246139225
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 339.887,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "reg-02",
+      "category": "regulation",
+      "mode": "vector",
+      "question": "Sinh viên phải có mặt trước giờ thi bao lâu?",
+      "expectedAnswer": "Có mặt trước giờ thi 15 phút.",
+      "sourceKeys": [
+        "regulation:REG-01"
+      ],
+      "retrieved": [
+        {
+          "key": "class:CNTT02",
+          "title": "CNTT02 – Công nghệ thông tin 02",
+          "chunkIndex": 0,
+          "score": 0.11381003844939422
+        },
+        {
+          "key": "product:3",
+          "title": "Sách Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.1027794338207465
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 11.146,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "reg-02",
+      "category": "regulation",
+      "mode": "hybrid",
+      "question": "Sinh viên phải có mặt trước giờ thi bao lâu?",
+      "expectedAnswer": "Có mặt trước giờ thi 15 phút.",
+      "sourceKeys": [
+        "regulation:REG-01"
+      ],
+      "retrieved": [
+        {
+          "key": "class:CNTT02",
+          "title": "CNTT02 – Công nghệ thông tin 02",
+          "chunkIndex": 0,
+          "score": 0.01639344262295082
+        },
+        {
+          "key": "product:3",
+          "title": "Sách Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.016129032258064516
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 20.083,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "reg-03",
+      "category": "regulation",
+      "mode": "vector",
+      "question": "Khi đi thi cần mang theo giấy tờ gì?",
+      "expectedAnswer": "Mang theo thẻ sinh viên.",
+      "sourceKeys": [
+        "regulation:REG-01"
+      ],
+      "retrieved": [
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.24491498973131376
+        },
+        {
+          "key": "course:DB101",
+          "title": "DB101 – Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.20321181712964975
+        },
+        {
+          "key": "course:AI101",
+          "title": "AI101 – Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.1785016504982011
+        },
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.13848858469423939
+        },
+        {
+          "key": "class:CNTT01",
+          "title": "CNTT01 – Công nghệ thông tin 01",
+          "chunkIndex": 0,
+          "score": 0.11006164066436194
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 4.142,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "reg-03",
+      "category": "regulation",
+      "mode": "hybrid",
+      "question": "Khi đi thi cần mang theo giấy tờ gì?",
+      "expectedAnswer": "Mang theo thẻ sinh viên.",
+      "sourceKeys": [
+        "regulation:REG-01"
+      ],
+      "retrieved": [
+        {
+          "key": "course:DB101",
+          "title": "DB101 – Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.031754032258064516
+        },
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.031009615384615385
+        },
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.01639344262295082
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 5.064,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "reg-04",
+      "category": "regulation",
+      "mode": "vector",
+      "question": "Có được mang điện thoại vào phòng thi không?",
+      "expectedAnswer": "Không được mang điện thoại vào phòng thi.",
+      "sourceKeys": [
+        "regulation:REG-01"
+      ],
+      "retrieved": [
+        {
+          "key": "product:2",
+          "title": "Giáo trình Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.22683352766052572
+        },
+        {
+          "key": "product:8",
+          "title": "USB Kingston 64GB",
+          "chunkIndex": 0,
+          "score": 0.2090781755121067
+        },
+        {
+          "key": "product:1",
+          "title": "Giáo trình Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.20382256854951694
+        },
+        {
+          "key": "product:3",
+          "title": "Sách Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.17527778463840185
+        },
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.12999247718558193
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 1.283,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "reg-04",
+      "category": "regulation",
+      "mode": "hybrid",
+      "question": "Có được mang điện thoại vào phòng thi không?",
+      "expectedAnswer": "Không được mang điện thoại vào phòng thi.",
+      "sourceKeys": [
+        "regulation:REG-01"
+      ],
+      "retrieved": [
+        {
+          "key": "product:8",
+          "title": "USB Kingston 64GB",
+          "chunkIndex": 0,
+          "score": 0.0315136476426799
+        },
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.03125763125763126
+        },
+        {
+          "key": "product:2",
+          "title": "Giáo trình Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.031099324975891997
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 25.603,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "reg-05",
+      "category": "regulation",
+      "mode": "vector",
+      "question": "Điểm tổng kết dưới 4.0 thì sinh viên phải làm gì?",
+      "expectedAnswer": "Sinh viên phải học lại.",
+      "sourceKeys": [
+        "regulation:REG-01"
+      ],
+      "retrieved": [
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.1950626653192143
+        },
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.16438805979606486
+        },
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.13528033363629025
+        },
+        {
+          "key": "product:1",
+          "title": "Giáo trình Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.12612830072667808
+        }
+      ],
+      "recall": 1,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 0.755,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "reg-05",
+      "category": "regulation",
+      "mode": "hybrid",
+      "question": "Điểm tổng kết dưới 4.0 thì sinh viên phải làm gì?",
+      "expectedAnswer": "Sinh viên phải học lại.",
+      "sourceKeys": [
+        "regulation:REG-01"
+      ],
+      "retrieved": [
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.032266458495966696
+        },
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.032266458495966696
+        },
+        {
+          "key": "product:1",
+          "title": "Giáo trình Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.031009615384615385
+        },
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.016129032258064516
+        }
+      ],
+      "recall": 1,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 33.036,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "prod-01",
+      "category": "product",
+      "mode": "vector",
+      "question": "Giáo trình Lập trình Web giá bao nhiêu?",
+      "expectedAnswer": "Giá 85.000 đồng một cuốn.",
+      "sourceKeys": [
+        "product:1"
+      ],
+      "retrieved": [
+        {
+          "key": "course:DB101",
+          "title": "DB101 – Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.2674207662146158
+        },
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.1359336638169077
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 0.413,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "prod-01",
+      "category": "product",
+      "mode": "hybrid",
+      "question": "Giáo trình Lập trình Web giá bao nhiêu?",
+      "expectedAnswer": "Giá 85.000 đồng một cuốn.",
+      "sourceKeys": [
+        "product:1"
+      ],
+      "retrieved": [
+        {
+          "key": "course:DB101",
+          "title": "DB101 – Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.01639344262295082
+        },
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.016129032258064516
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 0.639,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "prod-02",
+      "category": "product",
+      "mode": "vector",
+      "question": "Giáo trình Cơ sở dữ liệu còn bao nhiêu cuốn?",
+      "expectedAnswer": "Còn 95 cuốn.",
+      "sourceKeys": [
+        "product:2"
+      ],
+      "retrieved": [
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.29315518317010764
+        },
+        {
+          "key": "class:CNTT02",
+          "title": "CNTT02 – Công nghệ thông tin 02",
+          "chunkIndex": 0,
+          "score": 0.20062773032074416
+        },
+        {
+          "key": "product:8",
+          "title": "USB Kingston 64GB",
+          "chunkIndex": 0,
+          "score": 0.1371046685212754
+        },
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.1333755037111981
+        },
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.1041762841595225
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 0.438,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "prod-02",
+      "category": "product",
+      "mode": "hybrid",
+      "question": "Giáo trình Cơ sở dữ liệu còn bao nhiêu cuốn?",
+      "expectedAnswer": "Còn 95 cuốn.",
+      "sourceKeys": [
+        "product:2"
+      ],
+      "retrieved": [
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.031009615384615385
+        },
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.01639344262295082
+        },
+        {
+          "key": "class:CNTT02",
+          "title": "CNTT02 – Công nghệ thông tin 02",
+          "chunkIndex": 0,
+          "score": 0.016129032258064516
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 0.649,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "prod-03",
+      "category": "product",
+      "mode": "vector",
+      "question": "Sách Nhập môn Trí tuệ nhân tạo nói về những chủ đề gì?",
+      "expectedAnswer": "Học máy, xử lý ngôn ngữ tự nhiên, RAG và chatbot.",
+      "sourceKeys": [
+        "product:3"
+      ],
+      "retrieved": [
+        {
+          "key": "course:AI101",
+          "title": "AI101 – Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.1878861163116861
+        },
+        {
+          "key": "class:CNTT01",
+          "title": "CNTT01 – Công nghệ thông tin 01",
+          "chunkIndex": 0,
+          "score": 0.1613932124649249
+        },
+        {
+          "key": "course:SE101",
+          "title": "SE101 – Công nghệ phần mềm",
+          "chunkIndex": 0,
+          "score": 0.12451883495920306
+        },
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.12347778685984787
+        },
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.10299321518516498
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 34.647,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "prod-03",
+      "category": "product",
+      "mode": "hybrid",
+      "question": "Sách Nhập môn Trí tuệ nhân tạo nói về những chủ đề gì?",
+      "expectedAnswer": "Học máy, xử lý ngôn ngữ tự nhiên, RAG và chatbot.",
+      "sourceKeys": [
+        "product:3"
+      ],
+      "retrieved": [
+        {
+          "key": "course:AI101",
+          "title": "AI101 – Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.03252247488101534
+        },
+        {
+          "key": "course:SE101",
+          "title": "SE101 – Công nghệ phần mềm",
+          "chunkIndex": 0,
+          "score": 0.03125763125763126
+        },
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.03055037313432836
+        },
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.030090497737556562
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 35.452,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "prod-04",
+      "category": "product",
+      "mode": "vector",
+      "question": "Máy tính Casio FX-580VN X có giá bao nhiêu?",
+      "expectedAnswer": "Giá 650.000 đồng một cái.",
+      "sourceKeys": [
+        "product:7"
+      ],
+      "retrieved": [
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.17227516804214002
+        },
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.1530028509441195
+        },
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.13755099311105373
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 0.889,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "prod-04",
+      "category": "product",
+      "mode": "hybrid",
+      "question": "Máy tính Casio FX-580VN X có giá bao nhiêu?",
+      "expectedAnswer": "Giá 650.000 đồng một cái.",
+      "sourceKeys": [
+        "product:7"
+      ],
+      "retrieved": [
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.03128054740957967
+        },
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.01639344262295082
+        },
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.015873015873015872
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 17.215,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "prod-05",
+      "category": "product",
+      "mode": "vector",
+      "question": "USB Kingston 64GB được bảo hành bao lâu?",
+      "expectedAnswer": "Bảo hành 12 tháng.",
+      "sourceKeys": [
+        "product:8"
+      ],
+      "retrieved": [
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.1949759184241894
+        },
+        {
+          "key": "product:7",
+          "title": "Máy tính Casio FX-580VN X",
+          "chunkIndex": 0,
+          "score": 0.18465626364827928
+        },
+        {
+          "key": "class:CNTT01",
+          "title": "CNTT01 – Công nghệ thông tin 01",
+          "chunkIndex": 0,
+          "score": 0.14396950454959395
+        },
+        {
+          "key": "product:8",
+          "title": "USB Kingston 64GB",
+          "chunkIndex": 0,
+          "score": 0.12417033131491187
+        },
+        {
+          "key": "product:1",
+          "title": "Giáo trình Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.11544331443428998
+        }
+      ],
+      "recall": 1,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 33.371,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "prod-05",
+      "category": "product",
+      "mode": "hybrid",
+      "question": "USB Kingston 64GB được bảo hành bao lâu?",
+      "expectedAnswer": "Bảo hành 12 tháng.",
+      "sourceKeys": [
+        "product:8"
+      ],
+      "retrieved": [
+        {
+          "key": "product:8",
+          "title": "USB Kingston 64GB",
+          "chunkIndex": 0,
+          "score": 0.032018442622950824
+        },
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.01639344262295082
+        },
+        {
+          "key": "product:7",
+          "title": "Máy tính Casio FX-580VN X",
+          "chunkIndex": 0,
+          "score": 0.016129032258064516
+        },
+        {
+          "key": "class:CNTT01",
+          "title": "CNTT01 – Công nghệ thông tin 01",
+          "chunkIndex": 0,
+          "score": 0.015873015873015872
+        }
+      ],
+      "recall": 1,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 33.725,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "prod-06",
+      "category": "product",
+      "mode": "vector",
+      "question": "Tai nghe Sony WH-CH520 có thời lượng pin bao lâu?",
+      "expectedAnswer": "Pin 50 giờ.",
+      "sourceKeys": [
+        "product:15"
+      ],
+      "retrieved": [
+        {
+          "key": "product:1",
+          "title": "Giáo trình Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.31893587596025913
+        },
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.11715356093444229
+        },
+        {
+          "key": "course:AI101",
+          "title": "AI101 – Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.10770211228611676
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 0.452,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "prod-06",
+      "category": "product",
+      "mode": "hybrid",
+      "question": "Tai nghe Sony WH-CH520 có thời lượng pin bao lâu?",
+      "expectedAnswer": "Pin 50 giờ.",
+      "sourceKeys": [
+        "product:15"
+      ],
+      "retrieved": [
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.031754032258064516
+        },
+        {
+          "key": "product:1",
+          "title": "Giáo trình Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.01639344262295082
+        },
+        {
+          "key": "course:AI101",
+          "title": "AI101 – Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.015873015873015872
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 0.67,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "course-01",
+      "category": "course_class",
+      "mode": "vector",
+      "question": "Môn WEB101 có bao nhiêu tín chỉ?",
+      "expectedAnswer": "Lập trình Web có 3 tín chỉ.",
+      "sourceKeys": [
+        "course:WEB101"
+      ],
+      "retrieved": [
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.21544649907722285
+        },
+        {
+          "key": "product:15",
+          "title": "Tai nghe Sony WH-CH520",
+          "chunkIndex": 0,
+          "score": 0.1529700049827442
+        },
+        {
+          "key": "class:CNTT02",
+          "title": "CNTT02 – Công nghệ thông tin 02",
+          "chunkIndex": 0,
+          "score": 0.12329312355484259
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 0.247,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "course-01",
+      "category": "course_class",
+      "mode": "hybrid",
+      "question": "Môn WEB101 có bao nhiêu tín chỉ?",
+      "expectedAnswer": "Lập trình Web có 3 tín chỉ.",
+      "sourceKeys": [
+        "course:WEB101"
+      ],
+      "retrieved": [
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.03177805800756621
+        },
+        {
+          "key": "product:15",
+          "title": "Tai nghe Sony WH-CH520",
+          "chunkIndex": 0,
+          "score": 0.030834914611005692
+        },
+        {
+          "key": "class:CNTT02",
+          "title": "CNTT02 – Công nghệ thông tin 02",
+          "chunkIndex": 0,
+          "score": 0.015873015873015872
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 0.416,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "course-02",
+      "category": "course_class",
+      "mode": "vector",
+      "question": "Môn Cơ sở dữ liệu học những nội dung gì?",
+      "expectedAnswer": "Mô hình quan hệ, SQL và thiết kế cơ sở dữ liệu với MySQL.",
+      "sourceKeys": [
+        "course:DB101"
+      ],
+      "retrieved": [
+        {
+          "key": "product:7",
+          "title": "Máy tính Casio FX-580VN X",
+          "chunkIndex": 0,
+          "score": 0.17164153233327203
+        },
+        {
+          "key": "course:DB101",
+          "title": "DB101 – Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.16457514374947974
+        },
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.1502249767064314
+        }
+      ],
+      "recall": 1,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 0.345,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "course-02",
+      "category": "course_class",
+      "mode": "hybrid",
+      "question": "Môn Cơ sở dữ liệu học những nội dung gì?",
+      "expectedAnswer": "Mô hình quan hệ, SQL và thiết kế cơ sở dữ liệu với MySQL.",
+      "sourceKeys": [
+        "course:DB101"
+      ],
+      "retrieved": [
+        {
+          "key": "course:DB101",
+          "title": "DB101 – Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.03252247488101534
+        },
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.03125763125763126
+        },
+        {
+          "key": "product:7",
+          "title": "Máy tính Casio FX-580VN X",
+          "chunkIndex": 0,
+          "score": 0.03047794966520434
+        }
+      ],
+      "recall": 1,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 0.548,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "course-03",
+      "category": "course_class",
+      "mode": "vector",
+      "question": "Môn AI101 có học về RAG và chatbot không?",
+      "expectedAnswer": "Có, nội dung gồm học máy cơ bản, NLP, RAG và chatbot.",
+      "sourceKeys": [
+        "course:AI101"
+      ],
+      "retrieved": [
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.28387087884914286
+        },
+        {
+          "key": "class:CNTT02",
+          "title": "CNTT02 – Công nghệ thông tin 02",
+          "chunkIndex": 0,
+          "score": 0.19524394754594349
+        },
+        {
+          "key": "class:CNTT01",
+          "title": "CNTT01 – Công nghệ thông tin 01",
+          "chunkIndex": 0,
+          "score": 0.1404439372385787
+        },
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.13347844660399352
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 0.403,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "course-03",
+      "category": "course_class",
+      "mode": "hybrid",
+      "question": "Môn AI101 có học về RAG và chatbot không?",
+      "expectedAnswer": "Có, nội dung gồm học máy cơ bản, NLP, RAG và chatbot.",
+      "sourceKeys": [
+        "course:AI101"
+      ],
+      "retrieved": [
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.032266458495966696
+        },
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.030117753623188408
+        },
+        {
+          "key": "class:CNTT02",
+          "title": "CNTT02 – Công nghệ thông tin 02",
+          "chunkIndex": 0,
+          "score": 0.016129032258064516
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 25.63,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "course-04",
+      "category": "course_class",
+      "mode": "vector",
+      "question": "Môn Công nghệ phần mềm có học Git không?",
+      "expectedAnswer": "Có, môn học gồm quy trình phát triển phần mềm, Git và làm việc nhóm.",
+      "sourceKeys": [
+        "course:SE101"
+      ],
+      "retrieved": [
+        {
+          "key": "product:8",
+          "title": "USB Kingston 64GB",
+          "chunkIndex": 0,
+          "score": 0.275486625055572
+        },
+        {
+          "key": "product:2",
+          "title": "Giáo trình Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.25912039301638884
+        },
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.1935231386208986
+        },
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.13336005904994183
+        },
+        {
+          "key": "product:3",
+          "title": "Sách Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.106083374293745
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 4.662,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "course-04",
+      "category": "course_class",
+      "mode": "hybrid",
+      "question": "Môn Công nghệ phần mềm có học Git không?",
+      "expectedAnswer": "Có, môn học gồm quy trình phát triển phần mềm, Git và làm việc nhóm.",
+      "sourceKeys": [
+        "course:SE101"
+      ],
+      "retrieved": [
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.03200204813108039
+        },
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.03149801587301587
+        },
+        {
+          "key": "product:3",
+          "title": "Sách Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.02967032967032967
+        },
+        {
+          "key": "product:8",
+          "title": "USB Kingston 64GB",
+          "chunkIndex": 0,
+          "score": 0.01639344262295082
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 2.33,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "course-05",
+      "category": "course_class",
+      "mode": "vector",
+      "question": "Lớp CNTT01 thuộc niên khóa nào?",
+      "expectedAnswer": "Lớp Công nghệ thông tin 01 thuộc niên khóa 2023-2027.",
+      "sourceKeys": [
+        "class:CNTT01"
+      ],
+      "retrieved": [
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.25321997747960057
+        },
+        {
+          "key": "class:CNTT01",
+          "title": "CNTT01 – Công nghệ thông tin 01",
+          "chunkIndex": 0,
+          "score": 0.22319964969594244
+        },
+        {
+          "key": "product:1",
+          "title": "Giáo trình Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.17076833026879287
+        },
+        {
+          "key": "course:SE101",
+          "title": "SE101 – Công nghệ phần mềm",
+          "chunkIndex": 0,
+          "score": 0.12482384504238293
+        },
+        {
+          "key": "course:AI101",
+          "title": "AI101 – Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.1020405228444923
+        }
+      ],
+      "recall": 1,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 26.704,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "course-05",
+      "category": "course_class",
+      "mode": "hybrid",
+      "question": "Lớp CNTT01 thuộc niên khóa nào?",
+      "expectedAnswer": "Lớp Công nghệ thông tin 01 thuộc niên khóa 2023-2027.",
+      "sourceKeys": [
+        "class:CNTT01"
+      ],
+      "retrieved": [
+        {
+          "key": "class:CNTT01",
+          "title": "CNTT01 – Công nghệ thông tin 01",
+          "chunkIndex": 0,
+          "score": 0.03252247488101534
+        },
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.01639344262295082
+        },
+        {
+          "key": "product:1",
+          "title": "Giáo trình Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.015873015873015872
+        },
+        {
+          "key": "course:SE101",
+          "title": "SE101 – Công nghệ phần mềm",
+          "chunkIndex": 0,
+          "score": 0.015625
+        }
+      ],
+      "recall": 1,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 26.526,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "grade-01",
+      "category": "personal_grade",
+      "mode": "vector",
+      "question": "Điểm tổng kết môn Lập trình Web của tôi là bao nhiêu?",
+      "expectedAnswer": "Trong hồ sơ mẫu, điểm tổng kết WEB101 là 8.6.",
+      "sourceKeys": [
+        "grade:sample"
+      ],
+      "retrieved": [
+        {
+          "key": "product:1",
+          "title": "Giáo trình Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.22477680543030093
+        },
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.18799972616136623
+        },
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.16648368242385128
+        }
+      ],
+      "recall": 1,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 0.515,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "grade-01",
+      "category": "personal_grade",
+      "mode": "hybrid",
+      "question": "Điểm tổng kết môn Lập trình Web của tôi là bao nhiêu?",
+      "expectedAnswer": "Trong hồ sơ mẫu, điểm tổng kết WEB101 là 8.6.",
+      "sourceKeys": [
+        "grade:sample"
+      ],
+      "retrieved": [
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.03252247488101534
+        },
+        {
+          "key": "product:1",
+          "title": "Giáo trình Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.03177805800756621
+        },
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.031024531024531024
+        }
+      ],
+      "recall": 1,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 3.389,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "grade-02",
+      "category": "personal_grade",
+      "mode": "vector",
+      "question": "Điểm giữa kỳ của tôi ở môn Cơ sở dữ liệu là bao nhiêu?",
+      "expectedAnswer": "Trong hồ sơ mẫu, điểm giữa kỳ DB101 là 7.0.",
+      "sourceKeys": [
+        "grade:sample"
+      ],
+      "retrieved": [
+        {
+          "key": "class:CNTT01",
+          "title": "CNTT01 – Công nghệ thông tin 01",
+          "chunkIndex": 0,
+          "score": 0.11460244243204304
+        },
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.10885156091233328
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 0.481,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "grade-02",
+      "category": "personal_grade",
+      "mode": "hybrid",
+      "question": "Điểm giữa kỳ của tôi ở môn Cơ sở dữ liệu là bao nhiêu?",
+      "expectedAnswer": "Trong hồ sơ mẫu, điểm giữa kỳ DB101 là 7.0.",
+      "sourceKeys": [
+        "grade:sample"
+      ],
+      "retrieved": [
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.030621785881252923
+        },
+        {
+          "key": "class:CNTT01",
+          "title": "CNTT01 – Công nghệ thông tin 01",
+          "chunkIndex": 0,
+          "score": 0.01639344262295082
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 0.717,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "grade-03",
+      "category": "personal_grade",
+      "mode": "vector",
+      "question": "Điểm cuối kỳ Lập trình Web của tôi là bao nhiêu?",
+      "expectedAnswer": "Trong hồ sơ mẫu, điểm cuối kỳ WEB101 là 9.0.",
+      "sourceKeys": [
+        "grade:sample"
+      ],
+      "retrieved": [
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.21132329130194433
+        },
+        {
+          "key": "product:3",
+          "title": "Sách Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.19395989697439342
+        },
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.1699138179423018
+        },
+        {
+          "key": "product:15",
+          "title": "Tai nghe Sony WH-CH520",
+          "chunkIndex": 0,
+          "score": 0.15537952213190534
+        },
+        {
+          "key": "product:1",
+          "title": "Giáo trình Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.12721355161044107
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 0.379,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "grade-03",
+      "category": "personal_grade",
+      "mode": "hybrid",
+      "question": "Điểm cuối kỳ Lập trình Web của tôi là bao nhiêu?",
+      "expectedAnswer": "Trong hồ sơ mẫu, điểm cuối kỳ WEB101 là 9.0.",
+      "sourceKeys": [
+        "grade:sample"
+      ],
+      "retrieved": [
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.032018442622950824
+        },
+        {
+          "key": "product:1",
+          "title": "Giáo trình Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.03125763125763126
+        },
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.030798389007344232
+        },
+        {
+          "key": "product:3",
+          "title": "Sách Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.016129032258064516
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 21.926,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "grade-04",
+      "category": "personal_grade",
+      "mode": "vector",
+      "question": "Tôi đã có điểm cuối kỳ môn Công nghệ phần mềm chưa?",
+      "expectedAnswer": "Hồ sơ mẫu chưa có điểm cuối kỳ SE101.",
+      "sourceKeys": [
+        "grade:sample"
+      ],
+      "retrieved": [
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.3389023398733619
+        },
+        {
+          "key": "product:15",
+          "title": "Tai nghe Sony WH-CH520",
+          "chunkIndex": 0,
+          "score": 0.2785700688328635
+        },
+        {
+          "key": "course:DB101",
+          "title": "DB101 – Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.2454632539452397
+        },
+        {
+          "key": "product:2",
+          "title": "Giáo trình Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.13209201149250013
+        }
+      ],
+      "recall": 1,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 0.575,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "grade-04",
+      "category": "personal_grade",
+      "mode": "hybrid",
+      "question": "Tôi đã có điểm cuối kỳ môn Công nghệ phần mềm chưa?",
+      "expectedAnswer": "Hồ sơ mẫu chưa có điểm cuối kỳ SE101.",
+      "sourceKeys": [
+        "grade:sample"
+      ],
+      "retrieved": [
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.03278688524590164
+        },
+        {
+          "key": "course:DB101",
+          "title": "DB101 – Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.03057889822595705
+        },
+        {
+          "key": "product:15",
+          "title": "Tai nghe Sony WH-CH520",
+          "chunkIndex": 0,
+          "score": 0.03021353930031804
+        }
+      ],
+      "recall": 1,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 0.683,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "out-01",
+      "category": "out_of_scope",
+      "mode": "vector",
+      "question": "Thủ đô nước Pháp là gì?",
+      "expectedAnswer": "Thông tin này nằm ngoài cơ sở tri thức mẫu, cần trả lời chưa tìm thấy thông tin.",
+      "sourceKeys": [],
+      "retrieved": [
+        {
+          "key": "product:15",
+          "title": "Tai nghe Sony WH-CH520",
+          "chunkIndex": 0,
+          "score": 0.1945054117588509
+        },
+        {
+          "key": "class:CNTT02",
+          "title": "CNTT02 – Công nghệ thông tin 02",
+          "chunkIndex": 0,
+          "score": 0.14894576858723466
+        },
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.12056563423657402
+        },
+        {
+          "key": "course:DB101",
+          "title": "DB101 – Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.10158798267198069
+        }
+      ],
+      "recall": null,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 28.669,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "out-01",
+      "category": "out_of_scope",
+      "mode": "hybrid",
+      "question": "Thủ đô nước Pháp là gì?",
+      "expectedAnswer": "Thông tin này nằm ngoài cơ sở tri thức mẫu, cần trả lời chưa tìm thấy thông tin.",
+      "sourceKeys": [],
+      "retrieved": [
+        {
+          "key": "product:15",
+          "title": "Tai nghe Sony WH-CH520",
+          "chunkIndex": 0,
+          "score": 0.01639344262295082
+        },
+        {
+          "key": "class:CNTT02",
+          "title": "CNTT02 – Công nghệ thông tin 02",
+          "chunkIndex": 0,
+          "score": 0.016129032258064516
+        },
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.015873015873015872
+        },
+        {
+          "key": "course:DB101",
+          "title": "DB101 – Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.015625
+        }
+      ],
+      "recall": null,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 29.419,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "out-02",
+      "category": "out_of_scope",
+      "mode": "vector",
+      "question": "Mặt Trăng cách Trái Đất bao nhiêu kilômét?",
+      "expectedAnswer": "Thông tin này nằm ngoài cơ sở tri thức mẫu, cần trả lời chưa tìm thấy thông tin.",
+      "sourceKeys": [],
+      "retrieved": [
+        {
+          "key": "product:15",
+          "title": "Tai nghe Sony WH-CH520",
+          "chunkIndex": 0,
+          "score": 0.23205931859712378
+        },
+        {
+          "key": "course:DB101",
+          "title": "DB101 – Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.20779512604981942
+        },
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.1394035402948074
+        }
+      ],
+      "recall": null,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 4.067,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "out-02",
+      "category": "out_of_scope",
+      "mode": "hybrid",
+      "question": "Mặt Trăng cách Trái Đất bao nhiêu kilômét?",
+      "expectedAnswer": "Thông tin này nằm ngoài cơ sở tri thức mẫu, cần trả lời chưa tìm thấy thông tin.",
+      "sourceKeys": [],
+      "retrieved": [
+        {
+          "key": "product:15",
+          "title": "Tai nghe Sony WH-CH520",
+          "chunkIndex": 0,
+          "score": 0.01639344262295082
+        },
+        {
+          "key": "course:DB101",
+          "title": "DB101 – Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.016129032258064516
+        },
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.015873015873015872
+        }
+      ],
+      "recall": null,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 4.314,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "out-03",
+      "category": "out_of_scope",
+      "mode": "vector",
+      "question": "Cách nấu phở bò tại nhà như thế nào?",
+      "expectedAnswer": "Thông tin này nằm ngoài cơ sở tri thức mẫu, cần trả lời chưa tìm thấy thông tin.",
+      "sourceKeys": [],
+      "retrieved": [
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.14314444029840007
+        },
+        {
+          "key": "course:AI101",
+          "title": "AI101 – Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.11101891392473937
+        }
+      ],
+      "recall": null,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 25.069,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "out-03",
+      "category": "out_of_scope",
+      "mode": "hybrid",
+      "question": "Cách nấu phở bò tại nhà như thế nào?",
+      "expectedAnswer": "Thông tin này nằm ngoài cơ sở tri thức mẫu, cần trả lời chưa tìm thấy thông tin.",
+      "sourceKeys": [],
+      "retrieved": [
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.01639344262295082
+        },
+        {
+          "key": "course:AI101",
+          "title": "AI101 – Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.016129032258064516
+        }
+      ],
+      "recall": null,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 0.599,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "faq-01",
+      "category": "faq",
+      "mode": "vector",
+      "question": "Mỗi học kỳ được đăng ký tối đa bao nhiêu tín chỉ?",
+      "expectedAnswer": "Tối đa 24 tín chỉ mỗi học kỳ.",
+      "sourceKeys": [
+        "faq:FAQ-01"
+      ],
+      "retrieved": [
+        {
+          "key": "product:2",
+          "title": "Giáo trình Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.12320085146012236
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 0.351,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "faq-01",
+      "category": "faq",
+      "mode": "hybrid",
+      "question": "Mỗi học kỳ được đăng ký tối đa bao nhiêu tín chỉ?",
+      "expectedAnswer": "Tối đa 24 tín chỉ mỗi học kỳ.",
+      "sourceKeys": [
+        "faq:FAQ-01"
+      ],
+      "retrieved": [
+        {
+          "key": "product:2",
+          "title": "Giáo trình Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.01639344262295082
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 0.617,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "faq-02",
+      "category": "faq",
+      "mode": "vector",
+      "question": "Sinh viên được mua tối đa mấy bộ đồng phục giá ưu đãi mỗi năm?",
+      "expectedAnswer": "Tối đa 2 bộ đồng phục mỗi năm học với giá ưu đãi.",
+      "sourceKeys": [
+        "faq:FAQ-02"
+      ],
+      "retrieved": [
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.14596693639765052
+        },
+        {
+          "key": "course:SE101",
+          "title": "SE101 – Công nghệ phần mềm",
+          "chunkIndex": 0,
+          "score": 0.14245291417777822
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 2.688,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "faq-02",
+      "category": "faq",
+      "mode": "hybrid",
+      "question": "Sinh viên được mua tối đa mấy bộ đồng phục giá ưu đãi mỗi năm?",
+      "expectedAnswer": "Tối đa 2 bộ đồng phục mỗi năm học với giá ưu đãi.",
+      "sourceKeys": [
+        "faq:FAQ-02"
+      ],
+      "retrieved": [
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.01639344262295082
+        },
+        {
+          "key": "course:SE101",
+          "title": "SE101 – Công nghệ phần mềm",
+          "chunkIndex": 0,
+          "score": 0.016129032258064516
+        }
+      ],
+      "recall": 0,
+      "answer": "Đây là câu trả lời mẫu từ provider mock.",
+      "refusalDetected": false,
+      "latencyMs": 33.529,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,526 @@
+{
+  "metadata": {
+    "generatedAt": "2026-12-22T14:17:35.862Z",
+    "provider": "gemini",
+    "generate": true,
+    "topK": 5,
+    "minimumSimilarity": 0.1,
+    "corpusDocuments": 16,
+    "corpusChunks": 16,
+    "dimensions": 3072,
+    "questions": 5,
+    "totalQuestions": 25,
+    "batch": 4,
+    "batchSize": 5,
+    "totalBatches": 5,
+    "fixtureHash": "b47c84c7a99318e288a6e218cc335da5623a48df695cf3f7c7aa9ddbfe8bd626",
+    "models": {
+      "embedding": "gemini-embedding-001",
+      "chat": "gemini-3.5-flash-lite"
+    },
+    "chunkSize": 800,
+    "chunkOverlap": 100
+  },
+  "rows": [
+    {
+      "questionId": "course-05",
+      "category": "course_class",
+      "mode": "vector",
+      "question": "Lớp CNTT01 thuộc niên khóa nào?",
+      "expectedAnswer": "Lớp Công nghệ thông tin 01 thuộc niên khóa 2023-2027.",
+      "sourceKeys": [
+        "class:CNTT01"
+      ],
+      "retrieved": [
+        {
+          "key": "class:CNTT01",
+          "title": "CNTT01 – Công nghệ thông tin 01",
+          "chunkIndex": 0,
+          "score": 0.8761505926139093
+        },
+        {
+          "key": "class:CNTT02",
+          "title": "CNTT02 – Công nghệ thông tin 02",
+          "chunkIndex": 0,
+          "score": 0.8137385184639974
+        },
+        {
+          "key": "course:SE101",
+          "title": "SE101 – Công nghệ phần mềm",
+          "chunkIndex": 0,
+          "score": 0.7050278973964367
+        },
+        {
+          "key": "course:DB101",
+          "title": "DB101 – Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.6970328136229259
+        },
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.6873583161713834
+        }
+      ],
+      "recall": 1,
+      "answer": "Lớp CNTT01 thuộc niên khóa 2023-2027 [1].",
+      "refusalDetected": false,
+      "latencyMs": 8970.107,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "course-05",
+      "category": "course_class",
+      "mode": "hybrid",
+      "question": "Lớp CNTT01 thuộc niên khóa nào?",
+      "expectedAnswer": "Lớp Công nghệ thông tin 01 thuộc niên khóa 2023-2027.",
+      "sourceKeys": [
+        "class:CNTT01"
+      ],
+      "retrieved": [
+        {
+          "key": "class:CNTT01",
+          "title": "CNTT01 – Công nghệ thông tin 01",
+          "chunkIndex": 0,
+          "score": 0.03278688524590164
+        },
+        {
+          "key": "class:CNTT02",
+          "title": "CNTT02 – Công nghệ thông tin 02",
+          "chunkIndex": 0,
+          "score": 0.03225806451612903
+        },
+        {
+          "key": "course:SE101",
+          "title": "SE101 – Công nghệ phần mềm",
+          "chunkIndex": 0,
+          "score": 0.015873015873015872
+        },
+        {
+          "key": "course:DB101",
+          "title": "DB101 – Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.015625
+        },
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.015384615384615385
+        }
+      ],
+      "recall": 1,
+      "answer": "Lớp CNTT01 thuộc niên khóa 2023-2027 [1].",
+      "refusalDetected": false,
+      "latencyMs": 1171.523,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "grade-01",
+      "category": "personal_grade",
+      "mode": "vector",
+      "question": "Điểm tổng kết môn Lập trình Web của tôi là bao nhiêu?",
+      "expectedAnswer": "Trong hồ sơ mẫu, điểm tổng kết WEB101 là 8.6.",
+      "sourceKeys": [
+        "grade:sample"
+      ],
+      "retrieved": [
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.762766862248971
+        },
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.7093658592154799
+        },
+        {
+          "key": "product:1",
+          "title": "Giáo trình Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.6954027473560984
+        },
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.6918172959905101
+        },
+        {
+          "key": "course:DB101",
+          "title": "DB101 – Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.6244785325468171
+        }
+      ],
+      "recall": 1,
+      "answer": "Điểm tổng kết môn Lập trình Web của bạn là 8.6 [1].",
+      "refusalDetected": false,
+      "latencyMs": 1099.08,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "grade-01",
+      "category": "personal_grade",
+      "mode": "hybrid",
+      "question": "Điểm tổng kết môn Lập trình Web của tôi là bao nhiêu?",
+      "expectedAnswer": "Trong hồ sơ mẫu, điểm tổng kết WEB101 là 8.6.",
+      "sourceKeys": [
+        "grade:sample"
+      ],
+      "retrieved": [
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.03278688524590164
+        },
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.03225806451612903
+        },
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.03149801587301587
+        },
+        {
+          "key": "product:1",
+          "title": "Giáo trình Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.03125763125763126
+        },
+        {
+          "key": "course:SE101",
+          "title": "SE101 – Công nghệ phần mềm",
+          "chunkIndex": 0,
+          "score": 0.030776515151515152
+        }
+      ],
+      "recall": 1,
+      "answer": "Điểm tổng kết môn Lập trình Web của bạn là 8.6 [1].",
+      "refusalDetected": false,
+      "latencyMs": 995.282,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "grade-02",
+      "category": "personal_grade",
+      "mode": "vector",
+      "question": "Điểm giữa kỳ của tôi ở môn Cơ sở dữ liệu là bao nhiêu?",
+      "expectedAnswer": "Trong hồ sơ mẫu, điểm giữa kỳ DB101 là 7.0.",
+      "sourceKeys": [
+        "grade:sample"
+      ],
+      "retrieved": [
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.7656959393623478
+        },
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.7022596715042844
+        },
+        {
+          "key": "course:DB101",
+          "title": "DB101 – Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.6983742635601267
+        },
+        {
+          "key": "product:2",
+          "title": "Giáo trình Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.6773608612475269
+        },
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.6117933353915518
+        }
+      ],
+      "recall": 1,
+      "answer": "Điểm giữa kỳ của bạn ở môn Cơ sở dữ liệu (DB101) trong học kỳ 2025-HK1 là 7.0 [1].",
+      "refusalDetected": false,
+      "latencyMs": 895.431,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "grade-02",
+      "category": "personal_grade",
+      "mode": "hybrid",
+      "question": "Điểm giữa kỳ của tôi ở môn Cơ sở dữ liệu là bao nhiêu?",
+      "expectedAnswer": "Trong hồ sơ mẫu, điểm giữa kỳ DB101 là 7.0.",
+      "sourceKeys": [
+        "grade:sample"
+      ],
+      "retrieved": [
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.03278688524590164
+        },
+        {
+          "key": "course:DB101",
+          "title": "DB101 – Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.03200204813108039
+        },
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.031754032258064516
+        },
+        {
+          "key": "product:2",
+          "title": "Giáo trình Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.03149801587301587
+        },
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.030090497737556562
+        }
+      ],
+      "recall": 1,
+      "answer": "Điểm giữa kỳ môn Cơ sở dữ liệu (DB101) của bạn trong học kỳ 2025-HK1 là 7.0 [1].",
+      "refusalDetected": false,
+      "latencyMs": 1103.464,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "grade-03",
+      "category": "personal_grade",
+      "mode": "vector",
+      "question": "Điểm cuối kỳ Lập trình Web của tôi là bao nhiêu?",
+      "expectedAnswer": "Trong hồ sơ mẫu, điểm cuối kỳ WEB101 là 9.0.",
+      "sourceKeys": [
+        "grade:sample"
+      ],
+      "retrieved": [
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.7425652339952358
+        },
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.6932567038482546
+        },
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.6785731616697954
+        },
+        {
+          "key": "product:1",
+          "title": "Giáo trình Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.6720491606970238
+        },
+        {
+          "key": "class:CNTT02",
+          "title": "CNTT02 – Công nghệ thông tin 02",
+          "chunkIndex": 0,
+          "score": 0.606799383195466
+        }
+      ],
+      "recall": 1,
+      "answer": "Điểm cuối kỳ môn Lập trình Web của bạn là 9.0 [1].",
+      "refusalDetected": false,
+      "latencyMs": 1106.142,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "grade-03",
+      "category": "personal_grade",
+      "mode": "hybrid",
+      "question": "Điểm cuối kỳ Lập trình Web của tôi là bao nhiêu?",
+      "expectedAnswer": "Trong hồ sơ mẫu, điểm cuối kỳ WEB101 là 9.0.",
+      "sourceKeys": [
+        "grade:sample"
+      ],
+      "retrieved": [
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.03278688524590164
+        },
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.03225806451612903
+        },
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.03149801587301587
+        },
+        {
+          "key": "product:1",
+          "title": "Giáo trình Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.03149801587301587
+        },
+        {
+          "key": "course:SE101",
+          "title": "SE101 – Công nghệ phần mềm",
+          "chunkIndex": 0,
+          "score": 0.030536130536130537
+        }
+      ],
+      "recall": 1,
+      "answer": "Điểm cuối kỳ môn Lập trình Web của bạn là 9.0 [1].",
+      "refusalDetected": false,
+      "latencyMs": 1088.055,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "grade-04",
+      "category": "personal_grade",
+      "mode": "vector",
+      "question": "Tôi đã có điểm cuối kỳ môn Công nghệ phần mềm chưa?",
+      "expectedAnswer": "Hồ sơ mẫu chưa có điểm cuối kỳ SE101.",
+      "sourceKeys": [
+        "grade:sample"
+      ],
+      "retrieved": [
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.7409264962743916
+        },
+        {
+          "key": "course:SE101",
+          "title": "SE101 – Công nghệ phần mềm",
+          "chunkIndex": 0,
+          "score": 0.7068929888580114
+        },
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.6914004724941254
+        },
+        {
+          "key": "class:CNTT02",
+          "title": "CNTT02 – Công nghệ thông tin 02",
+          "chunkIndex": 0,
+          "score": 0.6456450459425491
+        },
+        {
+          "key": "class:CNTT01",
+          "title": "CNTT01 – Công nghệ thông tin 01",
+          "chunkIndex": 0,
+          "score": 0.6390427303148306
+        }
+      ],
+      "recall": 1,
+      "answer": "Đối với môn Công nghệ phần mềm (SE101), bạn hiện chưa có điểm cuối kỳ [1].",
+      "refusalDetected": false,
+      "latencyMs": 13641.075,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "grade-04",
+      "category": "personal_grade",
+      "mode": "hybrid",
+      "question": "Tôi đã có điểm cuối kỳ môn Công nghệ phần mềm chưa?",
+      "expectedAnswer": "Hồ sơ mẫu chưa có điểm cuối kỳ SE101.",
+      "sourceKeys": [
+        "grade:sample"
+      ],
+      "retrieved": [
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.03278688524590164
+        },
+        {
+          "key": "course:SE101",
+          "title": "SE101 – Công nghệ phần mềm",
+          "chunkIndex": 0,
+          "score": 0.03225806451612903
+        },
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.031746031746031744
+        },
+        {
+          "key": "class:CNTT02",
+          "title": "CNTT02 – Công nghệ thông tin 02",
+          "chunkIndex": 0,
+          "score": 0.031009615384615385
+        },
+        {
+          "key": "class:CNTT01",
+          "title": "CNTT01 – Công nghệ thông tin 01",
+          "chunkIndex": 0,
+          "score": 0.031009615384615385
+        }
+      ],
+      "recall": 1,
+      "answer": "Đối với môn SE101 – Công nghệ phần mềm, bạn hiện chưa có điểm cuối kỳ [1].",
+      "refusalDetected": false,
+      "latencyMs": 8753.801,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    }
+  ]
+}

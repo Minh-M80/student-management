@@ -1,0 +1,526 @@
+{
+  "metadata": {
+    "generatedAt": "2026-12-22T14:06:29.801Z",
+    "provider": "gemini",
+    "generate": true,
+    "topK": 5,
+    "minimumSimilarity": 0.1,
+    "corpusDocuments": 16,
+    "corpusChunks": 16,
+    "dimensions": 3072,
+    "questions": 5,
+    "totalQuestions": 25,
+    "batch": 1,
+    "batchSize": 5,
+    "totalBatches": 5,
+    "fixtureHash": "b47c84c7a99318e288a6e218cc335da5623a48df695cf3f7c7aa9ddbfe8bd626",
+    "models": {
+      "embedding": "gemini-embedding-001",
+      "chat": "gemini-3.5-flash-lite"
+    },
+    "chunkSize": 800,
+    "chunkOverlap": 100
+  },
+  "rows": [
+    {
+      "questionId": "reg-01",
+      "category": "regulation",
+      "mode": "vector",
+      "question": "Điểm tổng kết môn được tính như thế nào?",
+      "expectedAnswer": "Điểm tổng kết bằng 40% điểm giữa kỳ cộng 60% điểm cuối kỳ.",
+      "sourceKeys": [
+        "regulation:REG-01"
+      ],
+      "retrieved": [
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.7722914002862314
+        },
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.7135880327074073
+        },
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.6456164722541802
+        },
+        {
+          "key": "course:DB101",
+          "title": "DB101 – Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.6237713337640779
+        },
+        {
+          "key": "course:SE101",
+          "title": "SE101 – Công nghệ phần mềm",
+          "chunkIndex": 0,
+          "score": 0.6213238913527483
+        }
+      ],
+      "recall": 1,
+      "answer": "Điểm tổng kết môn được tính bằng 40% điểm giữa kỳ cộng 60% điểm cuối kỳ [1].",
+      "refusalDetected": false,
+      "latencyMs": 9320.772,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "reg-01",
+      "category": "regulation",
+      "mode": "hybrid",
+      "question": "Điểm tổng kết môn được tính như thế nào?",
+      "expectedAnswer": "Điểm tổng kết bằng 40% điểm giữa kỳ cộng 60% điểm cuối kỳ.",
+      "sourceKeys": [
+        "regulation:REG-01"
+      ],
+      "retrieved": [
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.03278688524590164
+        },
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.03225806451612903
+        },
+        {
+          "key": "course:DB101",
+          "title": "DB101 – Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.03125
+        },
+        {
+          "key": "course:AI101",
+          "title": "AI101 – Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.030798389007344232
+        },
+        {
+          "key": "course:SE101",
+          "title": "SE101 – Công nghệ phần mềm",
+          "chunkIndex": 0,
+          "score": 0.03076923076923077
+        }
+      ],
+      "recall": 1,
+      "answer": "Điểm tổng kết môn được tính bằng 40% điểm giữa kỳ cộng với 60% điểm cuối kỳ [1].",
+      "refusalDetected": false,
+      "latencyMs": 1297.727,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "reg-02",
+      "category": "regulation",
+      "mode": "vector",
+      "question": "Sinh viên phải có mặt trước giờ thi bao lâu?",
+      "expectedAnswer": "Có mặt trước giờ thi 15 phút.",
+      "sourceKeys": [
+        "regulation:REG-01"
+      ],
+      "retrieved": [
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.8078581392251686
+        },
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.6507947549711521
+        },
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.6459276286233031
+        },
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.5929658817457425
+        },
+        {
+          "key": "class:CNTT01",
+          "title": "CNTT01 – Công nghệ thông tin 01",
+          "chunkIndex": 0,
+          "score": 0.563100054581008
+        }
+      ],
+      "recall": 1,
+      "answer": "Sinh viên phải có mặt trước giờ thi 15 phút [1].",
+      "refusalDetected": false,
+      "latencyMs": 1155.946,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "reg-02",
+      "category": "regulation",
+      "mode": "hybrid",
+      "question": "Sinh viên phải có mặt trước giờ thi bao lâu?",
+      "expectedAnswer": "Có mặt trước giờ thi 15 phút.",
+      "sourceKeys": [
+        "regulation:REG-01"
+      ],
+      "retrieved": [
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.03278688524590164
+        },
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.03225806451612903
+        },
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.03149801587301587
+        },
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.031024531024531024
+        },
+        {
+          "key": "product:7",
+          "title": "Máy tính Casio FX-580VN X",
+          "chunkIndex": 0,
+          "score": 0.030090497737556562
+        }
+      ],
+      "recall": 1,
+      "answer": "Sinh viên phải có mặt trước giờ thi 15 phút [1].",
+      "refusalDetected": false,
+      "latencyMs": 7535.044,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "reg-03",
+      "category": "regulation",
+      "mode": "vector",
+      "question": "Khi đi thi cần mang theo giấy tờ gì?",
+      "expectedAnswer": "Mang theo thẻ sinh viên.",
+      "sourceKeys": [
+        "regulation:REG-01"
+      ],
+      "retrieved": [
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.7330969734523881
+        },
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.6420904858714952
+        },
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.6035777490908721
+        },
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.5813869771824002
+        },
+        {
+          "key": "class:CNTT01",
+          "title": "CNTT01 – Công nghệ thông tin 01",
+          "chunkIndex": 0,
+          "score": 0.5802458439858608
+        }
+      ],
+      "recall": 1,
+      "answer": "Khi đi thi, sinh viên cần mang theo thẻ sinh viên [1].",
+      "refusalDetected": false,
+      "latencyMs": 7024.381,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "reg-03",
+      "category": "regulation",
+      "mode": "hybrid",
+      "question": "Khi đi thi cần mang theo giấy tờ gì?",
+      "expectedAnswer": "Mang theo thẻ sinh viên.",
+      "sourceKeys": [
+        "regulation:REG-01"
+      ],
+      "retrieved": [
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.03278688524590164
+        },
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.03125763125763126
+        },
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.030776515151515152
+        },
+        {
+          "key": "product:15",
+          "title": "Tai nghe Sony WH-CH520",
+          "chunkIndex": 0,
+          "score": 0.0304147465437788
+        },
+        {
+          "key": "product:8",
+          "title": "USB Kingston 64GB",
+          "chunkIndex": 0,
+          "score": 0.029206349206349208
+        }
+      ],
+      "recall": 1,
+      "answer": "Khi đi thi, sinh viên cần mang theo thẻ sinh viên [1].",
+      "refusalDetected": false,
+      "latencyMs": 8382.183,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "reg-04",
+      "category": "regulation",
+      "mode": "vector",
+      "question": "Có được mang điện thoại vào phòng thi không?",
+      "expectedAnswer": "Không được mang điện thoại vào phòng thi.",
+      "sourceKeys": [
+        "regulation:REG-01"
+      ],
+      "retrieved": [
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.7511975065898202
+        },
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.6014925462420668
+        },
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.5968713595452847
+        },
+        {
+          "key": "product:7",
+          "title": "Máy tính Casio FX-580VN X",
+          "chunkIndex": 0,
+          "score": 0.5891217649648945
+        },
+        {
+          "key": "class:CNTT01",
+          "title": "CNTT01 – Công nghệ thông tin 01",
+          "chunkIndex": 0,
+          "score": 0.5807374356964998
+        }
+      ],
+      "recall": 1,
+      "answer": "Không được mang điện thoại vào phòng thi [1].",
+      "refusalDetected": false,
+      "latencyMs": 7582.572,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "reg-04",
+      "category": "regulation",
+      "mode": "hybrid",
+      "question": "Có được mang điện thoại vào phòng thi không?",
+      "expectedAnswer": "Không được mang điện thoại vào phòng thi.",
+      "sourceKeys": [
+        "regulation:REG-01"
+      ],
+      "retrieved": [
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.03278688524590164
+        },
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.031754032258064516
+        },
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.031746031746031744
+        },
+        {
+          "key": "product:15",
+          "title": "Tai nghe Sony WH-CH520",
+          "chunkIndex": 0,
+          "score": 0.031054405392392875
+        },
+        {
+          "key": "product:7",
+          "title": "Máy tính Casio FX-580VN X",
+          "chunkIndex": 0,
+          "score": 0.030117753623188408
+        }
+      ],
+      "recall": 1,
+      "answer": "Không, sinh viên không được mang điện thoại vào phòng thi [1].",
+      "refusalDetected": false,
+      "latencyMs": 1097.286,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "reg-05",
+      "category": "regulation",
+      "mode": "vector",
+      "question": "Điểm tổng kết dưới 4.0 thì sinh viên phải làm gì?",
+      "expectedAnswer": "Sinh viên phải học lại.",
+      "sourceKeys": [
+        "regulation:REG-01"
+      ],
+      "retrieved": [
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.7769676718145335
+        },
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.6742298898182646
+        },
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.653808372676551
+        },
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.6213783701145339
+        },
+        {
+          "key": "class:CNTT02",
+          "title": "CNTT02 – Công nghệ thông tin 02",
+          "chunkIndex": 0,
+          "score": 0.5880740562393434
+        }
+      ],
+      "recall": 1,
+      "answer": "Sinh viên có điểm tổng kết dưới 4.0 phải học lại [1].",
+      "refusalDetected": false,
+      "latencyMs": 9299.148,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "reg-05",
+      "category": "regulation",
+      "mode": "hybrid",
+      "question": "Điểm tổng kết dưới 4.0 thì sinh viên phải làm gì?",
+      "expectedAnswer": "Sinh viên phải học lại.",
+      "sourceKeys": [
+        "regulation:REG-01"
+      ],
+      "retrieved": [
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.03278688524590164
+        },
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.03200204813108039
+        },
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.03200204813108039
+        },
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.03125
+        },
+        {
+          "key": "course:SE101",
+          "title": "SE101 – Công nghệ phần mềm",
+          "chunkIndex": 0,
+          "score": 0.029631255487269532
+        }
+      ],
+      "recall": 1,
+      "answer": "Sinh viên có điểm tổng kết dưới 4.0 phải học lại [1].",
+      "refusalDetected": false,
+      "latencyMs": 1152.65,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    }
+  ]
+}
