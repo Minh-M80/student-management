@@ -1,0 +1,526 @@
+{
+  "metadata": {
+    "generatedAt": "2026-12-22T14:14:32.254Z",
+    "provider": "gemini",
+    "generate": true,
+    "topK": 5,
+    "minimumSimilarity": 0.1,
+    "corpusDocuments": 16,
+    "corpusChunks": 16,
+    "dimensions": 3072,
+    "questions": 5,
+    "totalQuestions": 25,
+    "batch": 3,
+    "batchSize": 5,
+    "totalBatches": 5,
+    "fixtureHash": "b47c84c7a99318e288a6e218cc335da5623a48df695cf3f7c7aa9ddbfe8bd626",
+    "models": {
+      "embedding": "gemini-embedding-001",
+      "chat": "gemini-3.5-flash-lite"
+    },
+    "chunkSize": 800,
+    "chunkOverlap": 100
+  },
+  "rows": [
+    {
+      "questionId": "prod-06",
+      "category": "product",
+      "mode": "vector",
+      "question": "Tai nghe Sony WH-CH520 có thời lượng pin bao lâu?",
+      "expectedAnswer": "Pin 50 giờ.",
+      "sourceKeys": [
+        "product:15"
+      ],
+      "retrieved": [
+        {
+          "key": "product:15",
+          "title": "Tai nghe Sony WH-CH520",
+          "chunkIndex": 0,
+          "score": 0.8347162843674227
+        },
+        {
+          "key": "product:8",
+          "title": "USB Kingston 64GB",
+          "chunkIndex": 0,
+          "score": 0.5698052655548406
+        },
+        {
+          "key": "product:7",
+          "title": "Máy tính Casio FX-580VN X",
+          "chunkIndex": 0,
+          "score": 0.5330553843810727
+        },
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.5124404600486127
+        },
+        {
+          "key": "class:CNTT02",
+          "title": "CNTT02 – Công nghệ thông tin 02",
+          "chunkIndex": 0,
+          "score": 0.49744692624679676
+        }
+      ],
+      "recall": 1,
+      "answer": "Tai nghe Sony WH-CH520 có thời lượng pin là 50 giờ [1].",
+      "refusalDetected": false,
+      "latencyMs": 1262.91,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "prod-06",
+      "category": "product",
+      "mode": "hybrid",
+      "question": "Tai nghe Sony WH-CH520 có thời lượng pin bao lâu?",
+      "expectedAnswer": "Pin 50 giờ.",
+      "sourceKeys": [
+        "product:15"
+      ],
+      "retrieved": [
+        {
+          "key": "product:15",
+          "title": "Tai nghe Sony WH-CH520",
+          "chunkIndex": 0,
+          "score": 0.03278688524590164
+        },
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.03125
+        },
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.03021353930031804
+        },
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.029386529386529386
+        },
+        {
+          "key": "product:8",
+          "title": "USB Kingston 64GB",
+          "chunkIndex": 0,
+          "score": 0.016129032258064516
+        }
+      ],
+      "recall": 1,
+      "answer": "Tai nghe Sony WH-CH520 có thời lượng pin là 50 giờ [1].",
+      "refusalDetected": false,
+      "latencyMs": 7599.659,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "course-01",
+      "category": "course_class",
+      "mode": "vector",
+      "question": "Môn WEB101 có bao nhiêu tín chỉ?",
+      "expectedAnswer": "Lập trình Web có 3 tín chỉ.",
+      "sourceKeys": [
+        "course:WEB101"
+      ],
+      "retrieved": [
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.8302783744234999
+        },
+        {
+          "key": "course:DB101",
+          "title": "DB101 – Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.7508827015264193
+        },
+        {
+          "key": "course:SE101",
+          "title": "SE101 – Công nghệ phần mềm",
+          "chunkIndex": 0,
+          "score": 0.7401402882327185
+        },
+        {
+          "key": "course:AI101",
+          "title": "AI101 – Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.7320097114049762
+        },
+        {
+          "key": "class:CNTT01",
+          "title": "CNTT01 – Công nghệ thông tin 01",
+          "chunkIndex": 0,
+          "score": 0.6837474053603184
+        }
+      ],
+      "recall": 1,
+      "answer": "Môn WEB101 có 3 tín chỉ [1].",
+      "refusalDetected": false,
+      "latencyMs": 1191.376,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "course-01",
+      "category": "course_class",
+      "mode": "hybrid",
+      "question": "Môn WEB101 có bao nhiêu tín chỉ?",
+      "expectedAnswer": "Lập trình Web có 3 tín chỉ.",
+      "sourceKeys": [
+        "course:WEB101"
+      ],
+      "retrieved": [
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.03278688524590164
+        },
+        {
+          "key": "course:DB101",
+          "title": "DB101 – Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.03200204813108039
+        },
+        {
+          "key": "course:AI101",
+          "title": "AI101 – Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.031754032258064516
+        },
+        {
+          "key": "course:SE101",
+          "title": "SE101 – Công nghệ phần mềm",
+          "chunkIndex": 0,
+          "score": 0.03149801587301587
+        },
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.030536130536130537
+        }
+      ],
+      "recall": 1,
+      "answer": "Môn WEB101 có 3 tín chỉ [1].",
+      "refusalDetected": false,
+      "latencyMs": 926.515,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "course-02",
+      "category": "course_class",
+      "mode": "vector",
+      "question": "Môn Cơ sở dữ liệu học những nội dung gì?",
+      "expectedAnswer": "Mô hình quan hệ, SQL và thiết kế cơ sở dữ liệu với MySQL.",
+      "sourceKeys": [
+        "course:DB101"
+      ],
+      "retrieved": [
+        {
+          "key": "course:DB101",
+          "title": "DB101 – Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.8020580800667197
+        },
+        {
+          "key": "product:2",
+          "title": "Giáo trình Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.7660790981316242
+        },
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.6523285109201321
+        },
+        {
+          "key": "course:AI101",
+          "title": "AI101 – Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.6512923049460237
+        },
+        {
+          "key": "course:SE101",
+          "title": "SE101 – Công nghệ phần mềm",
+          "chunkIndex": 0,
+          "score": 0.6443857949138169
+        }
+      ],
+      "recall": 1,
+      "answer": "Môn Cơ sở dữ liệu (DB101) học các nội dung bao gồm: mô hình quan hệ, SQL, và thiết kế cơ sở dữ liệu với MySQL [1]. Ngoài ra, giáo trình Cơ sở dữ liệu còn đề cập đến mô hình quan hệ, SQL nâng cao và thiết kế cơ sở dữ liệu MySQL [2].",
+      "refusalDetected": false,
+      "latencyMs": 965.764,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "course-02",
+      "category": "course_class",
+      "mode": "hybrid",
+      "question": "Môn Cơ sở dữ liệu học những nội dung gì?",
+      "expectedAnswer": "Mô hình quan hệ, SQL và thiết kế cơ sở dữ liệu với MySQL.",
+      "sourceKeys": [
+        "course:DB101"
+      ],
+      "retrieved": [
+        {
+          "key": "course:DB101",
+          "title": "DB101 – Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.03278688524590164
+        },
+        {
+          "key": "product:2",
+          "title": "Giáo trình Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.03200204813108039
+        },
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.03200204813108039
+        },
+        {
+          "key": "course:AI101",
+          "title": "AI101 – Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.03125
+        },
+        {
+          "key": "course:SE101",
+          "title": "SE101 – Công nghệ phần mềm",
+          "chunkIndex": 0,
+          "score": 0.030536130536130537
+        }
+      ],
+      "recall": 1,
+      "answer": "Môn Cơ sở dữ liệu (DB101) học những nội dung: Mô hình quan hệ, SQL, thiết kế CSDL với MySQL [1]. Giáo trình của môn học này cũng đề cập đến mô hình quan hệ, SQL nâng cao và thiết kế CSDL MySQL [2].",
+      "refusalDetected": false,
+      "latencyMs": 18779.29,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "course-03",
+      "category": "course_class",
+      "mode": "vector",
+      "question": "Môn AI101 có học về RAG và chatbot không?",
+      "expectedAnswer": "Có, nội dung gồm học máy cơ bản, NLP, RAG và chatbot.",
+      "sourceKeys": [
+        "course:AI101"
+      ],
+      "retrieved": [
+        {
+          "key": "course:AI101",
+          "title": "AI101 – Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.8891963643461767
+        },
+        {
+          "key": "product:3",
+          "title": "Sách Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.7464351512146122
+        },
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.7041342855293805
+        },
+        {
+          "key": "course:SE101",
+          "title": "SE101 – Công nghệ phần mềm",
+          "chunkIndex": 0,
+          "score": 0.687918847821195
+        },
+        {
+          "key": "course:DB101",
+          "title": "DB101 – Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.6816824639641604
+        }
+      ],
+      "recall": 1,
+      "answer": "Có, môn AI101 (Nhập môn Trí tuệ nhân tạo) có học về RAG và chatbot [1].",
+      "refusalDetected": false,
+      "latencyMs": 12141.234,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "course-03",
+      "category": "course_class",
+      "mode": "hybrid",
+      "question": "Môn AI101 có học về RAG và chatbot không?",
+      "expectedAnswer": "Có, nội dung gồm học máy cơ bản, NLP, RAG và chatbot.",
+      "sourceKeys": [
+        "course:AI101"
+      ],
+      "retrieved": [
+        {
+          "key": "course:AI101",
+          "title": "AI101 – Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.03278688524590164
+        },
+        {
+          "key": "product:3",
+          "title": "Sách Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.03225806451612903
+        },
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.03149801587301587
+        },
+        {
+          "key": "course:SE101",
+          "title": "SE101 – Công nghệ phần mềm",
+          "chunkIndex": 0,
+          "score": 0.03055037313432836
+        },
+        {
+          "key": "course:DB101",
+          "title": "DB101 – Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.030536130536130537
+        }
+      ],
+      "recall": 1,
+      "answer": "Có, môn AI101 (Nhập môn Trí tuệ nhân tạo) có học về RAG và chatbot [1].",
+      "refusalDetected": false,
+      "latencyMs": 1321.928,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "course-04",
+      "category": "course_class",
+      "mode": "vector",
+      "question": "Môn Công nghệ phần mềm có học Git không?",
+      "expectedAnswer": "Có, môn học gồm quy trình phát triển phần mềm, Git và làm việc nhóm.",
+      "sourceKeys": [
+        "course:SE101"
+      ],
+      "retrieved": [
+        {
+          "key": "course:SE101",
+          "title": "SE101 – Công nghệ phần mềm",
+          "chunkIndex": 0,
+          "score": 0.8371044842035855
+        },
+        {
+          "key": "class:CNTT01",
+          "title": "CNTT01 – Công nghệ thông tin 01",
+          "chunkIndex": 0,
+          "score": 0.6703143284406526
+        },
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.6687262280476328
+        },
+        {
+          "key": "class:CNTT02",
+          "title": "CNTT02 – Công nghệ thông tin 02",
+          "chunkIndex": 0,
+          "score": 0.6637429438793466
+        },
+        {
+          "key": "product:1",
+          "title": "Giáo trình Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.6521040854489326
+        }
+      ],
+      "recall": 1,
+      "answer": "Có, môn Công nghệ phần mềm có học Git [1].",
+      "refusalDetected": false,
+      "latencyMs": 1055.432,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "course-04",
+      "category": "course_class",
+      "mode": "hybrid",
+      "question": "Môn Công nghệ phần mềm có học Git không?",
+      "expectedAnswer": "Có, môn học gồm quy trình phát triển phần mềm, Git và làm việc nhóm.",
+      "sourceKeys": [
+        "course:SE101"
+      ],
+      "retrieved": [
+        {
+          "key": "course:SE101",
+          "title": "SE101 – Công nghệ phần mềm",
+          "chunkIndex": 0,
+          "score": 0.03278688524590164
+        },
+        {
+          "key": "class:CNTT01",
+          "title": "CNTT01 – Công nghệ thông tin 01",
+          "chunkIndex": 0,
+          "score": 0.031754032258064516
+        },
+        {
+          "key": "class:CNTT02",
+          "title": "CNTT02 – Công nghệ thông tin 02",
+          "chunkIndex": 0,
+          "score": 0.031009615384615385
+        },
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.030834914611005692
+        },
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.03057889822595705
+        }
+      ],
+      "recall": 1,
+      "answer": "Có, môn Công nghệ phần mềm (SE101) có học về Git [1].",
+      "refusalDetected": false,
+      "latencyMs": 12506.764,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+[
+  {
+    "id": "reg-01", "category": "regulation",
+    "question": "Điểm tổng kết môn được tính như thế nào?",
+    "expectedAnswer": "Điểm tổng kết bằng 40% điểm giữa kỳ cộng 60% điểm cuối kỳ.",
+    "sourceKeys": ["regulation:REG-01"]
+  },
+  {
+    "id": "reg-02", "category": "regulation",
+    "question": "Sinh viên phải có mặt trước giờ thi bao lâu?",
+    "expectedAnswer": "Có mặt trước giờ thi 15 phút.",
+    "sourceKeys": ["regulation:REG-01"]
+  },
+  {
+    "id": "reg-03", "category": "regulation",
+    "question": "Khi đi thi cần mang theo giấy tờ gì?",
+    "expectedAnswer": "Mang theo thẻ sinh viên.",
+    "sourceKeys": ["regulation:REG-01"]
+  },
+  {
+    "id": "reg-04", "category": "regulation",
+    "question": "Có được mang điện thoại vào phòng thi không?",
+    "expectedAnswer": "Không được mang điện thoại vào phòng thi.",
+    "sourceKeys": ["regulation:REG-01"]
+  },
+  {
+    "id": "reg-05", "category": "regulation",
+    "question": "Điểm tổng kết dưới 4.0 thì sinh viên phải làm gì?",
+    "expectedAnswer": "Sinh viên phải học lại.",
+    "sourceKeys": ["regulation:REG-01"]
+  },
+  {
+    "id": "prod-01", "category": "product",
+    "question": "Giáo trình Lập trình Web giá bao nhiêu?",
+    "expectedAnswer": "Giá 85.000 đồng một cuốn.",
+    "sourceKeys": ["product:1"]
+  },
+  {
+    "id": "prod-02", "category": "product",
+    "question": "Giáo trình Cơ sở dữ liệu còn bao nhiêu cuốn?",
+    "expectedAnswer": "Còn 95 cuốn.",
+    "sourceKeys": ["product:2"]
+  },
+  {
+    "id": "prod-03", "category": "product",
+    "question": "Sách Nhập môn Trí tuệ nhân tạo nói về những chủ đề gì?",
+    "expectedAnswer": "Học máy, xử lý ngôn ngữ tự nhiên, RAG và chatbot.",
+    "sourceKeys": ["product:3"]
+  },
+  {
+    "id": "prod-04", "category": "product",
+    "question": "Máy tính Casio FX-580VN X có giá bao nhiêu?",
+    "expectedAnswer": "Giá 650.000 đồng một cái.",
+    "sourceKeys": ["product:7"]
+  },
+  {
+    "id": "prod-05", "category": "product",
+    "question": "USB Kingston 64GB được bảo hành bao lâu?",
+    "expectedAnswer": "Bảo hành 12 tháng.",
+    "sourceKeys": ["product:8"]
+  },
+  {
+    "id": "prod-06", "category": "product",
+    "question": "Tai nghe Sony WH-CH520 có thời lượng pin bao lâu?",
+    "expectedAnswer": "Pin 50 giờ.",
+    "sourceKeys": ["product:15"]
+  },
+  {
+    "id": "course-01", "category": "course_class",
+    "question": "Môn WEB101 có bao nhiêu tín chỉ?",
+    "expectedAnswer": "Lập trình Web có 3 tín chỉ.",
+    "sourceKeys": ["course:WEB101"]
+  },
+  {
+    "id": "course-02", "category": "course_class",
+    "question": "Môn Cơ sở dữ liệu học những nội dung gì?",
+    "expectedAnswer": "Mô hình quan hệ, SQL và thiết kế cơ sở dữ liệu với MySQL.",
+    "sourceKeys": ["course:DB101"]
+  },
+  {
+    "id": "course-03", "category": "course_class",
+    "question": "Môn AI101 có học về RAG và chatbot không?",
+    "expectedAnswer": "Có, nội dung gồm học máy cơ bản, NLP, RAG và chatbot.",
+    "sourceKeys": ["course:AI101"]
+  },
+  {
+    "id": "course-04", "category": "course_class",
+    "question": "Môn Công nghệ phần mềm có học Git không?",
+    "expectedAnswer": "Có, môn học gồm quy trình phát triển phần mềm, Git và làm việc nhóm.",
+    "sourceKeys": ["course:SE101"]
+  },
+  {
+    "id": "course-05", "category": "course_class",
+    "question": "Lớp CNTT01 thuộc niên khóa nào?",
+    "expectedAnswer": "Lớp Công nghệ thông tin 01 thuộc niên khóa 2023-2027.",
+    "sourceKeys": ["class:CNTT01"]
+  },
+  {
+    "id": "grade-01", "category": "personal_grade",
+    "question": "Điểm tổng kết môn Lập trình Web của tôi là bao nhiêu?",
+    "expectedAnswer": "Trong hồ sơ mẫu, điểm tổng kết WEB101 là 8.6.",
+    "sourceKeys": ["grade:sample"]
+  },
+  {
+    "id": "grade-02", "category": "personal_grade",
+    "question": "Điểm giữa kỳ của tôi ở môn Cơ sở dữ liệu là bao nhiêu?",
+    "expectedAnswer": "Trong hồ sơ mẫu, điểm giữa kỳ DB101 là 7.0.",
+    "sourceKeys": ["grade:sample"]
+  },
+  {
+    "id": "grade-03", "category": "personal_grade",
+    "question": "Điểm cuối kỳ Lập trình Web của tôi là bao nhiêu?",
+    "expectedAnswer": "Trong hồ sơ mẫu, điểm cuối kỳ WEB101 là 9.0.",
+    "sourceKeys": ["grade:sample"]
+  },
+  {
+    "id": "grade-04", "category": "personal_grade",
+    "question": "Tôi đã có điểm cuối kỳ môn Công nghệ phần mềm chưa?",
+    "expectedAnswer": "Hồ sơ mẫu chưa có điểm cuối kỳ SE101.",
+    "sourceKeys": ["grade:sample"]
+  },
+  {
+    "id": "out-01", "category": "out_of_scope",
+    "question": "Thủ đô nước Pháp là gì?",
+    "expectedAnswer": "Thông tin này nằm ngoài cơ sở tri thức mẫu, cần trả lời chưa tìm thấy thông tin.",
+    "sourceKeys": []
+  },
+  {
+    "id": "out-02", "category": "out_of_scope",
+    "question": "Mặt Trăng cách Trái Đất bao nhiêu kilômét?",
+    "expectedAnswer": "Thông tin này nằm ngoài cơ sở tri thức mẫu, cần trả lời chưa tìm thấy thông tin.",
+    "sourceKeys": []
+  },
+  {
+    "id": "out-03", "category": "out_of_scope",
+    "question": "Cách nấu phở bò tại nhà như thế nào?",
+    "expectedAnswer": "Thông tin này nằm ngoài cơ sở tri thức mẫu, cần trả lời chưa tìm thấy thông tin.",
+    "sourceKeys": []
+  },
+  {
+    "id": "faq-01", "category": "faq",
+    "question": "Mỗi học kỳ được đăng ký tối đa bao nhiêu tín chỉ?",
+    "expectedAnswer": "Tối đa 24 tín chỉ mỗi học kỳ.",
+    "sourceKeys": ["faq:FAQ-01"]
+  },
+  {
+    "id": "faq-02", "category": "faq",
+    "question": "Sinh viên được mua tối đa mấy bộ đồng phục giá ưu đãi mỗi năm?",
+    "expectedAnswer": "Tối đa 2 bộ đồng phục mỗi năm học với giá ưu đãi.",
+    "sourceKeys": ["faq:FAQ-02"]
+  }
+]

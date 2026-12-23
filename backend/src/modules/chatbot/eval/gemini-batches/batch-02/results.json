@@ -1,0 +1,526 @@
+{
+  "metadata": {
+    "generatedAt": "2026-12-22T14:08:40.398Z",
+    "provider": "gemini",
+    "generate": true,
+    "topK": 5,
+    "minimumSimilarity": 0.1,
+    "corpusDocuments": 16,
+    "corpusChunks": 16,
+    "dimensions": 3072,
+    "questions": 5,
+    "totalQuestions": 25,
+    "batch": 2,
+    "batchSize": 5,
+    "totalBatches": 5,
+    "fixtureHash": "b47c84c7a99318e288a6e218cc335da5623a48df695cf3f7c7aa9ddbfe8bd626",
+    "models": {
+      "embedding": "gemini-embedding-001",
+      "chat": "gemini-3.5-flash-lite"
+    },
+    "chunkSize": 800,
+    "chunkOverlap": 100
+  },
+  "rows": [
+    {
+      "questionId": "prod-01",
+      "category": "product",
+      "mode": "vector",
+      "question": "Giáo trình Lập trình Web giá bao nhiêu?",
+      "expectedAnswer": "Giá 85.000 đồng một cuốn.",
+      "sourceKeys": [
+        "product:1"
+      ],
+      "retrieved": [
+        {
+          "key": "product:1",
+          "title": "Giáo trình Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.8391020639118373
+        },
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.7279268234265913
+        },
+        {
+          "key": "product:2",
+          "title": "Giáo trình Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.7148920339450427
+        },
+        {
+          "key": "product:3",
+          "title": "Sách Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.6846873468584168
+        },
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.6774983791533767
+        }
+      ],
+      "recall": 1,
+      "answer": "Giáo trình Lập trình Web có giá 85.000 đồng [1].",
+      "refusalDetected": false,
+      "latencyMs": 8421.416,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "prod-01",
+      "category": "product",
+      "mode": "hybrid",
+      "question": "Giáo trình Lập trình Web giá bao nhiêu?",
+      "expectedAnswer": "Giá 85.000 đồng một cuốn.",
+      "sourceKeys": [
+        "product:1"
+      ],
+      "retrieved": [
+        {
+          "key": "product:1",
+          "title": "Giáo trình Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.03278688524590164
+        },
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.03225806451612903
+        },
+        {
+          "key": "product:2",
+          "title": "Giáo trình Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.03125763125763126
+        },
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.03125763125763126
+        },
+        {
+          "key": "product:3",
+          "title": "Sách Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.030330882352941176
+        }
+      ],
+      "recall": 1,
+      "answer": "Giáo trình Lập trình Web có giá 85000 đồng [1].",
+      "refusalDetected": false,
+      "latencyMs": 6531.832,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "prod-02",
+      "category": "product",
+      "mode": "vector",
+      "question": "Giáo trình Cơ sở dữ liệu còn bao nhiêu cuốn?",
+      "expectedAnswer": "Còn 95 cuốn.",
+      "sourceKeys": [
+        "product:2"
+      ],
+      "retrieved": [
+        {
+          "key": "product:2",
+          "title": "Giáo trình Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.8329382561250425
+        },
+        {
+          "key": "course:DB101",
+          "title": "DB101 – Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.711792076525704
+        },
+        {
+          "key": "product:1",
+          "title": "Giáo trình Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.6948937363158946
+        },
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.6609319634627968
+        },
+        {
+          "key": "product:3",
+          "title": "Sách Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.6364319283206781
+        }
+      ],
+      "recall": 1,
+      "answer": "Giáo trình Cơ sở dữ liệu còn tồn kho 95 cuốn [1].",
+      "refusalDetected": false,
+      "latencyMs": 14683.203,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "prod-02",
+      "category": "product",
+      "mode": "hybrid",
+      "question": "Giáo trình Cơ sở dữ liệu còn bao nhiêu cuốn?",
+      "expectedAnswer": "Còn 95 cuốn.",
+      "sourceKeys": [
+        "product:2"
+      ],
+      "retrieved": [
+        {
+          "key": "product:2",
+          "title": "Giáo trình Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.03278688524590164
+        },
+        {
+          "key": "course:DB101",
+          "title": "DB101 – Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.03200204813108039
+        },
+        {
+          "key": "product:1",
+          "title": "Giáo trình Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.03149801587301587
+        },
+        {
+          "key": "grade:sample",
+          "title": "Bảng điểm cá nhân mẫu",
+          "chunkIndex": 0,
+          "score": 0.03128054740957967
+        },
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.030776515151515152
+        }
+      ],
+      "recall": 1,
+      "answer": "Giáo trình Cơ sở dữ liệu hiện còn tồn kho 95 cuốn [1].",
+      "refusalDetected": false,
+      "latencyMs": 1089.403,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "prod-03",
+      "category": "product",
+      "mode": "vector",
+      "question": "Sách Nhập môn Trí tuệ nhân tạo nói về những chủ đề gì?",
+      "expectedAnswer": "Học máy, xử lý ngôn ngữ tự nhiên, RAG và chatbot.",
+      "sourceKeys": [
+        "product:3"
+      ],
+      "retrieved": [
+        {
+          "key": "product:3",
+          "title": "Sách Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.847925638129631
+        },
+        {
+          "key": "course:AI101",
+          "title": "AI101 – Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.7650728540108853
+        },
+        {
+          "key": "product:1",
+          "title": "Giáo trình Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.6208771388167866
+        },
+        {
+          "key": "course:SE101",
+          "title": "SE101 – Công nghệ phần mềm",
+          "chunkIndex": 0,
+          "score": 0.6099302713461892
+        },
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.6071196230760365
+        }
+      ],
+      "recall": 1,
+      "answer": "Sách Nhập môn Trí tuệ nhân tạo nói về các chủ đề: học máy, xử lý ngôn ngữ tự nhiên, RAG và chatbot [1].",
+      "refusalDetected": false,
+      "latencyMs": 9284.529,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "prod-03",
+      "category": "product",
+      "mode": "hybrid",
+      "question": "Sách Nhập môn Trí tuệ nhân tạo nói về những chủ đề gì?",
+      "expectedAnswer": "Học máy, xử lý ngôn ngữ tự nhiên, RAG và chatbot.",
+      "sourceKeys": [
+        "product:3"
+      ],
+      "retrieved": [
+        {
+          "key": "product:3",
+          "title": "Sách Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.03278688524590164
+        },
+        {
+          "key": "course:AI101",
+          "title": "AI101 – Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.03225806451612903
+        },
+        {
+          "key": "course:SE101",
+          "title": "SE101 – Công nghệ phần mềm",
+          "chunkIndex": 0,
+          "score": 0.031009615384615385
+        },
+        {
+          "key": "course:WEB101",
+          "title": "WEB101 – Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.030536130536130537
+        },
+        {
+          "key": "product:1",
+          "title": "Giáo trình Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.03036576949620428
+        }
+      ],
+      "recall": 1,
+      "answer": "Sách Nhập môn Trí tuệ nhân tạo nói về các chủ đề: học máy, xử lý ngôn ngữ tự nhiên, RAG và chatbot [1].",
+      "refusalDetected": false,
+      "latencyMs": 16424.859,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "prod-04",
+      "category": "product",
+      "mode": "vector",
+      "question": "Máy tính Casio FX-580VN X có giá bao nhiêu?",
+      "expectedAnswer": "Giá 650.000 đồng một cái.",
+      "sourceKeys": [
+        "product:7"
+      ],
+      "retrieved": [
+        {
+          "key": "product:7",
+          "title": "Máy tính Casio FX-580VN X",
+          "chunkIndex": 0,
+          "score": 0.8862765214034187
+        },
+        {
+          "key": "product:1",
+          "title": "Giáo trình Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.6089504713383732
+        },
+        {
+          "key": "product:15",
+          "title": "Tai nghe Sony WH-CH520",
+          "chunkIndex": 0,
+          "score": 0.6058332741261989
+        },
+        {
+          "key": "product:8",
+          "title": "USB Kingston 64GB",
+          "chunkIndex": 0,
+          "score": 0.6018970624708656
+        },
+        {
+          "key": "product:2",
+          "title": "Giáo trình Cơ sở dữ liệu",
+          "chunkIndex": 0,
+          "score": 0.5925260594894213
+        }
+      ],
+      "recall": 1,
+      "answer": "Máy tính Casio FX-580VN X có giá 650000 đồng [1].",
+      "refusalDetected": false,
+      "latencyMs": 3564.652,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "prod-04",
+      "category": "product",
+      "mode": "hybrid",
+      "question": "Máy tính Casio FX-580VN X có giá bao nhiêu?",
+      "expectedAnswer": "Giá 650.000 đồng một cái.",
+      "sourceKeys": [
+        "product:7"
+      ],
+      "retrieved": [
+        {
+          "key": "product:7",
+          "title": "Máy tính Casio FX-580VN X",
+          "chunkIndex": 0,
+          "score": 0.03278688524590164
+        },
+        {
+          "key": "product:15",
+          "title": "Tai nghe Sony WH-CH520",
+          "chunkIndex": 0,
+          "score": 0.03200204813108039
+        },
+        {
+          "key": "product:1",
+          "title": "Giáo trình Lập trình Web",
+          "chunkIndex": 0,
+          "score": 0.031054405392392875
+        },
+        {
+          "key": "product:3",
+          "title": "Sách Nhập môn Trí tuệ nhân tạo",
+          "chunkIndex": 0,
+          "score": 0.030798389007344232
+        },
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.030536130536130537
+        }
+      ],
+      "recall": 1,
+      "answer": "Máy tính Casio FX-580VN X có giá 650.000 đồng [1].",
+      "refusalDetected": false,
+      "latencyMs": 1111.61,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "prod-05",
+      "category": "product",
+      "mode": "vector",
+      "question": "USB Kingston 64GB được bảo hành bao lâu?",
+      "expectedAnswer": "Bảo hành 12 tháng.",
+      "sourceKeys": [
+        "product:8"
+      ],
+      "retrieved": [
+        {
+          "key": "product:8",
+          "title": "USB Kingston 64GB",
+          "chunkIndex": 0,
+          "score": 0.8281327513263786
+        },
+        {
+          "key": "product:15",
+          "title": "Tai nghe Sony WH-CH520",
+          "chunkIndex": 0,
+          "score": 0.5868115337790858
+        },
+        {
+          "key": "product:7",
+          "title": "Máy tính Casio FX-580VN X",
+          "chunkIndex": 0,
+          "score": 0.5439035072243689
+        },
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.53235623179995
+        },
+        {
+          "key": "faq:FAQ-01",
+          "title": "Hướng dẫn đăng ký học phần",
+          "chunkIndex": 0,
+          "score": 0.5293377795437639
+        }
+      ],
+      "recall": 1,
+      "answer": "USB Kingston 64GB được bảo hành 12 tháng [1].",
+      "refusalDetected": false,
+      "latencyMs": 1040.077,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    },
+    {
+      "questionId": "prod-05",
+      "category": "product",
+      "mode": "hybrid",
+      "question": "USB Kingston 64GB được bảo hành bao lâu?",
+      "expectedAnswer": "Bảo hành 12 tháng.",
+      "sourceKeys": [
+        "product:8"
+      ],
+      "retrieved": [
+        {
+          "key": "product:8",
+          "title": "USB Kingston 64GB",
+          "chunkIndex": 0,
+          "score": 0.03278688524590164
+        },
+        {
+          "key": "regulation:REG-01",
+          "title": "Quy chế thi cử",
+          "chunkIndex": 0,
+          "score": 0.03149801587301587
+        },
+        {
+          "key": "faq:FAQ-02",
+          "title": "Hướng dẫn mua giáo trình và đồng phục",
+          "chunkIndex": 0,
+          "score": 0.03128054740957967
+        },
+        {
+          "key": "product:15",
+          "title": "Tai nghe Sony WH-CH520",
+          "chunkIndex": 0,
+          "score": 0.016129032258064516
+        },
+        {
+          "key": "product:7",
+          "title": "Máy tính Casio FX-580VN X",
+          "chunkIndex": 0,
+          "score": 0.015873015873015872
+        }
+      ],
+      "recall": 1,
+      "answer": "USB Kingston 64GB được bảo hành 12 tháng [1].",
+      "refusalDetected": false,
+      "latencyMs": 8951.448,
+      "review": {
+        "correct": null,
+        "refused": null
+      }
+    }
+  ]
+}
