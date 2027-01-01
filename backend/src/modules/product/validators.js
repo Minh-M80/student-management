@@ -20,30 +20,34 @@ const requiredTrimmedString = (max, message, field) => z.preprocess(
 const optionalTrimmedString = (max, field) => z
   .preprocess(emptyToUndefined, z.string().trim().optional())
   .refine((value) => value === undefined || value.length <= max, {
-    message: `${field} khÃ´ng Ä‘Æ°á»£c vÆ°á»£t quÃ¡ ${max} kÃ½ tá»±`,
+    message: `${field} không được vượt quá ${max} ký tự`,
   });
 
-const requiredNumber = (message) => z.preprocess(
-  emptyToUndefined,
+const optionalNumberWithDefault = (fallback, message, integer = false) => z.preprocess(
+  (value) => emptyToUndefined(value) ?? fallback,
   z.coerce.number({ required_error: message, invalid_type_error: message }).finite(),
-);
+).refine((value) => !integer || Number.isInteger(value), message);
 
-const quantitySchema = requiredNumber('Sá»‘ lÆ°á»£ng khÃ´ng há»£p lá»‡')
-  .refine((value) => value >= 0, 'Sá»‘ lÆ°á»£ng pháº£i >= 0')
-  .refine(Number.isInteger, 'Sá»‘ lÆ°á»£ng pháº£i lÃ  sá»‘ nguyÃªn >= 0');
+const quantitySchema = optionalNumberWithDefault(0, 'Số lượng phải là số nguyên >= 0', true)
+  .refine((value) => value >= 0, 'Số lượng phải >= 0');
 
-const priceSchema = requiredNumber('Giá không hợp lệ')
+const priceSchema = optionalNumberWithDefault(0, 'Giá không hợp lệ')
   .refine((value) => value >= 0, 'Giá phải >= 0')
   .refine((value) => Number.isInteger(value * 100), 'Giá chỉ được có tối đa 2 chữ số thập phân');
 
+const unitSchema = z.preprocess(
+  (value) => emptyToUndefined(value) ?? 'tin',
+  z.string().trim().min(1, 'Đơn vị không hợp lệ').max(50, 'Đơn vị không được vượt quá 50 ký tự'),
+);
+
 const productFields = {
-  ProductName: requiredTrimmedString(255, 'TÃªn sáº£n pháº©m khÃ´ng Ä‘Æ°á»£c Ä‘á»ƒ trá»‘ng', 'TÃªn sáº£n pháº©m'),
+  ProductName: requiredTrimmedString(255, 'Tiêu đề tin không được để trống', 'Tiêu đề'),
   PathImage: optionalTrimmedString(500, 'PathImage'),
-  ProductType: requiredTrimmedString(100, 'Loáº¡i sáº£n pháº©m khÃ´ng Ä‘Æ°á»£c Ä‘á»ƒ trá»‘ng', 'Loáº¡i sáº£n pháº©m'),
+  ProductType: requiredTrimmedString(100, 'Danh mục tin không được để trống', 'Danh mục'),
   Quantity: quantitySchema,
-  Unit: requiredTrimmedString(50, 'ÄÆ¡n vá»‹ khÃ´ng Ä‘Æ°á»£c Ä‘á»ƒ trá»‘ng', 'ÄÆ¡n vá»‹'),
+  Unit: unitSchema,
   Price: priceSchema,
-  Description: optionalTrimmedString(65535, 'MÃ´ táº£'),
+  Description: optionalTrimmedString(65535, 'Nội dung tin không hợp lệ'),
 };
 
 const productCreateSchema = z.object(productFields).strict();
@@ -52,7 +56,7 @@ const productUpdateSchema = z.object({
   ...Object.fromEntries(Object.entries(productFields).map(([key, schema]) => [key, schema.optional()])),
   removeImage: booleanField.optional(),
 }).strict().refine((value) => Object.keys(value).length > 0, {
-  message: 'Pháº£i cÃ³ Ã­t nháº¥t má»™t trÆ°á»ng cáº§n cáº­p nháº­t',
+  message: 'Phải có ít nhất một trường cần cập nhật',
 });
 
 const idParamsSchema = z.object({
@@ -71,19 +75,19 @@ const sortByValues = [
 ];
 
 const listQuerySchema = z.object({
-  page: z.coerce.number().int('page pháº£i lÃ  sá»‘ nguyÃªn').min(1, 'page pháº£i >= 1').default(1),
-  pageSize: z.coerce.number().int('pageSize pháº£i lÃ  sá»‘ nguyÃªn')
-    .refine((value) => value === 10 || value === 15, 'pageSize chá»‰ nháº­n 10 hoáº·c 15').default(10),
-  sortBy: z.enum(sortByValues, { errorMap: () => ({ message: 'sortBy khÃ´ng há»£p lá»‡' }) }).default('CreateDate'),
-  sortOrder: z.enum(['asc', 'desc'], { errorMap: () => ({ message: 'sortOrder chá»‰ nháº­n asc hoáº·c desc' }) }).default('desc'),
+  page: z.coerce.number().int('page phải là số nguyên').min(1, 'page phải >= 1').default(1),
+  pageSize: z.coerce.number().int('pageSize phải là số nguyên')
+    .refine((value) => value === 10 || value === 15, 'pageSize chỉ nhận 10 hoặc 15').default(10),
+  sortBy: z.enum(sortByValues, { errorMap: () => ({ message: 'sortBy không hợp lệ' }) }).default('CreateDate'),
+  sortOrder: z.enum(['asc', 'desc'], { errorMap: () => ({ message: 'sortOrder chỉ nhận asc hoặc desc' }) }).default('desc'),
   q: z.preprocess(emptyToUndefined, z.string().trim().optional()),
-  field: z.enum(['all', 'name', 'description', 'id', 'type'], { errorMap: () => ({ message: 'field khÃ´ng há»£p lá»‡' }) }).default('all'),
+  field: z.preprocess((value) => ({ ProductName: 'name', Description: 'description', ProductID: 'id', ProductType: 'type' }[value] || value), z.enum(['all', 'name', 'description', 'id', 'type'], { errorMap: () => ({ message: 'field không hợp lệ' }) })).default('all'),
   type: z.preprocess(emptyToUndefined, z.string().trim().max(100).optional()),
-  minPrice: z.coerce.number().finite().nonnegative('minPrice pháº£i >= 0').optional(),
-  maxPrice: z.coerce.number().finite().nonnegative('maxPrice pháº£i >= 0').optional(),
+  minPrice: z.coerce.number().finite().nonnegative('minPrice phải >= 0').optional(),
+  maxPrice: z.coerce.number().finite().nonnegative('maxPrice phải >= 0').optional(),
 }).strict().refine(
   (value) => value.minPrice === undefined || value.maxPrice === undefined || value.minPrice <= value.maxPrice,
-  { message: 'minPrice khÃ´ng Ä‘Æ°á»£c lá»›n hÆ¡n maxPrice', path: ['minPrice'] },
+  { message: 'minPrice không được lớn hơn maxPrice', path: ['minPrice'] },
 );
 
 module.exports = {

@@ -297,7 +297,7 @@ INSERT INTO roles (code, name, description, level, is_system) VALUES
 ('admin',   'Quản trị viên', 'Toàn quyền hệ thống, chỉnh được quyền của các role thấp hơn', 100, 1),
 ('teacher', 'Giảng viên',    'Quản lý sinh viên, lớp, môn, điểm',                             50, 1),
 ('student', 'Sinh viên',     'Xem/sửa hồ sơ của chính mình, xem điểm của mình',               10, 1),
-('user',    'Người dùng',    'Tài khoản thường: xem sản phẩm, dùng tìm kiếm và chatbot',       1, 1);
+('user',    'Người dùng',    'Tài khoản thường: xem tin tức, dùng tìm kiếm và chatbot',       1, 1);
 
 -- ---------- Permissions (resource.action) ----------
 INSERT INTO permissions (code, resource, action, description) VALUES
@@ -328,13 +328,13 @@ INSERT INTO permissions (code, resource, action, description) VALUES
 ('course.delete','course','delete','Xóa môn học'),
 ('grade.read','grade','read','Xem điểm'),
 ('grade.update','grade','update','Nhập/sửa điểm'),
-('product.read','product','read','Xem sản phẩm'),
-('product.create','product','create','Thêm sản phẩm'),
-('product.update','product','update','Sửa sản phẩm'),
-('product.delete','product','delete','Xóa sản phẩm (1 hoặc nhiều)'),
-('product.duplicate','product','duplicate','Sao chép sản phẩm (1 hoặc nhiều)'),
-('product.import','product','import','Nhập dữ liệu sản phẩm'),
-('product.export','product','export','Xuất dữ liệu sản phẩm'),
+('product.read','product','read','Xem tin tức'),
+('product.create','product','create','Đăng tin tức'),
+('product.update','product','update','Sửa tin tức'),
+('product.delete','product','delete','Xóa tin tức (1 hoặc nhiều)'),
+('product.duplicate','product','duplicate','Sao chép tin tức (1 hoặc nhiều)'),
+('product.import','product','import','Nhập dữ liệu tin tức'),
+('product.export','product','export','Xuất dữ liệu tin tức'),
 ('chatbot.use','chatbot','use','Dùng chatbot hỏi đáp'),
 ('search.use','search','use','Dùng tìm kiếm nâng cao'),
 ('kb.manage','kb','manage','Quản lý cơ sở tri thức của chatbot'),
@@ -440,24 +440,23 @@ JOIN (
   SELECT 'SV004', 'SE101',  8.0, 8.0, NULL
 ) v ON v.sc = s.student_code AND v.cc = c.course_code;
 
--- ---------- Products (15 bản ghi để test phân trang 10 / 15 / trang 2) ----------
--- PathImage chỉ là đường dẫn mẫu; file ảnh thật được tạo khi upload.
+-- ---------- Tin tức mẫu (15 bản ghi để test phân trang 10 / 15 / trang 2) ----------
 INSERT INTO products (ProductName, PathImage, ProductType, Quantity, Unit, Price, Description) VALUES
-('Giáo trình Lập trình Web',        '/uploads/products/sample-01.jpg', 'Sách',            120, 'Cuốn', 85000.00,  'Giáo trình HTML, CSS, JavaScript, Node.js, React cho sinh viên năm 2'),
-('Giáo trình Cơ sở dữ liệu',        '/uploads/products/sample-02.jpg', 'Sách',             95, 'Cuốn', 78000.00,  'Mô hình quan hệ, SQL nâng cao và thiết kế CSDL MySQL'),
-('Sách Nhập môn Trí tuệ nhân tạo',  '/uploads/products/sample-03.jpg', 'Sách',             60, 'Cuốn', 120000.00, 'Học máy, xử lý ngôn ngữ tự nhiên, RAG và chatbot'),
-('Vở kẻ ngang 200 trang',           '/uploads/products/sample-04.jpg', 'Văn phòng phẩm',  500, 'Quyển', 12000.00, 'Vở kẻ ngang bìa cứng, giấy trắng chống lóa'),
-('Bút bi xanh Thiên Long',          '/uploads/products/sample-05.jpg', 'Văn phòng phẩm', 2000, 'Cái',   5000.00,  'Bút bi mực xanh, ngòi 0.5mm'),
-('Bút highlight 4 màu',             '/uploads/products/sample-06.jpg', 'Văn phòng phẩm',  300, 'Bộ',   45000.00,  'Bộ 4 bút dạ quang vàng, xanh lá, hồng, cam'),
-('Máy tính Casio FX-580VN X',       '/uploads/products/sample-07.jpg', 'Thiết bị học tập', 80, 'Cái',  650000.00, 'Máy tính khoa học cho sinh viên kỹ thuật'),
-('USB Kingston 64GB',               '/uploads/products/sample-08.jpg', 'Thiết bị điện tử', 150, 'Cái', 120000.00, 'USB 3.2 tốc độ cao, bảo hành 12 tháng'),
-('Chuột không dây Logitech M331',   '/uploads/products/sample-09.jpg', 'Thiết bị điện tử',  70, 'Cái', 280000.00, 'Chuột yên tĩnh, kết nối USB receiver'),
-('Bàn phím cơ Keychron K2',         '/uploads/products/sample-10.jpg', 'Thiết bị điện tử',  25, 'Cái', 1850000.00,'Bàn phím cơ không dây, layout 75%'),
-('Áo đồng phục sinh viên',          '/uploads/products/sample-11.jpg', 'Đồng phục',        200, 'Cái', 150000.00, 'Áo polo đồng phục màu xanh, có logo trường'),
-('Áo khoác khoa CNTT',              '/uploads/products/sample-12.jpg', 'Đồng phục',         90, 'Cái', 220000.00, 'Áo khoác gió in logo khoa Công nghệ thông tin'),
-('Balo laptop chống sốc 15.6 inch', '/uploads/products/sample-13.jpg', 'Phụ kiện',          55, 'Cái', 320000.00, 'Balo chống nước, ngăn laptop đệm dày'),
-('Sổ tay ghi chú A5',               '/uploads/products/sample-14.jpg', 'Văn phòng phẩm',  400, 'Quyển', 28000.00, 'Sổ lò xo A5, 160 trang, bìa nhựa'),
-('Tai nghe Sony WH-CH520',          '/uploads/products/sample-15.jpg', 'Thiết bị điện tử',  40, 'Cái', 950000.00, 'Tai nghe Bluetooth pin 50 giờ, có micro');
+('Thông báo đăng ký học phần học kỳ mới', NULL, 'Đào tạo', 0, 'tin', 0, 'Sinh viên theo dõi cổng thông tin đào tạo để xem kế hoạch đăng ký học phần, điều kiện tiên quyết và hướng dẫn hoàn tất đăng ký.'),
+('Lịch thi cuối kỳ đã được cập nhật', NULL, 'Lịch thi', 0, 'tin', 0, 'Nhà trường đã cập nhật lịch thi cuối kỳ. Sinh viên kiểm tra môn thi, phòng thi và thời gian trên tài khoản cá nhân trước ngày thi.'),
+('Hướng dẫn xác nhận thông tin sinh viên', NULL, 'Thông báo', 0, 'tin', 0, 'Sinh viên vui lòng rà soát thông tin cá nhân, lớp và chương trình đào tạo. Liên hệ phòng công tác sinh viên nếu phát hiện dữ liệu chưa chính xác.'),
+('Chương trình học bổng khuyến khích học tập', NULL, 'Học bổng', 0, 'tin', 0, 'Nhà trường thông báo tiếp nhận hồ sơ học bổng khuyến khích học tập. Điều kiện xét và danh sách giấy tờ được công bố tại phòng công tác sinh viên.'),
+('Ngày hội việc làm và kết nối doanh nghiệp', NULL, 'Sự kiện', 0, 'tin', 0, 'Sinh viên có cơ hội gặp gỡ doanh nghiệp, tìm hiểu vị trí thực tập và tham gia hoạt động tư vấn nghề nghiệp tại ngày hội việc làm của trường.'),
+('Mở đăng ký tham gia nghiên cứu khoa học', NULL, 'Nghiên cứu', 0, 'tin', 0, 'Sinh viên quan tâm đến nghiên cứu khoa học có thể đăng ký đề tài cùng giảng viên hướng dẫn. Khoa sẽ phổ biến quy trình và tiêu chí xét chọn.'),
+('Hội thảo kỹ năng viết CV và phỏng vấn', NULL, 'Hoạt động sinh viên', 0, 'tin', 0, 'Buổi hội thảo chia sẻ cách chuẩn bị CV, giới thiệu bản thân và trả lời câu hỏi phỏng vấn dành cho sinh viên đang tìm nơi thực tập.'),
+('Thông báo bảo trì cổng thông tin đào tạo', NULL, 'Hệ thống', 0, 'tin', 0, 'Cổng thông tin đào tạo có thể tạm gián đoạn trong thời gian bảo trì. Sinh viên nên lưu lại nội dung đang nhập và thử truy cập lại sau.'),
+('Lịch tư vấn học tập trong học kỳ', NULL, 'Đào tạo', 0, 'tin', 0, 'Cố vấn học tập tổ chức các buổi tư vấn về kế hoạch học tập, đăng ký môn và điều kiện tốt nghiệp. Sinh viên xem lịch của lớp để tham gia.'),
+('Cuộc thi ý tưởng khởi nghiệp sinh viên', NULL, 'Cuộc thi', 0, 'tin', 0, 'Cuộc thi dành cho sinh viên có ý tưởng đổi mới sáng tạo. Các đội đăng ký theo nhóm và trình bày giải pháp trước hội đồng chuyên môn.'),
+('Hướng dẫn sử dụng thư viện số', NULL, 'Hướng dẫn', 0, 'tin', 0, 'Sinh viên có thể sử dụng tài khoản trường để truy cập tài liệu điện tử, tra cứu học liệu và xem hướng dẫn sử dụng thư viện số.'),
+('Chương trình tình nguyện dành cho sinh viên', NULL, 'Hoạt động sinh viên', 0, 'tin', 0, 'Đoàn trường mở đăng ký tình nguyện viên cho các hoạt động cộng đồng. Sinh viên xem nội dung công việc và lịch sinh hoạt trước khi đăng ký.'),
+('Thông báo đăng ký ký túc xá', NULL, 'Sinh viên', 0, 'tin', 0, 'Sinh viên có nhu cầu ở ký túc xá theo dõi thông báo về hồ sơ, quy trình đăng ký và hướng dẫn liên hệ ban quản lý ký túc xá.'),
+('Seminar công nghệ dành cho sinh viên', NULL, 'Sự kiện', 0, 'tin', 0, 'Khoa tổ chức seminar chia sẻ xu hướng công nghệ và kinh nghiệm thực tế. Chương trình phù hợp với sinh viên quan tâm đến nghiên cứu và phát triển phần mềm.'),
+('Kế hoạch sinh hoạt đầu khóa', NULL, 'Thông báo', 0, 'tin', 0, 'Sinh viên đầu khóa theo dõi kế hoạch sinh hoạt, nội dung cần chuẩn bị và các hướng dẫn làm quen với hệ thống học tập của nhà trường.');
 
 -- ---------- Knowledge base mẫu cho chatbot RAG (chunks + embedding do script rag:ingest tạo) ----------
 INSERT INTO kb_documents (source_type, source_id, title, content, required_permission) VALUES
