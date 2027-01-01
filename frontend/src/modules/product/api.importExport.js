@@ -5,12 +5,12 @@ export async function downloadProductExport(params) {
   const disposition = response.headers['content-disposition'] || '';
   const match = disposition.match(/filename="?([^";]+)"?/i);
   const url = URL.createObjectURL(response.data);
-  const link = document.createElement('a'); link.href = url; link.download = match?.[1] || `products.${params.format}`; link.click(); URL.revokeObjectURL(url);
+  const link = document.createElement('a'); link.href = url; link.download = match?.[1] || `news.${params.format}`; link.click(); URL.revokeObjectURL(url);
 }
 
 export async function downloadProductTemplate(format = 'xlsx') {
   const response = await api.get('/products/import-template', { params: { format }, responseType: 'blob' });
-  const url = URL.createObjectURL(response.data); const link = document.createElement('a'); link.href = url; link.download = `products_template.${format}`; link.click(); URL.revokeObjectURL(url);
+  const url = URL.createObjectURL(response.data); const link = document.createElement('a'); link.href = url; link.download = `news_template.${format}`; link.click(); URL.revokeObjectURL(url);
 }
 
 export function importProducts(file, { mode = 'skip', dryRun = true } = {}) {

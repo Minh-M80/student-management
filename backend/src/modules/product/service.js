@@ -25,7 +25,7 @@ function plain(product) {
 }
 
 function notFound(id) {
-  return new AppError('NOT_FOUND', `Không tìm thấy sản phẩm có mã ${id}`, 404);
+  return new AppError('NOT_FOUND', `Không tìm thấy tin có mã ${id}`, 404);
 }
 
 function escapeLike(value) {
@@ -33,7 +33,7 @@ function escapeLike(value) {
 }
 
 function idFromSearch(value) {
-  const match = String(value).match(/^SP?(\d+)$/i);
+  const match = String(value).match(/^(?:TIN|SP)?(\d+)$/i);
   return match ? Number(match[1]) : null;
 }
 

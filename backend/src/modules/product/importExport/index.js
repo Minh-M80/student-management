@@ -12,13 +12,32 @@ const AppError = require('../../../core/utils/AppError');
 
 const MAX_EXPORT_ROWS = 50000;
 const MAX_IMPORT_ROWS = 20000;
-const COLUMNS = ['ProductID', 'ProductName', 'PathImage', 'ProductType', 'Quantity', 'Unit', 'Price', 'Description', 'CreateDate', 'UpdateDate'];
-const LABELS = { ProductID: 'Mã sản phẩm', ProductName: 'Tên sản phẩm', PathImage: 'Ảnh', ProductType: 'Loại sản phẩm', Quantity: 'Số lượng', Unit: 'Đơn vị', Price: 'Giá', Description: 'Mô tả', CreateDate: 'Ngày tạo', UpdateDate: 'Ngày cập nhật' };
-const aliases = Object.fromEntries(Object.entries({ ProductID: ['productid', 'mã sản phẩm', 'ma san pham', 'id'], ProductName: ['productname', 'tên sản phẩm', 'ten san pham', 'name'], ProductType: ['producttype', 'loại sản phẩm', 'loai san pham', 'type'], Quantity: ['quantity', 'số lượng', 'so luong'], Unit: ['unit', 'đơn vị', 'don vi'], Price: ['price', 'giá', 'gia'], Description: ['description', 'mô tả', 'mo ta'], PathImage: ['pathimage', 'ảnh', 'anh'] }).map(([key, values]) => [key, new Set([key.toLowerCase(), ...values])]));
+const NEWS_COLUMNS = ['ProductID', 'ProductName', 'PathImage', 'ProductType', 'Description', 'CreateDate', 'UpdateDate'];
+const COLUMNS = [...NEWS_COLUMNS, 'Quantity', 'Unit', 'Price'];
+const LABELS = {
+  ProductID: 'Mã tin', ProductName: 'Tiêu đề', PathImage: 'Ảnh đại diện', ProductType: 'Danh mục',
+  Description: 'Nội dung', CreateDate: 'Ngày đăng', UpdateDate: 'Ngày cập nhật',
+  Quantity: 'Số lượng', Unit: 'Đơn vị', Price: 'Giá',
+};
+const aliases = Object.fromEntries(Object.entries({
+  ProductID: ['productid', 'mã sản phẩm', 'ma san pham', 'mã tin', 'ma tin', 'id'],
+  ProductName: ['productname', 'tên sản phẩm', 'ten san pham', 'tiêu đề', 'tieu de', 'title', 'name'],
+  ProductType: ['producttype', 'loại sản phẩm', 'loai san pham', 'danh mục', 'danh muc', 'category', 'type'],
+  PathImage: ['pathimage', 'ảnh', 'anh', 'ảnh đại diện', 'anh dai dien', 'thumbnail', 'image', 'imageurl'],
+  Description: ['description', 'mô tả', 'mo ta', 'nội dung', 'noi dung', 'content'],
+  CreateDate: ['createdate', 'ngày tạo', 'ngay tao', 'ngày đăng', 'ngay dang', 'publishedat'],
+  UpdateDate: ['updatedate', 'ngày cập nhật', 'ngay cap nhat'],
+  Quantity: ['quantity', 'số lượng', 'so luong'],
+  Unit: ['unit', 'đơn vị', 'don vi'],
+  Price: ['price', 'giá', 'gia'],
+}).map(([key, values]) => [key, new Set([key.toLowerCase(), ...values])]));
 
 function getModel() { return sequelize.models.Product; }
 function formatValue(value) { return value instanceof Date ? value.toISOString() : value; }
-function normalizedKey(value) { return String(value || '').trim().toLowerCase().replace(/\s+/g, ' '); }
+function safeCsvValue(value) {
+  return typeof value === 'string' && /^[\t\r\n ]*[=+\-@]/.test(value) ? `'${value}` : value;
+}
+function normalizedKey(value) { return String(value || '').trim().toLowerCase().replace(/[_\s]+/g, ' '); }
 function normalizeRecord(record) {
   const result = {};
   Object.entries(record).forEach(([key, value]) => {
@@ -29,7 +48,7 @@ function normalizeRecord(record) {
   return result;
 }
 function assertFormat(format) { if (!['xlsx', 'csv', 'json', 'xml'].includes(format)) throw new AppError('VALIDATION_ERROR', 'format phải là xlsx, csv, json hoặc xml.', 400); }
-function filename(format) { const now = new Date(); const stamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, '').replace('T', '_').slice(0, 13); return `products_${stamp}.${format}`; }
+function filename(format) { const now = new Date(); const stamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, '').replace('T', '_').slice(0, 13); return `news_${stamp}.${format}`; }
 function setDownload(res, format) { const types = { xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', csv: 'text/csv; charset=utf-8', json: 'application/json; charset=utf-8', xml: 'application/xml; charset=utf-8' }; res.setHeader('Content-Type', types[format]); res.setHeader('Content-Disposition', `attachment; filename="${filename(format)}"`); }
 async function rowsFor(query = {}) {
   const Product = getModel();
@@ -41,16 +60,19 @@ async function rowsFor(query = {}) {
 async function exportFile(res, query) {
   const format = query.format || 'xlsx'; assertFormat(format);
   const rows = await rowsFor(query);
-  const columns = (query.columns ? query.columns.split(',') : COLUMNS).filter((column) => COLUMNS.includes(column));
+  const columns = (query.columns ? query.columns.split(',') : NEWS_COLUMNS).filter((column) => COLUMNS.includes(column));
   if (!columns.length) throw new AppError('VALIDATION_ERROR', 'columns không hợp lệ.', 400);
   setDownload(res, format);
   const values = rows.map((row) => Object.fromEntries(columns.map((column) => [column, formatValue(row[column])])))
     .map((row) => Object.fromEntries(Object.entries(row).map(([key, value]) => [LABELS[key] || key, value])));
   if (format === 'json') return res.end(JSON.stringify(values));
-  if (format === 'csv') return res.end(`\ufeff${Papa.unparse(values)}`);
+  if (format === 'csv') {
+    const safeValues = values.map((row) => Object.fromEntries(Object.entries(row).map(([key, value]) => [key, safeCsvValue(value)])));
+    return res.end(`\ufeff${Papa.unparse(safeValues)}`);
+  }
   if (format === 'xml') return res.end(new XMLBuilder({ format: true, ignoreAttributes: false }).build({ Products: { Product: values.map((row) => Object.fromEntries(Object.entries(row).map(([key, value]) => [key.replace(/[^A-Za-z0-9_]/g, '_'), value ?? '']))) } }));
   const workbook = new ExcelJS.stream.xlsx.WorkbookWriter({ stream: res });
-  const sheet = workbook.addWorksheet('Products');
+  const sheet = workbook.addWorksheet('News');
   sheet.columns = columns.map((column) => ({ header: LABELS[column] || column, key: column, width: Math.max(14, Math.min(36, (LABELS[column] || column).length + 8)) }));
   sheet.getRow(1).font = { bold: true }; sheet.autoFilter = { from: 'A1', to: `${String.fromCharCode(64 + columns.length)}1` };
   rows.forEach((row) => sheet.addRow(Object.fromEntries(columns.map((column) => [column, formatValue(row[column])]))).commit());
@@ -76,7 +98,7 @@ function validateRows(records) {
   records.slice(0, MAX_IMPORT_ROWS).forEach((record, index) => {
     const normalized = normalizeRecord(record);
     const productId = normalized.ProductID;
-    const fields = Object.fromEntries(Object.entries(normalized).filter(([key]) => key !== 'ProductID'));
+    const fields = Object.fromEntries(Object.entries(normalized).filter(([key]) => !['ProductID', 'CreateDate', 'UpdateDate'].includes(key)));
     const result = productCreateSchema.safeParse(fields);
     if (!result.success) result.error.issues.forEach((issue) => errors.push({ row: index + 2, field: issue.path[0] || 'row', message: issue.message }));
     else valid.push({ ...result.data, ProductID: productId ? Number(productId) : undefined });
@@ -103,8 +125,8 @@ async function importFile(file, options = {}, _actorId) {
   return { total: report.total, inserted, updated, skipped, errors: report.errors.slice(0, 100), errorCount: report.errors.length };
 }
 async function template(res, format) {
-  assertFormat(format); const rows = [{ ProductName: 'Sản phẩm mẫu 1', ProductType: 'Mẫu', Quantity: 10, Unit: 'cái', Price: 10000, Description: 'Ví dụ' }, { ProductName: 'Sản phẩm mẫu 2', ProductType: 'Mẫu', Quantity: 5, Unit: 'hộp', Price: 25000, Description: 'Ví dụ' }];
+  assertFormat(format); const rows = [{ ProductID: '', ProductName: 'Lịch thi học kỳ', ProductType: 'Lịch thi', Description: 'Thông tin lịch thi mẫu', PathImage: '' }, { ProductID: '', ProductName: 'Thông báo nghỉ lễ', ProductType: 'Thông báo', Description: 'Nội dung thông báo mẫu', PathImage: '' }];
   if (format === 'json') { setDownload(res, format); return res.end(JSON.stringify(rows)); } if (format === 'csv') { setDownload(res, format); return res.end(`\ufeff${Papa.unparse(rows)}`); } if (format === 'xml') { setDownload(res, format); return res.end(new XMLBuilder({ format: true }).build({ Products: { Product: rows } })); }
-  const workbook = new ExcelJS.Workbook(); const sheet = workbook.addWorksheet('Products'); sheet.columns = Object.keys(rows[0]).map((key) => ({ header: LABELS[key] || key, key })); rows.forEach((row) => sheet.addRow(row)); setDownload(res, format); return workbook.xlsx.write(res);
+  const workbook = new ExcelJS.Workbook(); const sheet = workbook.addWorksheet('News'); sheet.columns = Object.keys(rows[0]).map((key) => ({ header: LABELS[key] || key, key })); rows.forEach((row) => sheet.addRow(row)); setDownload(res, format); return workbook.xlsx.write(res);
 }
-module.exports = { exportFile, importFile, template };
+module.exports = { exportFile, importFile, template, validateRows, NEWS_COLUMNS, LABELS, safeCsvValue };
