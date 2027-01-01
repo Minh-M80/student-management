@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { usePermission } from '../../core/auth/usePermission.js';
 import HighlightedText from './components/HighlightedText.jsx';
 import { searchGlobal } from './api.js';
+import { newsCode } from './newsPresentation.js';
 import './search.css';
 
 const { Text } = Typography;
@@ -18,14 +19,14 @@ function makeGroups(results, canReadStudents, canReadTeachers, canReadUsers, can
   const groups = [
     {
       key: 'products',
-      label: 'Sản phẩm',
+      label: 'Tin tức',
       path: '/products',
       items: (results?.products || []).map((record) => ({
         key: `product-${record.ProductID}`,
         label: record.ProductName,
         highlight: record._highlight?.ProductName ?? record.ProductName,
-        detail: record.ProductCode || `SP${String(record.ProductID).padStart(6, '0')}`,
-        searchValue: record.ProductCode || `SP${String(record.ProductID).padStart(6, '0')}`,
+        detail: newsCode(record),
+        searchValue: newsCode(record),
         path: '/products',
       })),
     },
@@ -267,7 +268,7 @@ function SearchWidget() {
           onKeyDown={handleInputKeyDown}
           prefix={<SearchOutlined />}
           suffix={loading ? <Spin size="small" /> : null}
-          placeholder="Tìm sản phẩm, môn học, lớp học, sinh viên, giảng viên hoặc người dùng..."
+          placeholder="Tìm tin tức, môn học, lớp học, sinh viên, giảng viên hoặc người dùng..."
           aria-label="Từ khóa tìm nhanh"
           aria-controls="quick-search-results"
           aria-activedescendant={activeIndex >= 0 ? `quick-search-option-${activeIndex}` : undefined}

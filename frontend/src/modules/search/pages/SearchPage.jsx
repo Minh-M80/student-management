@@ -6,13 +6,10 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { usePermission } from '../../../core/auth/usePermission.js';
 import HighlightedText from '../components/HighlightedText.jsx';
 import { searchGlobal } from '../api.js';
+import { newsCode } from '../newsPresentation.js';
 import '../search.css';
 
 const { Title, Text } = Typography;
-
-function productCode(product) {
-  return product.ProductCode || `SP${String(product.ProductID).padStart(6, '0')}`;
-}
 
 function parsePage(value) {
   const page = Number(value);
@@ -23,15 +20,15 @@ function makeGroups(results, counts, canReadStudents, canReadTeachers, canReadUs
   const groups = [
     {
       key: 'products',
-      label: 'Sản phẩm',
+      label: 'Tin tức',
       path: '/products',
       count: counts.products,
       items: (results?.products || []).map((record) => ({
         key: `product-${record.ProductID}`,
         label: record.ProductName,
         highlight: record._highlight?.ProductName ?? record.ProductName,
-        detail: productCode(record),
-        searchValue: productCode(record),
+        detail: newsCode(record),
+        searchValue: newsCode(record),
         path: '/products',
       })),
     },
@@ -212,7 +209,7 @@ function SearchPage() {
       <div className="search-page-heading">
         <div>
           <Title level={2}>Tìm kiếm</Title>
-          <Text type="secondary">Tìm sản phẩm, môn học, lớp học, sinh viên, giảng viên và người dùng theo quyền truy cập.</Text>
+          <Text type="secondary">Tìm tin tức, môn học, lớp học, sinh viên, giảng viên và người dùng theo quyền truy cập.</Text>
         </div>
       </div>
 
