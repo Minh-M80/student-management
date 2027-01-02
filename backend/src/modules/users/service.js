@@ -30,6 +30,12 @@ function serializeUser(user) {
   };
 }
 
+function serializeAuditUser(user) {
+  const serialized = serializeUser(user);
+  if (serialized.phone) serialized.phone = '[REDACTED]';
+  return serialized;
+}
+
 async function writeAudit({ actorId, action, user, detail }, transaction) {
   const { AuditLog } = getModels();
   await AuditLog.create(
@@ -135,7 +141,7 @@ async function createUser(actor, values) {
       { transaction },
     );
     await writeAudit(
-      { actorId: actor.id, action: 'create', user: created, detail: { after: serializeUser({ ...created.toJSON(), role }) } },
+      { actorId: actor.id, action: 'create', user: created, detail: { after: serializeAuditUser({ ...created.toJSON(), role }) } },
       transaction,
     );
     return created;
@@ -149,11 +155,11 @@ async function updateUser(actor, id, values) {
     const role = await getRoleOrThrow(values.roleId);
     assertRoleBelowActor(actor, role);
   }
-  const before = serializeUser(user);
+  const before = serializeAuditUser(user);
   await sequelize.transaction(async (transaction) => {
     await user.update(values, { transaction });
     await writeAudit(
-      { actorId: actor.id, action: 'update', user, detail: { before, after: { ...before, ...values } } },
+      { actorId: actor.id, action: 'update', user, detail: { before, after: serializeAuditUser(user) } },
       transaction,
     );
   });
@@ -166,7 +172,7 @@ async function deleteUser(actor, id) {
   }
   const user = await getUserOrThrow(actor, id);
   const result = await sequelize.transaction(async (transaction) => {
-    await writeAudit({ actorId: actor.id, action: 'delete', user, detail: { before: serializeUser(user) } }, transaction);
+    await writeAudit({ actorId: actor.id, action: 'delete', user, detail: { before: serializeAuditUser(user) } }, transaction);
     await user.destroy({ transaction });
     return { id: user.id, deleted: true };
   });

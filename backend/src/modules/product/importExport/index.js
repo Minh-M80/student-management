@@ -75,7 +75,12 @@ async function exportFile(res, query) {
   const sheet = workbook.addWorksheet('News');
   sheet.columns = columns.map((column) => ({ header: LABELS[column] || column, key: column, width: Math.max(14, Math.min(36, (LABELS[column] || column).length + 8)) }));
   sheet.getRow(1).font = { bold: true }; sheet.autoFilter = { from: 'A1', to: `${String.fromCharCode(64 + columns.length)}1` };
-  rows.forEach((row) => sheet.addRow(Object.fromEntries(columns.map((column) => [column, formatValue(row[column])]))).commit());
+  rows.forEach((row) => {
+    const safeValues = Object.fromEntries(
+      columns.map((column) => [column, safeCsvValue(formatValue(row[column]))]),
+    );
+    sheet.addRow(safeValues).commit();
+  });
   sheet.commit(); return workbook.commit();
 }
 async function parseFile(file) {

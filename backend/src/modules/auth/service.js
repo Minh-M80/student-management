@@ -5,6 +5,8 @@ const { Op } = require('sequelize');
 const config = require('../../core/config');
 const { sequelize } = require('../../core/db');
 const AppError = require('../../core/utils/AppError');
+const { decryptValue, encryptValue } = require('../../core/utils/fieldEncryption');
+const { generateSecret, provisioningUri, verifyTotpCode } = require('./totp');
 
 function getModels() {
   const { User, Role, Permission, RefreshToken, AuditLog } = sequelize.models;
@@ -45,6 +47,7 @@ function toPublicUser(user) {
     email: user.email,
     phone: user.phone,
     avatar: user.avatar,
+    twoFactorEnabled: Boolean(user.twoFactorEnabled),
     role: user.role
       ? {
           code: user.role.code,
@@ -103,7 +106,7 @@ function userWithRoleOptions() {
   };
 }
 
-async function login({ username, password }) {
+async function login({ username, password, totpCode }) {
   const { User, RefreshToken } = getModels();
   ensureSecrets();
   const user = await User.findOne({
@@ -115,6 +118,12 @@ async function login({ username, password }) {
   }
   if (user.status !== 'active') {
     throw new AppError('FORBIDDEN', 'Tài khoản đã bị khóa', 403);
+  }
+  if (user.twoFactorEnabled) {
+    const secret = decryptValue(user.twoFactorSecretEncrypted, 'users.two_factor_secret');
+    if (!secret || !verifyTotpCode(secret, totpCode)) {
+      throw new AppError('UNAUTHORIZED', 'Mã xác thực hai bước không đúng', 401);
+    }
   }
 
   const { token: refreshToken, tokenHash } = createRefreshToken();
@@ -227,7 +236,9 @@ async function logout({ refreshToken }) {
 async function getCurrentUser(auth) {
   const { User } = getModels();
   const user = await User.findByPk(auth.id, {
-    attributes: ['id', 'username', 'fullName', 'email', 'phone', 'avatar', 'status', 'roleId'],
+    attributes: [
+      'id', 'username', 'fullName', 'email', 'phone', 'avatar', 'status', 'roleId', 'twoFactorEnabled',
+    ],
     ...userWithRoleOptions(),
   });
   if (!user) throw new AppError('UNAUTHORIZED', 'Tài khoản không còn tồn tại', 401);
@@ -246,15 +257,20 @@ async function updateCurrentUser(auth, changes) {
     email: user.email,
     phone: user.phone,
   };
+  const after = { ...before, ...changes };
+  const redactPhone = (profile) => ({
+    ...profile,
+    phone: profile.phone ? '[REDACTED]' : profile.phone,
+  });
   await sequelize.transaction(async (transaction) => {
     await user.update(changes, { transaction });
-      await writeAuditLog(
+    await writeAuditLog(
       {
         userId: user.id,
         action: 'update_profile',
         resource: 'user',
         resourceId: user.id,
-        detail: { before, after: { ...before, ...changes } },
+        detail: { before: redactPhone(before), after: redactPhone(after) },
       },
       transaction,
     );
@@ -291,6 +307,86 @@ async function changePassword(auth, { currentPassword, newPassword }) {
   return { changed: true };
 }
 
+async function getActiveUser(auth) {
+  const { User } = getModels();
+  const user = await User.findByPk(auth.id);
+  if (!user) throw new AppError('UNAUTHORIZED', 'Tài khoản không còn tồn tại', 401);
+  if (user.status !== 'active') throw new AppError('FORBIDDEN', 'Tài khoản đã bị khóa', 403);
+  return user;
+}
+
+async function setupTwoFactor(auth, { currentPassword }) {
+  const user = await getActiveUser(auth);
+  if (user.twoFactorEnabled) {
+    throw new AppError('CONFLICT', 'Xác thực hai bước đã được bật', 409);
+  }
+  if (!(await bcrypt.compare(currentPassword, user.passwordHash))) {
+    throw new AppError('UNAUTHORIZED', 'Mật khẩu hiện tại không đúng', 401);
+  }
+
+  const secret = generateSecret();
+  await sequelize.transaction(async (transaction) => {
+    await user.update({
+      twoFactorSecretEncrypted: encryptValue(secret, 'users.two_factor_secret'),
+    }, { transaction });
+    await writeAuditLog({
+      userId: user.id,
+      action: 'setup_two_factor',
+      resourceId: user.id,
+    }, transaction);
+  });
+
+  return {
+    secret,
+    provisioningUri: provisioningUri(secret, user.username),
+    twoFactorEnabled: false,
+  };
+}
+
+async function enableTwoFactor(auth, { totpCode }) {
+  const user = await getActiveUser(auth);
+  if (user.twoFactorEnabled) return { twoFactorEnabled: true };
+  const secret = decryptValue(user.twoFactorSecretEncrypted, 'users.two_factor_secret');
+  if (!secret) throw new AppError('CONFLICT', 'Hãy thiết lập xác thực hai bước trước', 409);
+  if (!verifyTotpCode(secret, totpCode)) {
+    throw new AppError('VALIDATION_ERROR', 'Mã xác thực không đúng hoặc đã hết hạn', 400);
+  }
+
+  await sequelize.transaction(async (transaction) => {
+    await user.update({ twoFactorEnabled: true }, { transaction });
+    await writeAuditLog({
+      userId: user.id,
+      action: 'enable_two_factor',
+      resourceId: user.id,
+    }, transaction);
+  });
+  return { twoFactorEnabled: true };
+}
+
+async function disableTwoFactor(auth, { currentPassword, totpCode }) {
+  const user = await getActiveUser(auth);
+  if (!user.twoFactorEnabled) {
+    throw new AppError('CONFLICT', 'Xác thực hai bước hiện chưa bật', 409);
+  }
+  if (!(await bcrypt.compare(currentPassword, user.passwordHash))) {
+    throw new AppError('UNAUTHORIZED', 'Mật khẩu hiện tại không đúng', 401);
+  }
+  const secret = decryptValue(user.twoFactorSecretEncrypted, 'users.two_factor_secret');
+  if (!secret || !verifyTotpCode(secret, totpCode)) {
+    throw new AppError('VALIDATION_ERROR', 'Mã xác thực không đúng hoặc đã hết hạn', 400);
+  }
+
+  await sequelize.transaction(async (transaction) => {
+    await user.update({ twoFactorEnabled: false, twoFactorSecretEncrypted: null }, { transaction });
+    await writeAuditLog({
+      userId: user.id,
+      action: 'disable_two_factor',
+      resourceId: user.id,
+    }, transaction);
+  });
+  return { twoFactorEnabled: false };
+}
+
 module.exports = {
   login,
   refresh,
@@ -298,5 +394,8 @@ module.exports = {
   getCurrentUser,
   updateCurrentUser,
   changePassword,
+  setupTwoFactor,
+  enableTwoFactor,
+  disableTwoFactor,
   hashToken,
 };

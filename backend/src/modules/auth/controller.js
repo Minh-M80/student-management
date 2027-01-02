@@ -31,4 +31,29 @@ async function changePassword(req, res) {
   return ok(res, data, 'Đổi mật khẩu thành công');
 }
 
-module.exports = { login, refresh, logout, me, updateMe, changePassword };
+async function setupTwoFactor(req, res) {
+  const data = await authService.setupTwoFactor(req.auth, req.validated.body);
+  return ok(res, data, 'Đã tạo khóa thiết lập xác thực hai bước');
+}
+
+async function enableTwoFactor(req, res) {
+  const data = await authService.enableTwoFactor(req.auth, req.validated.body);
+  return ok(res, data, 'Đã bật xác thực hai bước');
+}
+
+async function disableTwoFactor(req, res) {
+  const data = await authService.disableTwoFactor(req.auth, req.validated.body);
+  return ok(res, data, 'Đã tắt xác thực hai bước');
+}
+
+module.exports = {
+  login,
+  refresh,
+  logout,
+  me,
+  updateMe,
+  changePassword,
+  setupTwoFactor,
+  enableTwoFactor,
+  disableTwoFactor,
+};

@@ -4,10 +4,12 @@ const passwordSchema = z
   .string()
   .min(1, 'Mật khẩu không được để trống')
   .refine((value) => Buffer.byteLength(value, 'utf8') <= 72, 'Mật khẩu tối đa 72 byte');
+const totpCodeSchema = z.string().regex(/^\d{6}$/, 'Mã xác thực phải gồm 6 chữ số');
 
 const loginSchema = z.object({
   username: z.string().trim().min(1, 'Tên đăng nhập không được để trống').max(50),
   password: passwordSchema,
+  totpCode: z.preprocess((value) => (value === '' ? undefined : value), totpCodeSchema.optional()),
 });
 
 const refreshSchema = z.object({
@@ -20,7 +22,10 @@ const changePasswordSchema = z
     newPassword: z
       .string()
       .min(8, 'Mật khẩu mới phải có ít nhất 8 ký tự')
-      .refine((value) => Buffer.byteLength(value, 'utf8') <= 72, 'Mật khẩu tối đa 72 byte'),
+      .refine((value) => Buffer.byteLength(value, 'utf8') <= 72, 'Mật khẩu tối đa 72 byte')
+      .refine((value) => /\p{L}/u.test(value) && /\p{N}/u.test(value), {
+        message: 'Mật khẩu mới phải có cả chữ và số',
+      }),
   })
   .refine((value) => value.currentPassword !== value.newPassword, {
     path: ['newPassword'],
@@ -37,9 +42,19 @@ const updateProfileSchema = z
     message: 'Cần cung cấp ít nhất một trường để cập nhật',
   });
 
+const setupTwoFactorSchema = z.object({ currentPassword: passwordSchema }).strict();
+const enableTwoFactorSchema = z.object({ totpCode: totpCodeSchema }).strict();
+const disableTwoFactorSchema = z.object({
+  currentPassword: passwordSchema,
+  totpCode: totpCodeSchema,
+}).strict();
+
 module.exports = {
   loginSchema,
   refreshSchema,
   changePasswordSchema,
   updateProfileSchema,
+  setupTwoFactorSchema,
+  enableTwoFactorSchema,
+  disableTwoFactorSchema,
 };

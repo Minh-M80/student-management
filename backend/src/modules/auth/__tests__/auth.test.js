@@ -3,7 +3,7 @@ const request = require('supertest');
 const app = require('../../../app');
 const { connect, sequelize } = require('../../../core/db');
 const { hashToken } = require('../service');
-const { loginRateLimit } = require('../loginRateLimit');
+const { loginRateLimit, resetLoginRateLimit } = require('../loginRateLimit');
 
 const testPassword = 'TestPassword123';
 let testUser;
@@ -173,22 +173,35 @@ describe('Auth API', () => {
     expect((await login(testPassword)).status).toBe(401);
   });
 
-  test('login rate limit allows ten requests per IP and rejects the next one', () => {
+  test('login rate limit blocks the sixth failed request and can be reset in tests', () => {
     const req = { ip: 'rate-limit-test-' + process.pid + '-' + Date.now() };
-    const res = { set: jest.fn() };
     const next = jest.fn();
+    const makeResponse = (statusCode) => {
+      const callbacks = new Map();
+      return {
+        statusCode,
+        set: jest.fn(),
+        once: jest.fn((event, callback) => callbacks.set(event, callback)),
+        finish: () => callbacks.get('finish')?.(),
+      };
+    };
 
-    for (let attempt = 0; attempt < 10; attempt += 1) {
+    resetLoginRateLimit(req.ip);
+    for (let attempt = 0; attempt < 5; attempt += 1) {
+      const res = makeResponse(401);
       loginRateLimit(req, res, next);
+      res.finish();
     }
-    expect(next).toHaveBeenCalledTimes(10);
+    expect(next).toHaveBeenCalledTimes(5);
 
+    const res = makeResponse(401);
     loginRateLimit(req, res, next);
-    expect(next).toHaveBeenCalledTimes(11);
-    expect(next.mock.calls[10][0]).toMatchObject({
+    expect(next).toHaveBeenCalledTimes(6);
+    expect(next.mock.calls[5][0]).toMatchObject({
       code: 'RATE_LIMITED',
       status: 429,
     });
     expect(res.set).toHaveBeenCalledWith('Retry-After', expect.any(String));
+    resetLoginRateLimit(req.ip);
   });
 });

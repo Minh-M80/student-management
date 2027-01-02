@@ -12,6 +12,12 @@ if (nodeEnv === 'test' && !resolvedDbName.endsWith('_test')) {
   );
 }
 
+const dataEncryptionKey = required('DATA_ENCRYPTION_KEY');
+const decodedEncryptionKey = Buffer.from(dataEncryptionKey, 'base64');
+if (decodedEncryptionKey.length !== 32 || decodedEncryptionKey.toString('base64') !== dataEncryptionKey) {
+  throw new Error('DATA_ENCRYPTION_KEY must be a canonical base64 encoding of exactly 32 bytes.');
+}
+
 function required(name) {
   const value = process.env[name]?.trim();
   if (!value) {
@@ -51,6 +57,7 @@ const config = {
     accessExpires: process.env.JWT_ACCESS_EXPIRES || '15m',
     refreshExpires: process.env.JWT_REFRESH_EXPIRES || '7d',
   },
+  dataEncryptionKey,
   corsOrigin: process.env.CORS_ORIGIN || 'http://localhost:5173',
   uploadDir: path.resolve(process.cwd(), process.env.UPLOAD_DIR || 'uploads'),
 };

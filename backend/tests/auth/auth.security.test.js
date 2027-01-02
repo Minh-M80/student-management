@@ -89,7 +89,7 @@ describe('Auth security (AU01-AU05, AU07-AU08)', () => {
     expect(res.body.data?.refreshToken).toBeUndefined();
   });
 
-  test('AU07: missing, malformed, expired, and alg=none tokens all return 401', async () => {
+  test('AU07: missing, malformed, expired, alg=none, and non-HS256 tokens return 401', async () => {
     const expiredToken = jwt.sign(
       { roleId: admin.roleId, sid: 'expired-sid' },
       config.jwt.accessSecret,
@@ -102,12 +102,18 @@ describe('Auth security (AU01-AU05, AU07-AU08)', () => {
       sid: 'none-sid',
       exp: Math.floor(Date.now() / 1000) + 300,
     })}.`;
+    const wrongAlgorithmToken = jwt.sign(
+      { roleId: admin.roleId, sid: 'wrong-alg-sid' },
+      config.jwt.accessSecret,
+      { subject: String(admin.id), expiresIn: '5m', algorithm: 'HS384' },
+    );
 
     const cases = [
       ['missing header', null],
       ['malformed token', 'Bearer not.a.valid.jwt'],
       ['expired token', `Bearer ${expiredToken}`],
       ['alg=none token', `Bearer ${algNoneToken}`],
+      ['HS384 token', `Bearer ${wrongAlgorithmToken}`],
     ];
 
     for (const [, headerValue] of cases) {

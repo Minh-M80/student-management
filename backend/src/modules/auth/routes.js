@@ -7,6 +7,9 @@ const {
   refreshSchema,
   changePasswordSchema,
   updateProfileSchema,
+  setupTwoFactorSchema,
+  enableTwoFactorSchema,
+  disableTwoFactorSchema,
 } = require('./validators');
 const { authenticateAccessToken } = require('./middleware');
 const { loginRateLimit } = require('./loginRateLimit');
@@ -33,6 +36,24 @@ router.put(
   authenticateAccessToken,
   validate({ body: changePasswordSchema }),
   asyncHandler(controller.changePassword),
+);
+router.post(
+  '/2fa/setup',
+  authenticateAccessToken,
+  validate({ body: setupTwoFactorSchema }),
+  asyncHandler(controller.setupTwoFactor),
+);
+router.post(
+  '/2fa/enable',
+  authenticateAccessToken,
+  validate({ body: enableTwoFactorSchema }),
+  asyncHandler(controller.enableTwoFactor),
+);
+router.post(
+  '/2fa/disable',
+  authenticateAccessToken,
+  validate({ body: disableTwoFactorSchema }),
+  asyncHandler(controller.disableTwoFactor),
 );
 
 module.exports = router;

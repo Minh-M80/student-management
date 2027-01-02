@@ -12,15 +12,24 @@ const booleanField = z.preprocess((value) => {
   return value;
 }, z.boolean());
 
+const containsHtmlMarkup = (value) => /<\s*\/?\s*[a-z][^>]*>/i.test(value);
+
 const requiredTrimmedString = (max, message, field) => z.preprocess(
   emptyToUndefined,
   z.string({ required_error: message }).trim().min(1, message).max(max, `${field} không được vượt quá ${max} ký tự`),
-);
+).refine((value) => !containsHtmlMarkup(value), {
+  message: `${field} không được chứa thẻ HTML`,
+});
 
 const optionalTrimmedString = (max, field) => z
   .preprocess(emptyToUndefined, z.string().trim().optional())
   .refine((value) => value === undefined || value.length <= max, {
     message: `${field} không được vượt quá ${max} ký tự`,
+  });
+
+const optionalPlainText = (max, field) => optionalTrimmedString(max, field)
+  .refine((value) => value === undefined || !containsHtmlMarkup(value), {
+    message: `${field} không được chứa thẻ HTML`,
   });
 
 const optionalNumberWithDefault = (fallback, message, integer = false) => z.preprocess(
@@ -47,7 +56,7 @@ const productFields = {
   Quantity: quantitySchema,
   Unit: unitSchema,
   Price: priceSchema,
-  Description: optionalTrimmedString(65535, 'Nội dung tin không hợp lệ'),
+  Description: optionalPlainText(65535, 'Nội dung tin'),
 };
 
 const productCreateSchema = z.object(productFields).strict();

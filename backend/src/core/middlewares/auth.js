@@ -12,7 +12,7 @@ function authenticate(req, res, next) {
 
   let claims;
   try {
-    claims = jwt.verify(match[1], config.jwt.accessSecret);
+    claims = jwt.verify(match[1], config.jwt.accessSecret, { algorithms: ['HS256'] });
   } catch (_error) {
     return next(new AppError('UNAUTHORIZED', 'Access token không hợp lệ hoặc đã hết hạn', 401));
   }

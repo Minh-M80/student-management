@@ -1,3 +1,5 @@
+const { decryptValue, encryptValue } = require('../../../core/utils/fieldEncryption');
+
 module.exports = (sequelize, DataTypes) => {
   const User = sequelize.define(
     'User',
@@ -28,8 +30,19 @@ module.exports = (sequelize, DataTypes) => {
         field: 'full_name',
       },
       phone: {
-        type: DataTypes.STRING(20),
+        type: DataTypes.STRING(512),
         allowNull: true,
+        get() {
+          return decryptValue(this.getDataValue('phone'), 'users.phone');
+        },
+        set(value) {
+          this.setDataValue(
+            'phone',
+            value === null || value === undefined || value === ''
+              ? null
+              : encryptValue(value, 'users.phone'),
+          );
+        },
       },
       avatar: {
         type: DataTypes.STRING(500),
@@ -44,6 +57,17 @@ module.exports = (sequelize, DataTypes) => {
         type: DataTypes.ENUM('active', 'locked'),
         allowNull: false,
         defaultValue: 'active',
+      },
+      twoFactorEnabled: {
+        type: DataTypes.BOOLEAN,
+        allowNull: false,
+        defaultValue: false,
+        field: 'two_factor_enabled',
+      },
+      twoFactorSecretEncrypted: {
+        type: DataTypes.STRING(512),
+        allowNull: true,
+        field: 'two_factor_secret_encrypted',
       },
       lastLoginAt: {
         type: DataTypes.DATE,
