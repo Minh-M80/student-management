@@ -1,7 +1,16 @@
 const path = require('node:path');
 const dotenv = require('dotenv');
 
-dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
+const nodeEnv = process.env.NODE_ENV || 'development';
+const envFile = nodeEnv === 'test' ? '.env.test' : '.env';
+dotenv.config({ path: path.resolve(__dirname, '../../../', envFile) });
+
+const resolvedDbName = process.env.DB_NAME?.trim() || 'student_management';
+if (nodeEnv === 'test' && !resolvedDbName.endsWith('_test')) {
+  throw new Error(
+    `Unsafe test database configuration: DB_NAME="${resolvedDbName}". When NODE_ENV=test, DB_NAME must end with "_test".`,
+  );
+}
 
 function required(name) {
   const value = process.env[name]?.trim();

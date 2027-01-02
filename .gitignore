@@ -6,10 +6,14 @@ coverage/
 .env
 .env.*
 !.env.example
+!.env.test.example
 **/.env
 **/.env.*
 !**/.env.example
+!**/.env.test.example
 uploads/
 **/uploads/
+uploads-test/
+**/uploads-test/
 npm-debug.log*
 yarn-debug.log*
